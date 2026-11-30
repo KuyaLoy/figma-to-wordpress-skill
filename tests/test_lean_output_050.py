@@ -8,6 +8,8 @@ import shutil
 import subprocess
 import unittest
 
+from changed_060 import LINES_060, apply_060
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SKILL_DIR = os.path.join(ROOT, 'skills', 'figma-to-wordpress')
 OLD_TAG = 'figma-to-wordpress--v0.4.1'
@@ -97,12 +99,12 @@ class LeanOutput(unittest.TestCase):
                 for line in text.splitlines()}
         for line in before.splitlines():
             t = line.strip()
-            if t:
+            if t and t not in LINES_060:
                 self.assertIn(t, have, f'lost from 0.4.1 SKILL.md: {t}')
         for h in re.findall(r'(?m)^#{1,3} .+$', before):
             self.assertIn(h, self.skill, f'heading lost from SKILL.md: {h}')
         for name in ('Rules (always)', 'The phases', 'Done means'):
-            self.assertEqual(section(self.skill, name), section(before, name), name)
+            self.assertEqual(section(self.skill, name), apply_060(section(before, name)), name)
         for r in REFS:
             prev = old(f'references/{r}')
             if not prev:

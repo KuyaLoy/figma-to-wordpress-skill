@@ -5,6 +5,33 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-11-30
+
+The Lean Command Center match (zoho-command-center 3.0.0's task tab, the same wording as convert-to-wordpress
+0.14.0): a figma build inside a task tab follows the same context and stop rules. No phase, check or heading removed.
+
+### Changed
+
+- SKILL.md rule 12 Context watch: one heads-up line at 60%; at 80% (70% after a jump of 10% in one turn) stop at the
+  next safe point, a page or phase end when possible, write `_figma/checkpoint.md`, report CHECKPOINT and give the
+  exact continue line; never past 85%. The same in every project (was 50% and 75%). Detail in the new section below.
+- SKILL.md rule 11 Never stop silently: in a Lean Command Center project (`Mode: Command Center`) the stop report also
+  goes under `## Stops` in the task's notes.md and on its `board.md` row, no parent message; Classic
+  (`Mode: Command Center (classic)`) or a parent session still gets it upward. The RUNNING line and the title prefixes
+  unchanged (the rule rewrapped).
+- SKILL.md, the line after the rules: this chat is the task tab and zoho-command-center's Worker rules apply; Lean: it
+  posts the Zoho comment and status after the developer's OK, Command Center is the front desk; Classic: no Zoho
+  posts. SKILL.md 18,217 B (was 18,218).
+
+### Added
+
+- `references/progress.md` > Context and checkpoints (SKILL.md rule 12): the thresholds, the safe point, fast growth,
+  no meter, what the checkpoint holds (also `tasks/<ID>/checkpoint.md`, notes.md and the board row in a Command
+  Center project) and the exact continue lines (Command Center, with the Codex and Antigravity prefixes; no Command
+  Center).
+- `tests/test_lean_cc_060.py`; `tests/changed_060.py` holds the 0.5.0 text changed on purpose, which the older
+  "nothing lost" tests (0.3.0, 0.4.0, 0.5.0) apply before comparing.
+
 ## [0.5.0] - 2026-11-27
 
 Lean tool output: long command output goes to a log, the chat gets the result line and the failures (the same idea

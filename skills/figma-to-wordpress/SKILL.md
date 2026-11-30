@@ -82,20 +82,20 @@ title) and do what its column says. This skill's own steps there:
     cropped to the problem. Figma renders go to disk by URL, never into the chat.
 11. **Never stop silently.** Every turn that ends without the work going on (plan ready, a phase's QA done, a
     checkpoint, a block, waiting for a go) ends with a short stop report: what was done, the state, decisions taken,
-    and last `Next: <step> — waiting on <who>`. The progress page says the same (`progress.py now`, publish). In a
-    Command Center project it also goes to Command Center (in the Claude desktop app: a message to the parent chat;
-    in other tools: a line under `## Stops` in notes.md). **Running, not stopped:** a turn that ends while its own
-    work keeps running (a background command, a subagent, a check) starts its last message, its recap and the
-    progress page's Now line with `RUNNING, not stopped: <what>, started HH:MM; I continue by myself when it
-    finishes.` (the time from the clock); a real stop never says RUNNING, it says what it waits on. **The title
-    too** (Claude desktop app: `set_session_title` with "self"; other tools: > In other tools): `▶ RUNNING | `,
-    `⏸ WAITING on <who> | `, `✋ BLOCKED | `, `✓ DONE | ` (also in review) at the front of the chat's own title,
-    one call per state change, the rest unchanged, never for anything else (`references/progress.md` > Publishing).
-12. **Context watch.** Check your context % (the tool's own meter: > In other tools) before each section. From 50%:
-    finish the section, write `_figma/checkpoint.md` (task, go quoted, done so far, state, exact next step), report
-    CHECKPOINT and end the turn. At 75%: the same at the first safe point. Where the thresholds allow, checkpoint at a
-    page or phase end rather than inside a section or a QA run. The checkpoint names the exact next step (the command,
-    the page and section, the route), not "continue QA". `progress.json` and the checkpoint are enough to resume cold.
+    and last `Next: <step> — waiting on <who>`. The progress page says the same (`progress.py now`, publish). Lean
+    Command Center (handoff.md `Mode: Command Center`): also under `## Stops` in the task's notes.md and on its
+    `board.md` row, no parent message; Classic (`(classic)`) or a parent session: also upward. **Running, not
+    stopped:** a turn that ends while its own work keeps running (a background command, a subagent, a check) starts
+    its last message, its recap and the progress page's Now line with `RUNNING, not stopped: <what>, started HH:MM; I
+    continue by myself when it finishes.` (the time from the clock); a real stop never says RUNNING, it says what it
+    waits on. **The title too** (Claude desktop app: `set_session_title` with "self"; other tools: > In other tools):
+    `▶ RUNNING | `, `⏸ WAITING on <who> | `, `✋ BLOCKED | `, `✓ DONE | ` (also in review) at the front of the chat's
+    own title, one call per state change, the rest unchanged, never for anything else (`references/progress.md` >
+    Publishing).
+12. **Context watch.** Check your context % (the tool's own meter: > In other tools) before each section. 60%: one
+    heads-up line, work on. 80% (70% after a jump of 10% in one turn): at the next safe point, a page or phase
+    end when possible, write `_figma/checkpoint.md` with the exact next step, report CHECKPOINT, give the exact
+    continue line and end the turn. Never past 85% (`references/progress.md` > Context and checkpoints).
 13. **Clean code: reusable, simple, no spaghetti.** (Learned 19 Nov 2026: a large Figma build had no bugs, but about
     2,000 one-off values, a colour map copied about nine times, a 399-line section, Figma node IDs and ticket tags in
     hundreds of comments, unused kit files shipped, and PHPCS passing only through ignore comments.)
@@ -113,8 +113,9 @@ title) and do what its column says. This skill's own steps there:
     - **Gates:** PHPCS passes with the theme's escaping helpers registered (no blanket ignore comments), Prettier
       and ESLint pass, and the self-check finds nothing (`references/qa.md`), at every phase gate and before DONE.
 
-In a Command Center project (handoff.md says `Mode: Command Center`) this chat is a task chat: its Worker rules
-apply as well (go quoted in notes.md, stop messages, no Zoho posts). Where they and this skill differ, they win.
+In a Command Center project (handoff.md says `Mode: Command Center`) this chat is the task tab: zoho-command-center's
+Worker rules apply as well (go quoted in notes.md, stops; Lean: it posts the Zoho comment and status after the
+developer's OK, Command Center is the front desk; Classic: no Zoho posts). Where they differ, they win.
 
 ## Long output (always)
 

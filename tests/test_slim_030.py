@@ -7,6 +7,8 @@ import shutil
 import subprocess
 import unittest
 
+from changed_060 import LINES_060, apply_060
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SKILL_DIR = os.path.join(ROOT, 'skills', 'figma-to-wordpress')
 OLD_TAG = 'figma-to-wordpress--v0.2.15'
@@ -97,7 +99,7 @@ class Slim(unittest.TestCase):
         old = old_skill()
         for line in old.splitlines():
             t = line.strip()
-            if t and t not in CHANGED:
+            if t and t not in CHANGED and t not in LINES_060:
                 self.assertIn(t, have, f'lost from 0.2.15 SKILL.md: {t}')
         for h in re.findall(r'(?m)^#{1,3} .+$', old):
             self.assertIn(h, self.skill, f'heading lost from SKILL.md: {h}')
@@ -107,7 +109,7 @@ class Slim(unittest.TestCase):
         self.assertEqual(re.findall(r'(?m)^(\d+)\. \*\*', rules), [str(n) for n in range(1, 14)])
         old = old_skill()
         if old:
-            self.assertEqual(rules, section(old, 'Rules (always)'))  # the hard rules word for word
+            self.assertEqual(rules, apply_060(section(old, 'Rules (always)')))  # the hard rules word for word
             phases = section(old, 'The phases')
             for a, b in PHASES_032:
                 phases = phases.replace(a, b)

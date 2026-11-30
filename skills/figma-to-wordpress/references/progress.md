@@ -78,6 +78,31 @@ folded below.
   and republish the same file to that link at the moments above.
 - The page is private: it lists pages, findings and the log, never passwords or keys.
 
+## Context and checkpoints (SKILL.md rule 12)
+
+The same in every project (0.6.0, matching zoho-command-center 3.0.0's task tab and convert-to-wordpress 0.14.0; was
+50% and 75%). Check the context % (the tool's own meter) before each section.
+
+- **Under 60%:** keep working. Never checkpoint earlier "to have room for the next step".
+- **60%:** one heads-up line to the developer, then keep working: "Context <n>%: I stop and save at 80%."
+- **80%:** stop at the next safe point, a page or phase end when possible rather than inside a section or a QA
+  run (a safe point: no half-done edit, upload, import or deploy; files saved; the site working; no subagent still
+  working). Never work on past 85%.
+- **Fast growth** (10% or more in one turn, for example with subagents): from 70%, stop at the next safe point.
+- **No meter** (for example Antigravity; `references/other-tools.md`): checkpoint at every page and phase end.
+
+The checkpoint: write `_figma/checkpoint.md` (task, the go quoted, done so far, state, the exact next step: the
+command, the page and section, the route, not "continue QA"); in a Command Center project also
+`tasks/<ID>/checkpoint.md` and notes.md, and the task's board row. Publish the progress page, report CHECKPOINT, give
+the developer this line exactly and end the turn (no new work after it):
+- Command Center project: `⚠ Context 80%: checkpoint saved. Open a new tab and paste: Continue task <ID>: read
+  tasks/<ID>/checkpoint.md and notes.md, then carry on.` (Codex: `$zoho-command-center ` before "Continue";
+  Antigravity: `/zoho-command-center `).
+- Otherwise: `⚠ Context 80%: checkpoint saved. Open a new chat and paste: Continue the Figma build: read
+  _figma/checkpoint.md, then carry on.`
+
+`progress.json` and the checkpoint are enough to resume cold (SKILL.md > Start, Resuming).
+
 ## The live page (Claude, where the artifact database is there)
 
 Every render also writes `_figma/progress-live.html` and `_figma/progress-rows.json` (`scripts/live.py`). Publish
