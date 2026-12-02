@@ -5,6 +5,25 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-03
+
+The 1:1 guard. The design and anti-slop helper skills (impeccable, unslop-anything) trigger on "landing page",
+"audit" and "polish", so in a Figma build they could restyle the design the build must copy.
+
+### Added
+
+- SKILL.md rule 14: a 1:1 build never loads or follows impeccable or unslop-anything; the source design is the spec.
+  security-and-hardening is welcome for forms and uploads; vercel-react-best-practices where the type is Next.js.
+- `tests/test_guard_061.py`: rule 14 word for word, last in the rules, SKILL.md no larger than 0.6.0, the version.
+- `tests/changed_061.py`: the 0.6.1 wording changes, which the older "nothing lost" tests apply after 0.6.0's.
+
+### Changed
+
+- SKILL.md stays under 0.6.0's size: rule 13's learned note is shorter, its kit-files bullet drops "0.9.12 or later",
+  and the task-tab pointer drops "(handoff.md says `Mode: Command Center`)" (rule 11 already says it).
+- `tests/test_lean_cc_060.py`, `test_lean_output_050.py`, `test_slim_030.py`, `test_token_diet_040.py`: use
+  `changed_061.py` (0.6.0 and 0.6.1 changes) and expect 14 rules.
+
 ## [0.6.0] - 2026-11-30
 
 The Lean Command Center match (zoho-command-center 3.0.0's task tab, the same wording as convert-to-wordpress

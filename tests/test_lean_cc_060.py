@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import unittest
 
-from changed_060 import LINES_060
+from changed_061 import CHANGED_LINES
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SKILL_DIR = os.path.join(ROOT, 'skills', 'figma-to-wordpress')
@@ -55,7 +55,7 @@ class LeanCC(unittest.TestCase):
     def test_skill_not_larger(self):
         self.assertLessEqual(len(self.skill.encode('utf-8')), SIZE_050)
         self.assertEqual(re.findall(r'(?m)^(\d+)\. \*\*', section(self.skill, 'Rules (always)')),
-                         [str(n) for n in range(1, 14)])
+                         [str(n) for n in range(1, 15)])
 
     def test_context_rule(self):
         r12 = rule(self.skill, 12)
@@ -97,7 +97,7 @@ class LeanCC(unittest.TestCase):
                 for line in text.splitlines()}
         for line in before.splitlines():
             t = line.strip()
-            if t and t not in LINES_060:
+            if t and t not in CHANGED_LINES:
                 self.assertIn(t, have, f'lost from 0.5.0 SKILL.md: {t}')
         for h in re.findall(r'(?m)^#{1,3} .+$', before):
             self.assertIn(h, self.skill, f'heading lost from SKILL.md: {h}')

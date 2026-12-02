@@ -96,14 +96,13 @@ title) and do what its column says. This skill's own steps there:
     heads-up line, work on. 80% (70% after a jump of 10% in one turn): at the next safe point, a page or phase
     end when possible, write `_figma/checkpoint.md` with the exact next step, report CHECKPOINT, give the exact
     continue line and end the turn. Never past 85% (`references/progress.md` > Context and checkpoints).
-13. **Clean code: reusable, simple, no spaghetti.** (Learned 19 Nov 2026: a large Figma build had no bugs, but about
-    2,000 one-off values, a colour map copied about nine times, a 399-line section, Figma node IDs and ticket tags in
-    hundreds of comments, unused kit files shipped, and PHPCS passing only through ignore comments.)
+13. **Clean code: reusable, simple, no spaghetti.** (Learned 19 Nov 2026: one large build had about 2,000 one-off
+    values and PHPCS passing only through ignore comments.)
     - **Tokens, not one-offs:** a design value with no token gets one (`@theme` or a CSS variable), never
       `text-[19px]`, `bg-[#...]` or a hex in CSS; a shared map (colours, variants) lives once.
     - **Ship only what is used:** only the kit files the build uses; no unused helpers, empty configs or seed files
       in the theme or app.
-    - **Kit files as shipped; checks with their output** (WordPress: the kit's rule 16, 0.9.12 or later): a kit file
+    - **Kit files as shipped; checks with their output** (WordPress: the kit's rule 16): a kit file
       is copied with the prefix swap only; any site change to one is listed with its reason (the file, the change,
       why) in the task's notes. A check is reported only with its output (the tool's OK or FAIL line and counts,
       pasted), never "passes", "seeded" or "0 private" from memory.
@@ -112,8 +111,10 @@ title) and do what its column says. This skill's own steps there:
       apart); JS enqueued or imported, never inline.
     - **Gates:** PHPCS passes with the theme's escaping helpers registered (no blanket ignore comments), Prettier
       and ESLint pass, and the self-check finds nothing (`references/qa.md`), at every phase gate and before DONE.
+14. **1:1 build:** never load or follow impeccable or unslop-anything; the source design is the spec.
+    security-and-hardening is welcome for forms and uploads; vercel-react-best-practices where the type is Next.js.
 
-In a Command Center project (handoff.md says `Mode: Command Center`) this chat is the task tab: zoho-command-center's
+In a Command Center project this chat is the task tab: zoho-command-center's
 Worker rules apply as well (go quoted in notes.md, stops; Lean: it posts the Zoho comment and status after the
 developer's OK, Command Center is the front desk; Classic: no Zoho posts). Where they differ, they win.
 

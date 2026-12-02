@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import unittest
 
-from changed_060 import LINES_060, apply_060
+from changed_061 import CHANGED_LINES, apply_changes
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SKILL_DIR = os.path.join(ROOT, 'skills', 'figma-to-wordpress')
@@ -171,11 +171,11 @@ class TokenDiet(unittest.TestCase):
                 for line in text.splitlines()}
         for line in before.splitlines():
             t = line.strip()
-            if t and t not in CHANGED_040 and t not in LINES_060:
+            if t and t not in CHANGED_040 and t not in CHANGED_LINES:
                 self.assertIn(t, have, f'lost from 0.3.2 SKILL.md: {t}')
         for h in re.findall(r'(?m)^#{1,3} .+$', before):
             self.assertIn(h, self.skill, f'heading lost from SKILL.md: {h}')
-        self.assertEqual(section(self.skill, 'Rules (always)'), apply_060(section(before, 'Rules (always)')))
+        self.assertEqual(section(self.skill, 'Rules (always)'), apply_changes(section(before, 'Rules (always)')))
         table = lambda text: section(text, 'The phases').split('\n### ')[0]  # noqa: E731 (the loop summary changed)
         self.assertEqual(table(self.skill), table(before))
         self.assertEqual(section(self.skill, 'Done means'), section(before, 'Done means'))
