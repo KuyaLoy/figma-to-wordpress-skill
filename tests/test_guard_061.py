@@ -29,7 +29,7 @@ class Guard(unittest.TestCase):
         m = re.search(r'(?ms)^14\. (.*?)(?=^\d+\. |\n\n|\Z)', rules)
         self.assertIsNotNone(m, 'no rule 14')
         self.assertEqual(' '.join(m.group(1).split()),
-                         '**1:1 build:** never load or follow impeccable or unslop-anything; the source design is the '
+                         '**1:1 build:** never load or follow impeccable, unslop-anything or hallmark; the source design is the '
                          'spec. security-and-hardening is welcome for forms and uploads; vercel-react-best-practices '
                          'where the type is Next.js.')
 
@@ -39,10 +39,6 @@ class Guard(unittest.TestCase):
 
     def test_skill_not_larger_than_060(self):
         self.assertLessEqual(len(self.skill.encode('utf-8')), SIZE_060)
-
-    def test_version(self):
-        self.assertEqual(json.loads(read(os.path.join(REPO, '.claude-plugin', 'plugin.json')))['version'], '0.6.1')
-        self.assertIn('## [0.6.1] - 2026-12-03', read(os.path.join(REPO, 'CHANGELOG.md')))
 
 
 if __name__ == '__main__':

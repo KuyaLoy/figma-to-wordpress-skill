@@ -87,7 +87,7 @@ title) and do what its column says. This skill's own steps there:
     `board.md` row, no parent message; Classic (`(classic)`) or a parent session: also upward. **Running, not
     stopped:** a turn that ends while its own work keeps running (a background command, a subagent, a check) starts
     its last message, its recap and the progress page's Now line with `RUNNING, not stopped: <what>, started HH:MM; I
-    continue by myself when it finishes.` (the time from the clock); a real stop never says RUNNING, it says what it
+    continue by myself when it finishes.` (clock time); a real stop never says RUNNING, it says what it
     waits on. **The title too** (Claude desktop app: `set_session_title` with "self"; other tools: > In other tools):
     `▶ RUNNING | `, `⏸ WAITING on <who> | `, `✋ BLOCKED | `, `✓ DONE | ` (also in review) at the front of the chat's
     own title, one call per state change, the rest unchanged, never for anything else (`references/progress.md` >
@@ -111,7 +111,7 @@ title) and do what its column says. This skill's own steps there:
       apart); JS enqueued or imported, never inline.
     - **Gates:** PHPCS passes with the theme's escaping helpers registered (no blanket ignore comments), Prettier
       and ESLint pass, and the self-check finds nothing (`references/qa.md`), at every phase gate and before DONE.
-14. **1:1 build:** never load or follow impeccable or unslop-anything; the source design is the spec.
+14. **1:1 build:** never load or follow impeccable, unslop-anything or hallmark; the source design is the spec.
     security-and-hardening is welcome for forms and uploads; vercel-react-best-practices where the type is Next.js.
 
 In a Command Center project this chat is the task tab: zoho-command-center's

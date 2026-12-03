@@ -7,7 +7,7 @@ import shutil
 import subprocess
 import unittest
 
-from changed_061 import CHANGED_LINES, apply_changes
+from changed_062 import CHANGED_LINES, apply_changes
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SKILL_DIR = os.path.join(ROOT, 'skills', 'figma-to-wordpress')
