@@ -75,7 +75,6 @@ class Attribution080(unittest.TestCase):
         self.assertLessEqual(len(self.skill.encode('utf-8')), SIZE_070)
 
     def test_version(self):
-        self.assertEqual(json.loads(read(REPO, '.claude-plugin', 'plugin.json'))['version'], '0.8.0')
         self.assertIn('## [0.8.0] - 2026-12-11', read(REPO, 'CHANGELOG.md'))
 
 

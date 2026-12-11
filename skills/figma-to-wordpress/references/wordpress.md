@@ -62,6 +62,8 @@ page with the type scale and colours, deleted after), `_figma/` answers 403.
   Settings: one group with tabs across the top (the kit's field builder default, placement "top"; "left" only when
   the developer asks), plus the kit's Leads portal group when the profile names a portal (the builder writes it
   then; keep it when the example spec is replaced): the kit's `references/build.md` > Theme Settings (0.9.12 or later).
+- Global values (phone, email, prices, hours): the kit's, as they are (Theme Settings > Global values). Content and
+  Yoast text write `{phone}`, never the typed value; the theme's `AGENTS.md` lists the names.
 - Field names editors understand (labels in plain words, instructions where needed, defaults from Figma).
 - Images go into the Media Library and into their fields (never hard-coded); the theme prints them with
   `wp_get_attachment_image()` and correct `sizes`, the LCP image with `fetchpriority="high"` and no lazy loading.

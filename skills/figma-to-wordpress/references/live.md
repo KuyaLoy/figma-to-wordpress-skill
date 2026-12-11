@@ -10,6 +10,8 @@ of the report uses > The report.
   three core plugins and none of the live list; its `plugin-check.py` proves it. After live QA is at 0 and the
   report is done, Duplicator is deleted (`--done --files`). The developer types every live password and licence
   key.
+- **Nova (WordPress):** at go-live, convert-to-wordpress's `scripts/report/nova-ready.py` on the live address; the
+  go-live report says "Nova: <lead> connects and confirms." Never install Nova or say it is connected.
 - **Next.js:** deploy where the task says (Vercel unless it names a host); environment variables typed by the
   developer in the host's settings; the domain and redirects as the task says.
 - **Leads portal** (both targets): only when the profile names one (convert-to-wordpress's

@@ -5,6 +5,20 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-11
+
+Global values and the Nova line at a WordPress go-live (convert-to-wordpress 0.17.0, landing-page 0.5.0).
+
+### Changed
+
+- `references/wordpress.md`: global values come from the convert-to-wordpress kit (Theme Settings > Global values);
+  content and Yoast text use `{phone}`, never the typed value; the theme's AGENTS.md lists them.
+- `references/nextjs.md`: global values are the landing starter's `values` in `site.ts` and `applyTokens()`.
+- `references/live.md`: a WordPress go-live runs convert-to-wordpress's `scripts/report/nova-ready.py` on the live
+  URL and the report says "Nova: <lead> connects and confirms."; the skill never installs Nova or says it is
+  connected (only the lead can tell).
+- Tests: `tests/changed_090.py` lists the three new bullets; the version is pinned in `test_global_values_090.py`.
+
 ## [0.8.0] - 2026-12-11
 
 The company's new attribution standard (convert-to-wordpress 0.16.0, landing-page 0.4.0). The lead email now opens

@@ -33,6 +33,9 @@ WordPress; only the stack differs.
   as small as possible.
 - Content: one typed file per page in `src/content/` (the Figma copy verbatim), unless the task names a CMS; then
   the CMS's schema follows the same sections.
+- Global values (phone, email, prices, hours): the landing-page starter's, copied as they are: `values` in
+  `src/content/site.ts` and `applyTokens()` (`src/lib/tokens.ts`). Content and metadata write `{phone}`, never the
+  typed value.
 - Images: `next/image` with the real `width` and `height`, `sizes` matching the layout at each breakpoint,
   `priority` (and `fetchPriority="high"`) only on the LCP image, everything else lazy. Assets in `public/images/`.
 - SVG icons as components or files, keeping their width and height.
