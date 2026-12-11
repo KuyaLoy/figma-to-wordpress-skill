@@ -7,7 +7,7 @@ import shutil
 import subprocess
 import unittest
 
-from changed_062 import CHANGED_LINES, apply_changes
+from changed_070 import CHANGED_LINES, STEPS_070, apply_changes
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SKILL_DIR = os.path.join(ROOT, 'skills', 'figma-to-wordpress')
@@ -122,7 +122,7 @@ class Slim(unittest.TestCase):
         for heading, level in (('The section loop (phase 2)', '###'),
                                ('QA (after each phase, and the loop at the end)', '##')):
             want = flat(section(old, heading, level))
-            for x, y in STEPS_040:
+            for x, y in STEPS_040 + STEPS_070:
                 want = want.replace(x, y)
             self.assertEqual(flat(section(self.steps, heading)), want, heading)
 

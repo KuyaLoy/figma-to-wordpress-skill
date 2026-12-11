@@ -29,3 +29,6 @@ Open this file once, at the start (after the task is saved). Paths are relative 
    `assets/plan/PLAN.template.md`. Form attribution is built in by default; the rest are recommendations: the
    developer decides, approved ones go into the plan, the others into the report. Anything else that changes the
    work (a risk, a blocker, a better way) is said in one line as soon as it is known, never first at done.
+   **Two more plan lines** (0.7.0): `Design skill: none (1:1 guard: the design is the spec)` (rule 14 wins: no
+   design skill runs on a 1:1 build), and `QA scope:` the build's pages, the whole task (`references/qa.md` section
+   13).

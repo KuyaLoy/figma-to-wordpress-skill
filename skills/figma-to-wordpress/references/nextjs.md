@@ -28,7 +28,7 @@ WordPress; only the stack differs.
   one gets one in the footer's own style. Dynamic, never hard-coded in the component: `agencyBadge` (image, link,
   alt) in `src/content/site.ts`, filled from the developer's profile `branding`; its `hide` works only with the
   task's note that the client asked. SVG is fine on the web. Where Figma lacks it, a known diff in the footer's
-  pixel check (`references/qa.md` section 3).
+  pixel check (pixel-perfect builds) (`references/qa.md` section 3).
 - Server Components by default; `'use client'` only for the interactive part (menu toggle, slider, accordion), kept
   as small as possible.
 - Content: one typed file per page in `src/content/` (the Figma copy verbatim), unless the task names a CMS; then

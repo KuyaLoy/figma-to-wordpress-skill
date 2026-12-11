@@ -5,6 +5,44 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-11
+
+Faster QA, same quality. Responsive checks took screenshots and pixel diffs per section, per width and per pass
+(image work multiplied), and QA passes could wander outside the task; both made QA run long.
+
+### Changed
+
+- Responsive QA uses three widths: 1440 (desktop), 768 (tablet) and the phone (the design's mobile frame, usually
+  375, else 390); no other breakpoint sweep. Per page and width: one DOM run to `_figma/logs/` (check.mjs's page
+  rows plus a short script for text size, tap targets, stretched images and anything past the edge), then one
+  scaled-down screenshot read once: does it look right, and at 1440 and the phone does it look like the design
+  (same sections, order, content, colours, fonts, spacing close). Re-check passes look again only at changed pages
+  (`references/qa.md` section 12, with the script).
+- No pixel diff by default: Figma renders are saved and the pixel diff runs only when the brief or the lead says
+  pixel-perfect. check.mjs's numbers (boxes, type, colour, images, states) stay the 1:1 evidence at 1440 and the
+  phone.
+- `scripts/check.mjs`: the default `--sweep` is 768 (was 320, 768, 1024, 1280, 1920); the designed widths stay
+  1440 and 375 (the design's frames).
+- SKILL.md: the check.mjs row, rule 3 (pixel diff only when pixel-perfect; 768 holds) and rule 10 (QA's scaled shot
+  per page and width); the QA section points at the scope and the widths; shorter wording in "In other tools", so
+  SKILL.md does not grow.
+- `references/qa.md` sections 1, 3, 4, 5, 6, 8 and 10, `figma.md`, `phase-steps.md`, `wordpress.md`, `nextjs.md`
+  and the README match.
+- The older "nothing lost" tests read the wording changes from `tests/changed_070.py`; the 0.6.0 test compares the
+  references with the 0.7.0 changes applied; the section 11 test finds it by name; the version pin moves to the
+  0.7.0 test.
+
+### Added
+
+- `references/qa.md` section 13, QA scope fixed before pass 1: the pages, sections or files the task changed or
+  named, plus the shared parts they touch (a full build: its pages). Anything outside it goes under "Findings (not
+  touched)", never into a fix pass or an option that grows the task; no "A or B" option that adds scope; a fix pass
+  adds no pages. The read-only reader's brief names the scope.
+- `references/start.md`: two plan lines, `Design skill: none (1:1 guard: the design is the spec)` and `QA scope:`.
+- `tests/test_qa_070.py`: three widths, no sweep, the check.mjs defaults, no pixel diff by default, the scope lock,
+  the design skill line, SKILL.md no larger than 0.6.2, the version.
+- `tests/changed_070.py`: the 0.7.0 wording changes, applied after 0.6.0's to 0.6.2's.
+
 ## [0.6.2] - 2026-12-03
 
 hallmark under the 1:1 guard. hallmark (a design skill for new pages) triggers on "build or design something new",

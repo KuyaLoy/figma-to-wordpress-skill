@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import unittest
 
-from changed_062 import CHANGED_LINES
+from changed_070 import CHANGED_LINES, apply_refs_070
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SKILL_DIR = os.path.join(ROOT, 'skills', 'figma-to-wordpress')
@@ -113,7 +113,7 @@ class LeanCC(unittest.TestCase):
             if r == 'progress.md':
                 self.assertTrue(now.startswith(prev.split('## The live page')[0]))  # a section added, nothing changed
             else:
-                self.assertEqual(now, prev, r)
+                self.assertEqual(now, apply_refs_070(r, prev), r)  # 0.7.0 changed some, listed
 
 
 if __name__ == '__main__':

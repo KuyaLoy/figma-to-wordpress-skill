@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import unittest
 
-from changed_062 import CHANGED_LINES, apply_changes
+from changed_070 import CHANGED_LINES, apply_changes
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SKILL_DIR = os.path.join(ROOT, 'skills', 'figma-to-wordpress')
@@ -57,8 +57,8 @@ class LeanOutput(unittest.TestCase):
 
     def test_qa_section_11(self):
         heads = re.findall(r'(?m)^## (.+)$', self.qa)
-        self.assertEqual(heads[-1], '11. Long output to a log (every command)')
-        s11 = flat(section(self.qa, heads[-1]))
+        self.assertIn('11. Long output to a log (every command)', heads)  # 0.7.0 added 12 and 13 after it
+        s11 = flat(section(self.qa, '11. Long output to a log (every command)'))
         for s in ('`check.mjs`', '`_figma/logs/<step>.log`', '2>&1', 'Out-File -Encoding utf8', '`_plan/logs/`',
                   '--no-audit --no-fund --loglevel=error', '--reporter=line', '-q --report=summary',
                   '--no-interaction --no-progress', '--porcelain', 'never served and never committed', 'rule 8'):

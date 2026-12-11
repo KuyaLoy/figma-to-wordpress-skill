@@ -43,8 +43,8 @@ Read the file's pages with `get_metadata`, then each candidate page's top-level 
 1. **Final page and frames.** Which Figma page is the build source; for each website page its desktop frame id and
    mobile frame id (and tablet if designed). No label says "final": take the latest complete set, say why, list the
    others as alternatives never built. Drafts, archives, low-opacity frames and loose renders are never built.
-2. **Breakpoints.** The designed widths (usually 1440 and 375). These are the 1:1 widths; every other width only
-   has to look right.
+2. **Breakpoints.** The designed widths (usually 1440 and 375). These are the 1:1 widths; QA also checks 768 (tablet) and
+   no other width (`references/qa.md` section 12).
 3. **Tokens.** `get_variable_defs` on the main frames. Few or no variables: infer them from the nodes (colours, font
    families, sizes, weights, line heights, letter spacing, radii, shadows, spacing steps, container width) and say
    they are inferred. Write `_figma/tokens.json`:
@@ -91,7 +91,7 @@ About 20 to 40 lines, values only, so a resumed chat never calls Figma again for
 
 ## Comparing with Figma
 
-Numbers first. The check script compares each section with Figma: its box, a pixel diff against Figma's 1x render
-(`_figma/qa/figma/<page>--<section>@<W>.png`, downloaded once by the `get_screenshot` URL, `references/qa.md`),
-and the `el@W` and `state@W` values. The read-only QA check opens images only for what failed. Never request the
+Numbers first. The check script compares each section with Figma: its box, the `el@W` and `state@W` values, and only when
+the brief or the lead says pixel-perfect a pixel diff against Figma's 1x render
+(`_figma/qa/figma/<page>--<section>@<W>.png`, downloaded once by the `get_screenshot` URL, `references/qa.md`). The read-only QA check opens images only for what failed. Never request the
 same render twice, and never bring a render into the chat to compare by eye.

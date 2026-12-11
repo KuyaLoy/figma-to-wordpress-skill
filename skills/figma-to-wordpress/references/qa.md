@@ -5,7 +5,8 @@ full QA run over everything, then fix passes, each re-checking what it changed, 
 10). Numbers come first: the check script measures, and pictures are opened only for what failed.
 
 Open only the section the step needs: 1 to 4 for a section's spec and check, 5 for long content, 6 and 8 for the
-read-only check, 7 at every phase gate, 9 and 10 for findings and the fix loop, 11 for any long command.
+read-only check, 7 at every phase gate, 9 and 10 for findings and the fix loop, 11 for any long command, 12 and 13
+for the widths and the QA scope.
 
 ## 1. The check script (every section, every phase)
 
@@ -20,14 +21,14 @@ Per route, at the designed widths (default 1440 and 375, `--widths`):
   ellipses are allowed), one H1, images without `alt`, broken or soft images at DPR 2, lazy images above the fold,
   temporary Figma asset URLs, title, meta description, canonical, `lang`.
 - **Section box:** every `data-section` box against the spec's `box@W` line.
-- **Pixel diff:** each section against Figma's render of it, when `_figma/qa/figma/<page>--<section>@<W>.png`
-  exists (section 3). The section is shot at CSS scale with motion off, lazy images loaded and fonts ready. A
+- **Pixel diff** (pixel-perfect only, section 12): each section against Figma's render of it, when
+  `_figma/qa/figma/<page>--<section>@<W>.png` exists (section 3). The section is shot at CSS scale with motion off, lazy images loaded and fonts ready. A
   failure keeps `<page>--<section>@<W>-diff.png` and `-site.png` in `_figma/qa/diff/`.
 - **Elements:** each `el@W` line in the spec (headings, text, buttons, images), measured from computed styles.
 - **States:** each `state@W` line: the script hovers, focuses (keyboard style), clicks or swipes, waits
   `--settle` ms (default 400), then measures. One fresh page load per state.
 
-At the sweep widths (default 320, 768, 1024, 1280, 1920, `--sweep`): overflow and clipped text only.
+At the tablet width (default 768, `--sweep`): overflow and clipped text only. No other sweep (section 12).
 
 Full JSON in `_figma/qa/check-<time>.json`, full-page shots in `_figma/qa/shots/`; the screen shows one summary
 line and at most 30 issue lines. Exit 0 = no issues, 1 = issues, 2 = the check could not run.
@@ -67,9 +68,10 @@ state@375: swipe .testimonials .swiper => .swiper-slide:nth-child(2) visible=1
   open, tab two, accordion open, next slide). Figma has no variant for a state: the gap's built look goes in the
   spec, marked "(gap)".
 
-## 3. Figma renders for the pixel diff
+## 3. Figma renders for the pixel diff (pixel-perfect only)
 
-For each section and designed width, once, when its spec is written: Figma's `get_screenshot` for that node with
+Only when the brief or the lead says pixel-perfect (section 12). Then for each section and designed width,
+once, when its spec is written: Figma's `get_screenshot` for that node with
 `maxDimension` set to the node's longer edge (so the render is 1x). Download the returned URL straight to
 `_figma/qa/figma/<page>--<section>@<W>.png` with the shell (`curl -L -o <file> "<url>"`; Windows PowerShell 5.1:
 `curl.exe`; any shell: `python3 -c "import sys, urllib.request as u; u.urlretrieve(*sys.argv[1:])" "<url>" <file>`);
@@ -84,7 +86,7 @@ Defaults until the first real build sets the final ones (those go into this tabl
 | Check | Passes when | Option |
 |---|---|---|
 | Section box | within 1 px at 1440, 2 px at 375 | `--tol 1440:1,375:2` |
-| Pixel diff | at most 2% of the section's pixels differ (pixelmatch threshold 0.1, anti-aliasing ignored) | `--max-diff 0.02` |
+| Pixel diff (pixel-perfect only) | at most 2% of the section's pixels differ (pixelmatch threshold 0.1, anti-aliasing ignored) | `--max-diff 0.02` |
 | Font size / line height / letter spacing | within 0.5 / 1 / 0.1 px | `--marks size=0.5,line=1,tracking=0.1` |
 | Weight, family, object-fit, object-position, visible, focus ring | exact | |
 | Colour and background | each channel within 3 of 255, alpha within 0.02 | `--marks color=3` |
@@ -107,7 +109,7 @@ at twice the rows, an image of the wrong ratio).
   by its ID (the marker finds it).
 - **Next.js:** a route `/qa-long-content` built from a long copy of the content file; deleted before live.
 
-Run `check.mjs` on the test pages at the designed and sweep widths; its findings are overflow, clipped text and
+Run `check.mjs` on the test pages at the three widths (section 12); its findings are overflow, clipped text and
 broken layout (they have no Figma render).
 
 ## 6. The read-only check (every phase)
@@ -123,7 +125,8 @@ conversation); without subagents, a new chat with the same brief. The chat that 
 > Then the checklist items the script can't measure. Then review the code the phase changed (`git diff` since the
 > last phase gate) against the code checklist and the self-check output. Return findings only, one line each:
 > severity (blocker, major, minor), page/section or file:line, what is wrong, what Figma or the rule says, what
-> the site or code does. No style opinions beyond the rules. At most 40 lines.
+> the site or code does. No style opinions beyond the rules. Check only the QA scope ([the plan's `QA scope:`
+> line]); anything outside it goes under "Findings (not touched)". At most 40 lines.
 
 It returns findings; the building chat adds them (`progress.py finding add`), merging duplicates. The code review
 runs at every phase gate, not only the first ones.
@@ -152,7 +155,8 @@ SKILL.md rule 13 in commands. Run in the theme (WordPress) or the app (Next.js);
 - **Setup:** site loads, admin or dev server works, plugins or packages as planned, tokens and fonts render, no
   notices or console errors, private files answer 403 (WordPress) or are outside `public/` (Next.js); the starter
   chosen by the rule and the reason in the plan; only the kit files the site uses.
-- **Pages:** the check is clean at 1440 and 375 (boxes, pixels, elements, states); between widths nothing breaks;
+- **Pages:** the check is clean at 1440 and the phone (boxes, elements, states; pixels when pixel-perfect); at 768
+  nothing breaks; each page looks right on its screenshots (section 12);
   the long content test pages hold; menus and mobile menu work by mouse, touch and keyboard; sliders drag; video
   plays as designed; every page editable in ACF and the edit shows on the page (WordPress); no hard-coded content
   that belongs in a field; every section has its el and state lines; the footer carries the agency badge with its
@@ -192,16 +196,16 @@ items in code already reviewed, and a second full pixel run of 600 shots found n
 
 1. **Before every QA run, the self-check** (section 7; on WordPress also the kit's pre-QA self-check, below). What
    it finds is the build's own work, fixed first, not a finding. It checks less than QA, never instead of it.
-2. **One full run per site,** after phase 4: the check script over every route at every width plus the overflow
-   sweep, the long content pages, the code gates, and a fresh read-only review of all the site's code with the full
+2. **One full run per site,** after phase 4: the check script over every route of the QA scope (section 13) at the three
+   widths (section 12), the long content pages, the code gates, and a fresh read-only review of all the site's code with the full
    checklist (`progress.py now "Full QA run"` and publish first; findings with `--phase "qa run 1"`). Its findings
    are the fix list.
 3. **Fix pass:** every open finding, blockers and majors first; a finding that is right as it is becomes `decided`
    with the reason (section 9). Publish after each fix batch.
 4. **Re-check, scoped to the change** (`--phase "qa run <n>"` for what it finds): re-check every fixed item (the
    check for its section and widths, then `finding fix`); a fresh read-only review of the changed files and their
-   callers, in full (`git diff` since the last run); the check script's pixel and element checks only on the
-   routes whose rendering changed. Which routes: a route renders a changed template, component, section or
+   callers, in full (`git diff` since the last run); the check script's element checks (pixel when pixel-perfect) and the
+   responsive pass only on the routes whose rendering changed. Which routes: a route renders a changed template, component, section or
    content file; a change to global CSS, the tokens, the layout, the header or footer, or a shared script changes
    every route that loads it, so it re-runs them all. WordPress: the kit's `changed-routes.py` proves which
    (below).
@@ -235,3 +239,54 @@ most 30 issue lines on screen.
   four scores read from the JSON; `-q` or `--quiet` where a tool has it.
 - `_figma/logs/` is inside `_figma/`, so it is never served and never committed (SKILL.md > Project files). No log
   holds a password, licence key or API key (rule 8): mask one before it is written.
+
+## 12. Responsive QA: three widths (every phase's QA)
+
+Three widths, no other breakpoint sweep: **1440** (desktop), **768** (tablet) and the phone: the design's mobile
+frame width (usually 375), else **390**. Per page in the QA scope (section 13) and per width, in this order:
+
+1. **One DOM run**, output to `_figma/logs/responsive-<page>@<width>.txt`: check.mjs's page rows (horizontal
+   overflow, clipped text, console errors; the menu's `state@` line opens and closes it) plus the script below (in
+   Playwright's `page.evaluate` or the browser tool's JavaScript) for text at least about 14 px on the phone, tap
+   targets about 44 px, stretched images and anything past the edge. Each line is a candidate: the screenshot
+   confirms it.
+2. **One screenshot per page per width**, scaled down (about half size), read once: does it look right (layout,
+   spacing, order)? At 1440 and the phone it also looks like the design: the same sections, order, content,
+   colours and fonts, spacing close. Never a screenshot per section or per breakpoint.
+3. **Re-check passes** look again only at the pages that changed (section 10).
+
+check.mjs stays the 1:1 evidence in numbers at 1440 and the phone (boxes, type, colour, images, states; no image
+tokens). **No pixel diff by default:** the Figma renders (section 3) and the pixel diff with its pass mark run only
+when the brief or the lead says pixel-perfect.
+
+(() => {
+  const W = document.documentElement.clientWidth, phone = W < 768, out = [];
+  const tag = (e) => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.classList[0] ? '.' + e.classList[0] : '');
+  if (document.documentElement.scrollWidth > W) out.push(`h-scroll: page ${document.documentElement.scrollWidth} px`);
+  for (const e of document.body.querySelectorAll('*')) {
+    const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+    if (!r.width || !r.height || s.visibility === 'hidden' || r.left >= W) continue;
+    if (r.right > W + 1) out.push(`past the edge: ${tag(e)}`);
+    if (/hidden|clip/.test(s.overflow) && e.scrollWidth > e.clientWidth + 1 && e.innerText.trim()) out.push(`cut off: ${tag(e)}`);
+    const text = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+    if (phone && text && parseFloat(s.fontSize) < 14) out.push(`text ${s.fontSize}: ${tag(e)}`);
+    if (phone && e.matches('a, button, input, select, textarea, [role="button"]') && !e.closest('p')
+      && (r.width < 44 || r.height < 44)) out.push(`tap ${Math.round(r.width)}x${Math.round(r.height)}: ${tag(e)}`);
+    if (e.tagName === 'IMG' && e.naturalWidth && s.objectFit === 'fill'
+      && Math.abs(r.width / r.height - e.naturalWidth / e.naturalHeight) > 0.03) out.push(`stretched: ${tag(e)}`);
+  }
+  return [...new Set(out)].slice(0, 40).join('\n') || 'OK responsive: 0 found';
+})();
+
+## 13. QA scope: fixed before pass 1
+
+Before the first QA pass, write the QA scope as the `QA scope:` line in `_figma/plan.md`: the pages, sections or
+files the task changed or named, plus the shared parts those changes touch (header, footer, a template, the tokens or
+global CSS). A full build's scope is the build's pages: the whole task. A change after launch: only what it changed
+and what that shares.
+
+- Every QA pass, re-check and read-only reader checks only that list.
+- Anything found outside it goes under "Findings (not touched)" in the stop report and `_figma/report.md`: never into
+  a fix pass, never into an option that grows the task.
+- No "A or B" option that adds scope: take the in-scope path yourself and list the rest as a follow-up.
+- A fix pass never adds pages to the scope. The fix loop still runs until a re-check finds 0, inside the scope.

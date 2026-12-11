@@ -18,10 +18,10 @@ How it works:
 - **Phase by phase**: setup, pages (section by section, one small Figma call per section, values saved to disk),
   forms and email, SEO, security and speed. QA after each phase only collects findings; after the last phase the
   whole list is fixed, then QA runs again until it finds 0. Then your go, then live.
-- **1:1, by numbers**: every section within 1 px of Figma at 1440 and 2 px at 375, then a pixel diff against
-  Figma's render and checks of each heading, text, button and image (font, size, weight, line height, letter
-  spacing, colour, crop) and of hover, focus, menus, tabs and sliders. Images are opened only for failures.
-  Nothing cut or overflowing at other widths, also with every field filled long; images sharp on retina screens.
+- **1:1, by numbers**: every section within 1 px of Figma at 1440 and 2 px at 375, then checks of each heading, text, button and image (font, size, weight, line height, letter
+  spacing, colour, crop) and of hover, focus, menus, tabs and sliders. A pixel diff against Figma's render only when the task asks for pixel-perfect.
+  Images are opened only for failures and one scaled screenshot per page and width. Nothing cut or overflowing at
+  768, also with every field filled long; images sharp on retina screens.
 - **Optimized by default**: SEO standard, speed built in (PageSpeed Insights aimed at a pass, not a must; the design
   is never changed for a score).
 - **A progress page** shows what is happening now and what is done: Now/Next and the update time at the top,

@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import unittest
 
-from changed_062 import CHANGED_LINES, apply_changes
+from changed_070 import CHANGED_LINES, apply_changes
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SKILL_DIR = os.path.join(ROOT, 'skills', 'figma-to-wordpress')
@@ -189,7 +189,7 @@ class TokenDiet(unittest.TestCase):
             lines = {line.strip() for line in now.splitlines()}
             for line in prev.splitlines():
                 t = line.strip()
-                if t and t not in lines and not any(t.startswith(c) for c in CHANGED_REFS_040 + CHANGED_REFS_041
+                if t and t not in lines and t not in CHANGED_LINES and not any(t.startswith(c) for c in CHANGED_REFS_040 + CHANGED_REFS_041
                                                                      + CHANGED_REFS_050):
                     self.assertIn(t, have, f'lost from 0.3.2 {r}: {t}')
 

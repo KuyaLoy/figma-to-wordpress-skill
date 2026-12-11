@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// check.mjs: numeric check of a Figma build at the designed widths plus an overflow sweep. Full result on disk,
+// check.mjs: numeric check of a Figma build at the designed widths plus the tablet width. Full result on disk,
 // a short summary on screen. Needs Playwright in the project (or globally); pixel diffs also need pixelmatch and pngjs:
 //   npm i -D playwright pixelmatch pngjs && npx playwright install chromium
 //
 //   node check.mjs --base http://example.test --route / [--route /about/] [--page home] [--section hero]
 //   node check.mjs --base http://example.test --progress _figma/progress.json      (every page's route)
-//   options: --spec-dir _figma/spec  --out _figma/qa  --widths 1440,375  --sweep 320,768,1024,1280,1920
+//   options: --spec-dir _figma/spec  --out _figma/qa  --widths 1440,375  --sweep 768
 //            --tol 1440:1,375:2  --max-diff 0.02  --marks size=0.5,line=1,tracking=0.1,color=3,opacity=0.02
 //            --settle 400  --no-shots  --no-pixel  --no-states
 //
@@ -16,7 +16,8 @@
 //   el@375: img.hero-photo w=343 h=257 fit=cover pos="50% 30%"
 //   state@1440: hover .btn-primary bg=#c2321f color=#ffffff
 //   state@375: click .menu-toggle => .mobile-menu visible=1
-// A Figma render <out>/figma/<page>--<section>@<width>.png (1x) turns on the pixel diff for that section and width;
+// A Figma render <out>/figma/<page>--<section>@<width>.png (1x, saved only for a pixel-perfect build) turns on the
+// pixel diff for that section and width;
 // failing diffs are kept in <out>/diff/. Exit code: 0 no issues, 1 issues found, 2 the check could not run.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,7 +27,7 @@ import { pathToFileURL } from 'node:url';
 export const MARKS = { size: 0.5, line: 1, tracking: 0.1, color: 3, opacity: 0.02, radius: 0.5 };
 
 function parseArgs(argv) {
-  const a = { route: [], widths: '1440,375', sweep: '320,768,1024,1280,1920', tol: '1440:1,375:2',
+  const a = { route: [], widths: '1440,375', sweep: '768', tol: '1440:1,375:2',
     out: '_figma/qa', specDir: '_figma/spec', shots: true, pixel: true, states: true, maxDiff: 0.02,
     marks: '', settle: 400 };
   for (let i = 0; i < argv.length; i++) {

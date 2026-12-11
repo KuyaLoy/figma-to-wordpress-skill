@@ -30,7 +30,7 @@ Paths are relative to this file's folder. Read a reference only when its step co
 | `scripts/progress.py` | Now/Next, pages, sections, statuses, findings, log; renders the progress page | Every step |
 | `scripts/live.py` | The live progress page and its database rows (called by progress.py) | Never by hand |
 | `scripts/oneoff.py` | The self-check searches in Python, for any shell | Every phase gate |
-| `scripts/check.mjs` | Numbers at 1440 and 375 (boxes, pixel diff against Figma, type, colour, images, states) plus an overflow sweep; summary only | Every section, every phase |
+| `scripts/check.mjs` | Numbers at the designed widths (boxes, type, colour, images, states; pixels only if pixel-perfect) plus 768; summary only | Every section, every phase |
 
 WordPress builds also use the **convert-to-wordpress** skill's kit (setup scripts, theme, fields, forms, SEO,
 launch): `references/wordpress.md` says which parts and where to find it. Never copy its rules here; read them there.
@@ -38,9 +38,8 @@ launch): `references/wordpress.md` says which parts and where to find it. Never 
 ## In other tools (Codex, Antigravity, T3 Code and others)
 
 The steps are plain words. Where one names a Claude tool, open convert-to-wordpress's `references/agents.md` > Per
-tool (0.9.14 or later: install folders, loading the skill, asking, subagents, the browser, the context meter, the
-title) and do what its column says. This skill's own steps there:
-`references/other-tools.md` (read it once at the start in those tools).
+tool (0.9.14 or later) and do what its column says. This skill's own steps there: `references/other-tools.md`
+(read it once, at the start).
 
 ## Rules (always)
 
@@ -52,10 +51,10 @@ title) and do what its column says. This skill's own steps there:
    `_figma/brief.md`. Follow it verbatim: copy, icons, emoji, long titles, no rewording.
 3. **1:1 from real values, checked by numbers.** Build from Figma's data (`get_design_context`, variables), never
    by eye from a screenshot. Done standard at the designed widths (usually 1440 and 375): every section's box
-   within 1 px of Figma on desktop and 2 px on mobile, and inside it the pixel diff, type, colours, images and
-   states within the pass marks (`references/qa.md`). Between and beyond them nothing overflows, is cut, squashed
-   or stretched, also with long content. A mismatch is accepted only with numeric proof that Figma itself is
-   inconsistent; log it as a decision.
+   within 1 px of Figma on desktop and 2 px on mobile, and inside it type, colours, images and states within the
+   pass marks (`references/qa.md`); a pixel diff only when the brief or lead says pixel-perfect. At 768 nothing
+   overflows, is cut, squashed or stretched, also with long content. A mismatch is accepted only with numeric proof
+   that Figma itself is inconsistent; log it as a decision.
 4. **Small Figma calls.** One node per call: the section being built, desktop and mobile. Save what it returns once
    to `_figma/spec/` and re-read the file, never the page again. Large pages: `get_metadata` first, then one section.
 5. **Straightforward.** Decide what has a sensible default and log it (`progress.py log`, and "Decisions" in the
@@ -79,7 +78,8 @@ title) and do what its column says. This skill's own steps there:
 9. **Live only after the developer's go.** A backup before any live change, one change at a time, a rollback named.
 10. **Spend less.** Scripts write big output to disk and print a summary. Read summaries, not whole files. Never read
     node_modules, vendor, minified, lock or build files. Numbers first: open an image only for a failing check,
-    cropped to the problem. Figma renders go to disk by URL, never into the chat.
+    cropped to the problem, and QA's scaled shot per page and width. Figma renders go to disk by URL, never into
+    the chat.
 11. **Never stop silently.** Every turn that ends without the work going on (plan ready, a phase's QA done, a
     checkpoint, a block, waiting for a go) ends with a short stop report: what was done, the state, decisions taken,
     and last `Next: <step> — waiting on <who>`. The progress page says the same (`progress.py now`, publish). Lean
@@ -175,12 +175,12 @@ re-checked). A section with an open finding shows it on the page.
 
 ## QA (after each phase, and the loop at the end)
 
-Details: `references/qa.md`. Every phase ends the same way: `check.mjs` over its routes and the code gates (rule
-13), one read-only check by a reader that never saw the build (a background subagent), every finding added once
-(nothing fixed now, except a blocker), the page published, the phase's stop report (rule 11), and straight on: no
-go is needed between phases. After phase 4: one full QA run, then fix passes, each re-checking what it changed,
-until a re-check finds 0; then the go-live gate. Open `references/phase-steps.md` > QA (after each phase, and the
-loop at the end) at every phase end (the steps with their commands).
+Details: `references/qa.md` (QA scope: section 13; widths: 12). Every phase ends the same way: `check.mjs` over
+its routes and the code gates (rule 13), one read-only check by a reader that never saw the build (a background
+subagent), every finding added once (nothing fixed now, except a blocker), the page published, the phase's stop
+report (rule 11), and straight on: no go is needed between phases. After phase 4: one full QA run, then fix passes,
+each re-checking what it changed, until a re-check finds 0; then the go-live gate. Open `references/phase-steps.md` >
+QA (after each phase, and the loop at the end) at every phase end (the steps with their commands).
 
 At the plan gate and every phase close, the stop report carries each item of `references/phase-steps.md` > What
 each phase must prove as `Pass|Fail | item | evidence`; the evidence is the tool's output, and none is Fail.

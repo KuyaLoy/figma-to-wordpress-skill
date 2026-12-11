@@ -70,7 +70,7 @@ page with the type scale and colours, deleted after), `_figma/` answers 403.
 - The agency badge in the footer's bottom bar on every site, even when Figma has none: the kit's rule as it is (its
   `references/build.md` > Agency badge, 0.12.0 or later: dynamic from Theme Settings > Branding with its link,
   hidden only with the client's recorded request). Never copied here. Where Figma lacks it, it is a known diff in
-  the footer's pixel check (`references/qa.md` section 3): noted in the footer's spec, judged by its element lines.
+  the footer's pixel check (pixel-perfect builds) (`references/qa.md` section 3): noted in the footer's spec, judged by its element lines.
 - Thank-you and 404 always exist, from the design's parts when Figma lacks them.
 
 ## Phase 3: forms and email

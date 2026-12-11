@@ -1,6 +1,5 @@
 """0.6.2: hallmark under the 1:1 guard. hallmark designs new pages ("build or design something new"), so on a 1:1
 build it could restyle the Figma design, like impeccable and unslop-anything. SKILL.md does not grow."""
-import json
 import os
 import unittest
 
@@ -24,8 +23,7 @@ class HallmarkGuard(unittest.TestCase):
     def test_skill_not_larger_than_061(self):
         self.assertLessEqual(len(self.skill.encode('utf-8')), SIZE_061)
 
-    def test_version(self):
-        self.assertEqual(json.loads(read(os.path.join(REPO, '.claude-plugin', 'plugin.json')))['version'], '0.6.2')
+    def test_changelog(self):
         self.assertIn('## [0.6.2] - 2026-12-03', read(os.path.join(REPO, 'CHANGELOG.md')))
 
 

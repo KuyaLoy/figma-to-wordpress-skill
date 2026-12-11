@@ -18,15 +18,16 @@ For every section, in page order:
 2. **Figma:** `get_design_context` for that section's desktop node and its mobile node only. Sparse answer:
    request its visible child nodes in one parallel batch. Save the values to `_figma/spec/<page>--<section>.md`
    (sizes, spacing, type, colours as token names, assets, interactions, copy) with the lines the check reads:
-   `box@W`, `el@W` for each text style, button and image, `state@W` for each variant (`references/qa.md`). Save
-   Figma's render of the node at 1x to `_figma/qa/figma/<page>--<section>@<W>.png` by its URL. Download its
+   `box@W`, `el@W` for each text style, button and image, `state@W` for each variant (`references/qa.md`). Pixel-perfect
+   only (the brief or the lead says so): Figma's render of the node at 1x to
+   `_figma/qa/figma/<page>--<section>@<W>.png` by its URL. Download its
    assets into the project (rule 7). A section that repeats one already built: reuse it, no new call.
 3. **Build** from the spec, in the project's own stack: real layout (flex, grid), never Figma's absolute
    positions; tokens, never raw values; the copy verbatim; `data-section="<slug>"` on the section's root (the
    check script finds it there). WordPress: a template part with its ACF fields, seeded
    with the Figma copy (`references/wordpress.md`). Next.js: a component with typed props.
 4. **Check:** `node <kit>/scripts/check.mjs --base <url> --route <path> --page <page> --section
-   <slug>` (1440 and 375: box, pixel diff, elements, states). Make your own mismatches match now: that is
+   <slug>` (1440 and the phone frame: box, elements, states; pixel diff when pixel-perfect). Make your own mismatches match now: that is
    building, not the fix loop. Stop when the section passes (rule 3); open the diff image only if it fails.
 5. `progress.py <dir> set <page> <section> built` (one write per section). When the page's last section is built:
    publish the progress page (`references/progress.md`: at every unit end and every stop).
@@ -39,7 +40,8 @@ re-checked). A section with an open finding shows it on the page.
 Details: `references/qa.md`.
 
 1. First `progress.py now "QA <phase>"` and publish (a QA run is a long step). Then `check.mjs` over the phase's
-   routes (and the long content test pages from phase 2) at 1440 and 375 plus the overflow sweep (320 to 1920).
+   routes inside the QA scope (and the long content test pages from phase 2) at 1440, 768 and the phone, then the
+   responsive pass (`references/qa.md` sections 12 and 13).
    It writes the full result to `_figma/qa/` and prints a summary. Then the code gates (rule 13): PHPCS, Prettier,
    ESLint and the self-check (`references/qa.md`).
 2. One read-only check by a reader that never saw the build (a subagent run in the background; in Claude Code on a
@@ -56,7 +58,7 @@ Details: `references/qa.md`.
 After phase 4: **one full QA run** over every route (findings with `--phase "qa run 1"`), then **fix passes**:
 fix every open finding (`progress.py finding fix <id>` after each, with how it was verified; publish after each
 fix batch), then re-check what the pass changed: each fixed item, a full read-only review of the changed files and
-their callers, pixel only on the routes whose rendering changed (`references/qa.md` section 10; WordPress: the
+their callers, check.mjs and the responsive pass only on the routes whose rendering changed (`references/qa.md` section 10; WordPress: the
 kit's fix loop). Blockers and majors at once; a later minor outside the changed code goes in the next pass, with no
 new full run. Repeat until a re-check finds 0 and none is open. Then publish the progress page, write the
 pre-launch part of the report (`references/live.md` > The report), and ask for the go-live gate.
@@ -77,8 +79,8 @@ logged (`progress.py status`).
   `_figma/logs/build.log`), `npx tsc --noEmit` 0;
   both: the type scale and colours from `tokens.json` on a test page (check.mjs el rows), no PHP notices (debug.log)
   and no console errors (check.mjs page rows), `_figma/` 403 or outside `public/` (curl -I).
-- **2 Pages:** every section `built` after `check.mjs` exit 0 at 1440 and 375 (box, pixel, el, state rows); the
-  sweep 320 to 1920 and the long content pages without overflow or clipped text (check.mjs); WordPress: a field
+- **2 Pages:** every section `built` after `check.mjs` exit 0 at 1440 and the phone (box, el, state rows; pixel when
+  pixel-perfect); 768 and the long content pages without overflow or clipped text (check.mjs); WordPress: a field
   edit shows on its page (wp-cli or wp-admin, then curl); Next.js: every route reads its `src/content/` file
   (grep); thank-you 200 noindex, 404 page 404 (curl -I); the footer's agency badge with its image and link on
   every page (WordPress: cwp's self-check, class `branding`; Next.js: curl and grep).
