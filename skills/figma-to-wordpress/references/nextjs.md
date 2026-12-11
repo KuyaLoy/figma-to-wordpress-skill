@@ -52,58 +52,35 @@ WordPress; only the stack differs.
 - Without JavaScript the form still posts (progressive enhancement with a Server Action).
 - Leads go only to the email and, when the profile names one, the leads portal (below), never to a database, file
   or admin page of the build's own.
-- **Where the lead came from (form attribution): the company standard,** on every lead form by default, no
-  package: the eleven fields with the same labels, posted names, order and values as convert-to-wordpress 0.12.0
-  (its `references/forms-email.md` > Where the lead came from: the table, "none" for an empty value, the extra
-  rows, the source in words), read there. The labels, in this order: Lead Source, Google Ads Campaign ID, Google
-  Click ID, Landing Page, Referrer, Lead Source Date, Form Submitted From, First Touch Source, First Visit Date,
-  First Touch Landing Page, First Touch Referrer. In Next.js:
-  - **Browser, first party only** (`src/lib/attribution.ts`, a small client module loaded once in the root layout):
-    two visits. The **first visit** in localStorage `kitwp_attr_first`, kept 90 days; the **latest campaign visit**
-    (the last one that came with campaign tags, an ad click id or from another website) in `kitwp_attr_last`, kept
-    the same way. Each: the campaign tags (utm_source, utm_medium, utm_campaign, utm_term, utm_content, utm_id), the
-    ad click ids (gclid, gbraid, wbraid, fbclid, msclkid), `gad_campaignid`, its first page with its query (without
-    any parameter whose value holds an "@"), the site that sent it (host and path), its time ("YYYY-MM-DD HH:MM"
-    UTC). Nothing leaves the browser until the visitor sends a form; nothing goes to a third party. Storage
-    blocked: the form still gets this page's values.
-  - **Consent as the kit's "auto":** Google Consent Mode in the dataLayer. A page that sets a consent default has
-    a banner: the visits go to localStorage only once `ad_storage` or `analytics_storage` is granted; until then,
-    and after an update with neither granted, only this visit is kept (sessionStorage), and a decline removes the
-    stored visits. No consent default on the page: no banner, stored as above. Either way the form gets this
-    visit's values.
-  - **Hidden fields on every lead form,** filled at load, on first focus and at submit. The latest campaign visit:
-    `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `utm_id`, `gclid`, `gbraid`, `wbraid`,
-    `fbclid`, `msclkid`, `gad_campaignid`, `landing_page`, `referrer`, `last_seen`. The first visit:
-    `first_source`, `first_medium`, `first_campaign`, `first_term`, `first_content`, `first_id`, `first_gclid`,
-    `first_gbraid`, `first_wbraid`, `first_fbclid`, `first_msclkid`, `first_gad_campaignid`, `first_landing_page`,
-    `first_referrer`, `first_seen`.
-  - **Checked on the server** (`src/lib/attribution-server.ts`, `import 'server-only'`, called by every form's
-    action): only those names, strings, cleaned, capped (1000 for the landing pages, 500 for the referrers, 16 for
-    the times, 200 for the rest), http(s) addresses only; anything else dropped. Then the server works out the
-    eleven (a posted standard name is always replaced); the two dates in the site's time zone (`timeZone` in
-    `src/content/site.ts`). Without JavaScript the form page's own address (the `Referer` header) gives its
-    campaign tags and click ids. Reporting only: never used to decide anything about a lead.
-  - **The lead email's Lead Attribution table,** under the lead details, in the HTML and the plain-text part
-    ("Label: value" lines), every value escaped: a title row "Lead Attribution", bold, on the design's brand colour
-    (from the tokens) with black (#1a1a1a) or white text, whichever has the higher contrast (no brand colour:
-    #28292D with white); the eleven rows in order, then the extra rows; label cells grey (#fafafa), a 38% label
-    column, 1px #dddddd borders, Arial 13px. "Form Submitted From" comes from the server's own record, so it shows
-    without JavaScript too.
-  - **No CRM or app connection for Next.js builds yet:** the eleven go to the lead email (and, under their posted
-    names, to the leads portal when the profile names one); the developer says when and how a connection comes.
-  - **The conversion:** at submit the form's client part stores the form's name, source, medium and the time in
-    sessionStorage `kitwp_lead`; `/thank-you` pushes one `generate_lead` to the dataLayer with `form_name`,
-    `lead_source` and `lead_medium` when that entry is under 30 minutes old, then removes it, so a refresh or a
-    direct visit pushes nothing.
+- **Where the lead came from (form attribution): the company standard,** on every lead form by default. Pointed
+  to, never copied here:
+  - **The rules:** convert-to-wordpress's `references/forms-email.md` > Where the lead came from (0.16.0 or later):
+    channel, platform, intent score, the journey, consent, the one `attribution` field and its server checks, the
+    lead record and `generate_lead`.
+  - **The code:** the landing-page skill's Next.js starter (`assets/nextjs-starter/`, 0.4.0 or later), copied as
+    it is: `src/lib/attribution.ts`, `attribution-fields.ts`, `attribution-server.ts` and `lead-email.ts` (with
+    `lead-schema.ts`, which it imports); `src/components/Attribution.tsx` (root layout) and `ThankYouEvent.tsx`
+    (the thank-you page); the `site.ts` exports they read (`site` with `agencyBadge`, `brandColour`, `timeZone`;
+    `leadForm` with `autoReply`; `attribution`), named as in the starter. Its `src/app/api/lead/route.node.ts`
+    shows the server side (`parseAttribution`, `cleanAttribution`, `leadEmail`, `autoReplyEmail`) and
+    `LeadForm.tsx` the form side (`data-lead-form`, `fillLeadForm`, `rememberLead`). Settings change in `site.ts`.
+  - **The lead email:** first line "HOT LEAD · Intent 45/100", the form's rows, then "Where this lead came from"
+    and "What they did", each row only when it has a value.
+  - **The auto-reply:** the value blocks in `site.ts` `leadForm.autoReply` (rating text and reviews link, up to 4
+    services, up to 2 next steps), each left out while empty. Both emails end with the agency badge, linked.
+  - **No CRM or app connection for Next.js builds yet:** the lead record goes to the lead email (and to the leads
+    portal when the profile names one); the developer says when and how a connection comes.
+  - **Upgrading** a Next.js site on the 11-field block: the landing-page skill's `references/nextjs.md` >
+    Upgrading a landing site on the 11-field block.
 - **The leads portal** (only when the profile names one, as convert-to-wordpress's `references/forms-email.md` > The
   leads portal, 0.10.2 or later; without one, leads go by email only and none of this is built): a server-only
   `sendLead()` in `src/lib/leads.ts` (`import 'server-only'`), called from each form's action **whether the mail service
   succeeded or failed**, once per submission:
   - `POST` JSON to `process.env.LEADS_ENDPOINT` with `Authorization: Bearer ${process.env.LEADS_WRITE_KEY}`:
     `form` (the form's name), a unique `idempotency_key` (`crypto.randomUUID()`), the posted fields, `source_url`,
-    `ip_address` (from `x-forwarded-for`), the cleaned attribution fields under the same names (`gclid` from the
-    visit), `fbp`, `fbc` (from the `_fbp`/`_fbc` cookies). Never files, consent, the honeypot or sensitive fields
-    (health, dates of birth).
+    `ip_address` (from `x-forwarded-for`), the lead record (`leadRecord()` in `attribution-server.ts`: the eleven
+    posted names, then the new columns), `fbp`, `fbc` (from the `_fbp`/`_fbc` cookies). Never files, consent, the
+    honeypot or sensitive fields (health, dates of birth).
   - A 5 second timeout (`AbortSignal.timeout(5000)`); 200 and 202 count as delivered; any failure is logged with the
     status only and never blocks the visitor or the thank-you page.
   - Off unless both variables are set: they are set only for the live (Production) environment on the host, never
@@ -133,7 +110,7 @@ admin (domain = the live domain),
 `LEADS_ENDPOINT` and `LEADS_WRITE_KEY` set for Production only, then the GET check, which stores nothing (the
 convert-to-wordpress kit's `scripts/report/leads-check.py` works for any site; the developer runs it with the key
 from the environment or its hidden prompt), then one TEST lead per form after the developer agrees (one from a page
-opened with `?utm_source=qa&utm_medium=test&utm_campaign=launch&gclid=TEST&gad_campaignid=123`: the email's Lead
-Attribution table (and the portal, if any) shows the eleven rows with those values; a lead from a plain visit shows
-Lead Source "Direct" and "none" rows; both emails end with the agency badge, linked).
+opened with `?utm_source=google&utm_medium=cpc&utm_campaign=Test&gclid=TEST` shows "Paid Search (Google Ads)", the
+intent line and both sections (the portal, if any, gets the record); a plain visit shows "Direct"; both emails end with
+the linked badge; the auto-reply shows its value blocks only when set).
 Live QA as in SKILL.md.

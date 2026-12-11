@@ -141,9 +141,9 @@ Steps 3 to 5 in full (what to ask, what the inventory and the plan hold): open `
 
 ## Every site, whatever the design shows
 
-The footer and both emails (the lead email and the auto-reply) carry the agency badge with its link, dynamic,
-hidden only on the client's recorded request; every lead email has the eleven labelled attribution fields. WordPress:
-`references/wordpress.md` (convert-to-wordpress 0.12.0 or later); Next.js: `references/nextjs.md`.
+The footer and both emails (lead email, auto-reply) carry the agency badge with its link, dynamic, hidden only on
+the client's recorded request; every lead email has the intent line and both attribution sections. WordPress:
+`references/wordpress.md` (convert-to-wordpress 0.16.0 or later); Next.js: `references/nextjs.md`.
 
 ## The phases
 

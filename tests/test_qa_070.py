@@ -3,7 +3,6 @@ taken per section, per breakpoint and per pass, and because passes checked pages
 and the phone (the design's mobile frame, else 390), one DOM run and one scaled screenshot per page and width, no
 other sweep, no pixel diff unless the brief or the lead says pixel-perfect; check.mjs's numbers stay the 1:1
 evidence; the QA scope is fixed before pass 1; the plan names its design skill (none: the 1:1 guard)."""
-import json
 import os
 import re
 import unittest
@@ -68,8 +67,7 @@ class QA070(unittest.TestCase):
     def test_skill_not_larger_than_062(self):
         self.assertLessEqual(len(self.skill.encode('utf-8')), SIZE_062)
 
-    def test_version(self):
-        self.assertEqual(json.loads(read(REPO, '.claude-plugin', 'plugin.json'))['version'], '0.7.0')
+    def test_changelog_section(self):  # the version pin moved to test_attribution_080.py
         self.assertIn('## [0.7.0] - 2026-12-11', read(REPO, 'CHANGELOG.md'))
 
 

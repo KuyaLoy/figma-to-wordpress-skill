@@ -167,10 +167,10 @@ SKILL.md rule 13 in commands. Run in the theme (WordPress) or the app (Next.js);
   (local mail capture) with the right layout, recipients and reply-to; the lead email and the auto-reply in one
   branded template, each ending with the linked agency badge; a form Figma lacks in the kit's default layout
   (WordPress: the kit's `form-layout.mjs`); spam protection on; form attribution: a post from a page opened with
-  `?gad_campaignid=123&gclid=TEST&utm_source=google` shows the eleven Lead Attribution rows in order with values
-  (Lead Source "Google Ads", Campaign ID 123, Click ID TEST) in the email, CFDB7 (WordPress) and the portal payload
-  (when there is a portal), a plain post shows Lead Source "Direct" and "none" rows, a tampered or oversized value
-  is cut or dropped, and `/thank-you` pushes one `generate_lead`.
+  `?utm_source=google&utm_medium=cpc&utm_campaign=Test&gclid=TEST` shows "Paid Search (Google Ads)", the intent
+  line and both sections in the email (the record in CFDB7 on WordPress and the portal payload when there is a
+  portal), a plain post shows "Direct", the auto-reply shows its value blocks only when set, a tampered or
+  oversized value is cut or dropped, and `/thank-you` pushes one `generate_lead`.
 - **SEO, security, speed:** one H1 and heading order, titles and descriptions, canonicals, Open Graph, sitemap,
   robots, schema valid, thank-you noindex, 404 real; no secrets in code; headers and hardening; LCP image preloaded,
   images sized, fonts swap, little JS; local Lighthouse as a regression guard only.

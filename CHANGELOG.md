@@ -5,6 +5,33 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-11
+
+The company's new attribution standard (convert-to-wordpress 0.16.0, landing-page 0.4.0). The lead email now opens
+with the intent score and shows where the lead came from and what the visitor did, in place of the eleven-row table.
+`references/nextjs.md` held a prose copy of the old standard, which would drift: it now points at the rules in
+convert-to-wordpress and the code in the landing-page skill's Next.js starter.
+
+### Changed
+
+- `references/nextjs.md` > Phase 3: the "Where the lead came from" copy is replaced by pointers: the rules
+  (convert-to-wordpress `references/forms-email.md` > Where the lead came from, 0.16.0 or later), the starter files
+  copied as they are (`attribution.ts`, `attribution-fields.ts`, `attribution-server.ts`, `lead-email.ts`,
+  `Attribution.tsx`, `ThankYouEvent.tsx`, the `site.ts` exports), the lead email in one line, the auto-reply's value
+  blocks, and the upgrade path for a site on the 11-field block (landing-page `references/nextjs.md`). The leads
+  portal payload sends the lead record; the live test lead uses the new proof.
+- `references/wordpress.md`: form attribution is the kit's rule as it is from 0.16.0 (intent line, journey,
+  auto-reply value blocks from Theme Settings > Auto-reply), with the kit's upgrade section for older sites.
+- Proof lines in `references/phase-steps.md`, `qa.md` and `live.md`: a test lead from
+  `?utm_source=google&utm_medium=cpc&utm_campaign=Test&gclid=TEST` shows "Paid Search (Google Ads)", the intent line
+  and both sections; a plain visit shows "Direct"; both emails end with the linked badge; the auto-reply shows its
+  value blocks only when set.
+- SKILL.md > Every site: every lead email has the intent line and both attribution sections (convert-to-wordpress
+  0.16.0 or later); SKILL.md is smaller than 0.7.0.
+- Tests: `tests/test_attribution_080.py` pins the pointers, the proof wording, that the old standard's wording is
+  gone and the version; `test_attribution_041.py` keeps only its badge and kit pins; `tests/changed_080.py` lists the
+  changed text for the older "nothing lost" tests; the version pin moves from `test_qa_070.py` to the 0.8.0 test.
+
 ## [0.7.0] - 2026-12-11
 
 Faster QA, same quality. Responsive checks took screenshots and pixel diffs per section, per width and per pass

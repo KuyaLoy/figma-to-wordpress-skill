@@ -86,9 +86,9 @@ logged (`progress.py status`).
   every page (WordPress: cwp's self-check, class `branding`; Next.js: curl and grep).
 - **3 Forms and email:** WordPress: cwp's P3 items; Next.js: every form answers with the thank-you redirect (curl),
   the email in the local mail capture, honeypot and the task's spam protection (the markup); both: a post from a
-  page opened with `?gad_campaignid=123&gclid=TEST&utm_source=google` shows the eleven Lead Attribution rows in
-  order with values, a plain post Lead Source "Direct" and "none" rows, and the lead email and the auto-reply each
-  end with the linked agency badge (mail capture); `/thank-you` pushes one `generate_lead` (the browser's
+  page opened with `?utm_source=google&utm_medium=cpc&utm_campaign=Test&gclid=TEST` shows "Paid Search (Google
+  Ads)", the intent line and both sections, a plain post "Direct", both emails end with the linked agency badge, the
+  auto-reply's value blocks only when set (mail capture); `/thank-you` pushes one `generate_lead` (the browser's
   dataLayer); a leads portal sender only when the profile names one (the code).
 - **4 SEO, security, speed:** title, description, canonical, one H1, alt and `lang` with 0 failing rows, the LCP
   image not lazy (check.mjs page rows); sitemap and robots 200, `/thank-you` noindex, private files 403 or outside
@@ -100,7 +100,8 @@ logged (`progress.py status`).
 - **Live:** WordPress: cwp's P6 Launch and P6 Live QA items (`plugin-check.py --env live`, `live-qa.py`, track.mjs,
   PageSpeed Insights, the test leads), then Duplicator deleted (`plugin-check.py --done`); Next.js: the live address
   200 (curl -I), `check.mjs --base <live url>` exit 0, one test lead per form (the developer's confirmation:
-  the eleven rows, and the agency badge in both emails), the footer badge and its link (curl and grep),
+  "Paid Search (Google Ads)", the intent line and both sections, the badge in both emails), the footer badge and
+  its link (curl and grep),
   `generate_lead` fires (the browser's dataLayer), PageSpeed Insights mobile and desktop (scores as measured); both:
   `_figma/`, private files and the long content pages not reachable (curl -I), `_figma/report.md` with DONE first,
   the progress page republished (its URL).

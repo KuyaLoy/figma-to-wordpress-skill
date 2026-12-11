@@ -91,11 +91,12 @@ stored: CFDB7 only (0.10.1 or later), as they are. Its pre-QA self-check reports
 `lead-storage` finding (file:line). Never copied here.
 
 Form attribution: the company standard, the kit's rule as it is (its `references/forms-email.md` > Where the lead
-came from, 0.12.0 or later): built into the kit's theme on every Contact Form 7 form, nothing to set up: the first
-visit and the latest campaign visit in hidden fields, and the eleven labelled fields in order in the lead email's
-Lead Attribution table (its title row in `KITWP_BRAND_COLOUR`, set from the design's brand colour) and the CFDB7
-columns; on live every lead form is mapped in the app the profile's connector plugin feeds (its > The CRM or app).
-The hidden fields don't change the Figma look. Its consent setting
+came from, 0.16.0 or later): built into the kit's theme on every Contact Form 7 form, nothing to set up. 0.16.0
+changed it: the lead email opens with the intent line, then "Where this lead came from" and "What they did" (the
+journey; titles in `KITWP_BRAND_COLOUR`, from the design's brand colour), and the auto-reply gets value blocks
+(Theme Settings > Auto-reply fields). On live every lead form is mapped in the app the profile's connector plugin
+feeds (its > The CRM or app). A site on the 11-field block: its > Upgrading a site on the 11-field block. The one
+hidden field doesn't change the Figma look. Its consent setting
 (`KITWP_ATTRIBUTION_CONSENT`) follows the site's consent banner, decided at the plan. A WordPress site the kit did
 not build gets the same as a must-use plugin (the kit's `scripts/launch/lead-source-plugin.py`). The plan's
 Recommended additions use the kit's `assets/plan/PLAN.template.md` table.
