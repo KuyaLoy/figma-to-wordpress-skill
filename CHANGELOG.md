@@ -27,7 +27,7 @@ convert-to-wordpress and the code in the landing-page skill's Next.js starter.
   and both sections; a plain visit shows "Direct"; both emails end with the linked badge; the auto-reply shows its
   value blocks only when set.
 - SKILL.md > Every site: every lead email has the intent line and both attribution sections (convert-to-wordpress
-  0.16.0 or later); SKILL.md is smaller than 0.7.0.
+  0.16.0 or later).
 - Tests: `tests/test_attribution_080.py` pins the pointers, the proof wording, that the old standard's wording is
   gone and the version; `test_attribution_041.py` keeps only its badge and kit pins; `tests/changed_080.py` lists the
   changed text for the older "nothing lost" tests; the version pin moves from `test_qa_070.py` to the 0.8.0 test.
