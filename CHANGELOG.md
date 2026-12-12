@@ -30,14 +30,20 @@ because each pass searched wider. Documentation and tests only; no script change
   the loop ends.
 - **Pass 2 re-checks only pass 1's findings** and what their fixes touched; anything new goes on one "Seen after
   pass 1" list for the lead (something serious named first), never a new finding or pass.
-- **Two passes, then stop** (section 10, sections 9 and 13, `references/phase-steps.md`, the SKILL.md phase table and
-  QA paragraph): the full run, one fix pass, one re-check. Re-check 0: QA 0. Not 0: the remaining items go to the
-  lead in one list, each with the proposed fix; the lead's word decides (`finding fix` after the chat's own check,
-  no third reader; or `finding decide`).
+- **Two passes, a third only for client-facing errors** (section 10, sections 9 and 13, `references/phase-steps.md`,
+  the SKILL.md phase table and QA paragraph): the full run, one fix pass, one re-check. Re-check 0: QA 0. Real errors
+  that would reach the client left (wrong text, a broken link, a form, the layout): fixed, and pass 3 re-checks only
+  those; never for wording or judgment items. Then what is left goes to the lead in one list, each with the proposed
+  fix; the lead's word decides (`finding fix` after the chat's own check, no further reader; or `finding decide`).
+  Every pass after pass 1 reads only what it re-checks.
 - **Not checked:** the reader's reply and the report's "not verified" line (`references/live.md` > The report) name
   any assumption the result rests on; no list of the files read.
-- `references/qa.md` section 9 adds **Decided by the lead**: an item left after pass 2 that the lead accepts is
-  decided with `--why "the lead accepted: ..."`, next to the two existing ways.
+- `references/qa.md` section 9 adds **Decided by the lead**: an item left after the last pass that the lead accepts
+  is decided with `--why "the lead accepted: ..."`, next to the two existing ways; the **Decided** bullet drops
+  "only", so the three ways agree.
+- **Every tool** (`references/other-tools.md` > Any other tool): an agent with no line of its own (e.g. Muse Code)
+  runs the read-only check as a read-only subagent if it has one, else a new chat with the same brief; the rules stay
+  in `references/qa.md`, tool-neutral.
 - SKILL.md stays under its size cap (the QA paragraph is a little shorter).
 - Tests: `tests/changed_0100.py` lists the changed text for the older "nothing lost" tests; `test_faster_qa_0100.py`.
 

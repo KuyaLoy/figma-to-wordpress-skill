@@ -1,7 +1,7 @@
 """0.10.0: faster QA without lowering quality (the lead, 11 and 12 Dec 2026). The read-only reader proves the
 evidence it is given and re-runs only what can be wrong; QA is sized to the task; decisions logged before the pass
 and judgment items are "Decisions for the lead", never findings; the chat drafts while the reader runs; pass 1 is the
-only full sweep and pass 2 re-checks only its findings; two passes, then the lead decides; "not checked" names its
+only full sweep and pass 2 re-checks only its findings; two passes (a third only for client-facing errors), then the lead decides; "not checked" names its
 assumptions."""
 import json
 import os
@@ -64,19 +64,21 @@ class FasterQA0100(unittest.TestCase):
 
     def test_two_passes_then_stop(self):
         s = part(self.qa, 10)
-        for p in ('Repeat 3 and 4 until a re-check finds 0 and no finding is open, at most two passes',
-                  '**Two passes, then stop**', 'Pass 1 is the full run (step 2) and the only full sweep',
+        for p in ('Repeat 3 and 4 until a re-check finds 0 and no finding is open, two passes, a third only for client-facing errors',
+                  '**Two passes, a third only for client-facing errors**', 'Pass 1 is the full run (step 2) and the only full sweep',
                   'pass 2 is the re-check (step 4) of pass 1\'s findings and what their fixes touched, nothing else',
-                  '"Seen after pass 1"', 'Pass 2 finds 0: QA 0.', 'each with the fix you propose', 'no third reader',
+                  '"Seen after pass 1"', 'Pass 2 finds 0: QA 0.', 'each with the fix you propose', 'no further reader',
+                  'pass 3 (`--phase "qa run 3"`) re-checks only those items',
+                  'never a third pass for wording or judgment items', 'Every pass after pass 1 reads only what it re-checks',
                   '**QA in the background**', 'show nothing as done before the loop ends'):
             self.assertIn(p, s)
-        self.assertIn('inside the scope, at most two passes (section 10)', part(self.qa, 13))
-        self.assertIn('or the lead decided the pass 2 list', part(self.qa, 9))
-        self.assertIn('at most two passes (`references/qa.md` section 10: not 0, the lead decides the rest)',
+        self.assertIn('inside the scope, two passes, a third only for client-facing errors (section 10)', part(self.qa, 13))
+        self.assertIn('or the lead decided the last list', part(self.qa, 9))
+        self.assertIn('a third only for client-facing errors (`references/qa.md` section 10; then the lead decides the rest)',
                       flat(read('references', 'phase-steps.md')))
         skill = read('SKILL.md')
-        self.assertIn('until a re-check finds 0, two passes at most | Same |', skill)
-        self.assertIn('until a re-check finds 0, two passes at most; then the go-live gate', flat(skill))
+        self.assertIn('until a re-check finds 0, 2 or 3 passes | Same |', skill)
+        self.assertIn('until a re-check finds 0, 2 or 3 passes; then the go-live gate', flat(skill))
         self.assertLessEqual(len(skill.encode('utf-8')), SIZE_070)
 
     def test_pass_2_and_not_checked(self):
@@ -98,7 +100,20 @@ class DecidedByTheLead(unittest.TestCase):
         with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'skills',
                                'figma-to-wordpress', 'references', 'qa.md'), encoding='utf-8') as f:
             text = ' '.join(f.read().split())
-        self.assertIn('**Decided by the lead** (0.10.0): an item left after pass 2 that the lead accepts', text)
+        self.assertIn('**Decided by the lead** (0.10.0): an item left after the last pass '
+                      'that the lead accepts', text)
+        self.assertIn('- **Decided:** with numeric proof that Figma itself is inconsistent', text)  # re-plan: no "only"
+        self.assertNotIn('**Decided:** only with', text)
+
+
+class EveryTool(unittest.TestCase):
+    def test_any_other_tool(self):  # 0.10.0 re-plan: Muse Code and other tools
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'skills',
+                               'figma-to-wordpress', 'references', 'other-tools.md'), encoding='utf-8') as f:
+            text = ' '.join(f.read().split())
+        self.assertIn('**Any other tool** (0.10.0, e.g. Muse Code): the read-only QA check is a read-only subagent if '
+                      'it has one, else a new chat with the same brief', text)
+
 
 if __name__ == '__main__':
     unittest.main()
