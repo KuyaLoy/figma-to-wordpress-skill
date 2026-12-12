@@ -101,7 +101,7 @@ feeds (its > The CRM or app). A site on the 11-field block: its > Upgrading a si
 hidden field doesn't change the Figma look. Its consent setting
 (`KITWP_ATTRIBUTION_CONSENT`) follows the site's consent banner, decided at the plan. A WordPress site the kit did
 not build gets the same as a must-use plugin (the kit's `scripts/launch/lead-source-plugin.py`). The plan's
-Recommended additions use the kit's `assets/plan/PLAN.template.md` table.
+Recommended additions: one line, as in the kit's `assets/plan/PLAN.template.md`.
 
 Form layout: the kit's `references/forms-email.md` > Form layout (0.12.0 or later): a form Figma has is built 1:1
 from the spec; a lead form where Figma has none uses the kit default (`form_class` `kitwp-form`), proven with its

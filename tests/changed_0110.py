@@ -24,6 +24,10 @@ BLOCKS_0110 = (
 
 # Reference blocks: file name -> [(old, new), ...], applied to the 0.10.0 text.
 REF_BLOCKS_0110 = {
+    'wordpress.md': [
+        ("The plan's\nRecommended additions use the kit's `assets/plan/PLAN.template.md` table.",
+         "The plan's\nRecommended additions: one line, as in the kit's `assets/plan/PLAN.template.md`."),  # QA pass 1
+    ],
     'other-tools.md': [
         ("Per tool (0.9.14 or later) says what to do instead. This skill's own steps there (moved word for word from SKILL.md\nin 0.5.0):\n- **Figma:** the Figma MCP server connected in this tool (`references/figma.md` > In other tools), else a blocker.\n",
          "Per tool (0.9.14 or later) says what to do instead. This skill's own steps there:\n- **Figma:** the Figma MCP server connected in this tool (`references/figma.md` > In other tools), else a blocker.\n"),
@@ -31,6 +35,7 @@ REF_BLOCKS_0110 = {
          '- **Any other tool** (e.g. Muse Code): the read-only QA check is a read-only subagent if it has one, else a\n'),
     ],
     'phase-steps.md': [
+        ('tracking, the Recommended additions table (plan.md)', 'tracking, the Recommended additions line (plan.md)'),  # QA pass 1
         ('SKILL.md keeps the rules, the phase table and a short summary of each loop; the steps with their commands are here,\nmoved unchanged in 0.3.0, and what each phase must prove (0.4.0). Open a section when its step starts, and only that\n',
          'SKILL.md keeps the rules, the phase table and a short summary of each loop; the steps with their commands are here,\nand what each phase must prove (0.4.0). Open a section when its step starts, and only that\n'),
         ('and what each phase must prove (0.4.0). Open a section when its step starts, and only that\n',
