@@ -108,8 +108,7 @@ Every render also writes `_figma/progress-live.html` and `_figma/progress-rows.j
 the live page once, privately, with
 `capabilities: {"db": {"rules": [{"path": "", "read": "view", "write": "admin"}]}}`, and save its link with
 `progress.py <dir> url <link> --live` (`"live_url"` in progress.json). From then on the open page updates itself.
-progress.py writes at each step as above; the rows go to the database only at the publish moments of > Publishing
-(unit ends and stops), not per step:
+The rows go to the database only when the page is published (> Publishing: unit ends and stops), not per step:
 
 1. The `progress.py` write for the step (`now`, `set`, `finding`, `phase`, `log`): it renders and says how many
    database writes are waiting.
