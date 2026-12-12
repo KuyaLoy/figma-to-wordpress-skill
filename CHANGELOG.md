@@ -36,6 +36,8 @@ because each pass searched wider. Documentation and tests only; no script change
   no third reader; or `finding decide`).
 - **Not checked:** the reader's reply and the report's "not verified" line (`references/live.md` > The report) name
   any assumption the result rests on; no list of the files read.
+- `references/qa.md` section 9 adds **Decided by the lead**: an item left after pass 2 that the lead accepts is
+  decided with `--why "the lead accepted: ..."`, next to the two existing ways.
 - SKILL.md stays under its size cap (the QA paragraph is a little shorter).
 - Tests: `tests/changed_0100.py` lists the changed text for the older "nothing lost" tests; `test_faster_qa_0100.py`.
 

@@ -4,6 +4,7 @@ and judgment items are "Decisions for the lead", never findings; the chat drafts
 only full sweep and pass 2 re-checks only its findings; two passes, then the lead decides; "not checked" names its
 assumptions."""
 import json
+import os
 import re
 import unittest
 from pathlib import Path
@@ -90,6 +91,14 @@ class FasterQA0100(unittest.TestCase):
         text = self.qa + (REPO / 'CHANGELOG.md').read_text(encoding='utf-8').split('## [0.9.0]')[0]
         self.assertIsNone(re.search(r'\b[A-Z]{2,5}-{1,2}T\d+\b', text))  # "a real task", never its ID
 
+
+
+class DecidedByTheLead(unittest.TestCase):
+    def test_section_9_names_the_third_way(self):  # 0.10.0 QA pass 1
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'skills',
+                               'figma-to-wordpress', 'references', 'qa.md'), encoding='utf-8') as f:
+            text = ' '.join(f.read().split())
+        self.assertIn('**Decided by the lead** (0.10.0): an item left after pass 2 that the lead accepts', text)
 
 if __name__ == '__main__':
     unittest.main()

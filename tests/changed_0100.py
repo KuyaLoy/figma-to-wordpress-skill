@@ -98,6 +98,9 @@ REF_BLOCKS_0100 = {
          '  rests on (e.g. "live files judged from the page output"); no list of the files read.\n'),
         ("- **The loop after phase 4:** section 10. When a re-check finds 0 and no finding is open:\n"
          "  `progress.py <dir> set '*' '*' checked`.\n",
+         "- **Decided by the lead** (0.10.0): an item left after pass 2 that the lead accepts is the third way to "
+         "decide one\n"
+         "  (section 10): `progress.py <dir> finding decide <id> --why \"the lead accepted: ...\"`.\n"
          "- **The loop after phase 4:** section 10. When a re-check finds 0 and no finding is open (or the lead "
          "decided the\n"
          "  pass 2 list): `progress.py <dir> set '*' '*' checked`.\n"),
