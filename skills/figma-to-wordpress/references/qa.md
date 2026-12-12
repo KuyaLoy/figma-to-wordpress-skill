@@ -1,9 +1,9 @@
 # QA: numbers first, per phase, one full run, then re-check what changed
 
 QA after a phase **collects**: it adds findings to the list and fixes nothing, except a blocker. After phase 4: one
-full QA run over everything, then fix passes, each re-checking what it changed, until a re-check finds 0, two
-passes, a third only for client-facing errors (section 10). Numbers come first: the check script measures, and
-pictures are opened only for what failed.
+full QA run over everything, then fix passes, each re-checking what it changed, until a re-check finds 0:
+pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing errors (section 10). Numbers come first: the
+check script measures, and pictures are opened only for what failed.
 
 Open only the section the step needs: 1 to 4 for a section's spec and check, 5 for long content, 6 and 8 for the
 read-only check, 7 at every phase gate, 9 and 10 for findings and the fix loop, 11 for any long command, 12 and 13
@@ -242,23 +242,24 @@ items in code already reviewed, and a second full pixel run of 600 shots found n
    (below).
 5. **Blockers and majors** found by a re-check are fixed at once, in the next pass. A **minor** found later outside
    the changed code is logged and fixed in the next fix pass, with no new full run for it. Repeat 3 and 4 until a
-   re-check finds 0 and no finding is open, two passes, a third only for client-facing errors (0.10.0:
-   below).
+   re-check finds 0 and no finding is open: pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing
+   errors (0.10.0: Pass 1, then only what needs it, below).
 6. **A new full run** only when a change touched most of the site (a refactor, a new starter, a token or CSS rebuild
    that moved most rules): say why in the log.
 
-**Two passes, a third only for client-facing errors** (0.10.0, the lead, 12 Dec 2026: a real task ran about nine QA
-passes in three chats, because each pass searched wider). Pass 1 is the full run (step 2) and the only full sweep;
-then one fix pass (step 3); pass 2 is the re-check (step 4) of pass 1's findings and what their fixes touched,
-nothing else (`--phase "qa run 2"`). What pass 2 notices outside them goes on its "Seen after pass 1" list for the
-lead (section 6), never a new finding or a new pass, so step 5's "next pass" ends here. A finding marked `decided` in
-the fix pass was logged after pass 1 started: it stays on the list, with its reason. Pass 2 finds 0: QA 0. Pass 2
-still finds real errors that would reach the client (wrong text, a broken link, a form, the layout): fix them, and
-pass 3 (`--phase "qa run 3"`) re-checks only those items; never a third pass for wording or judgment items. Then
-stop: what is left goes to the lead in one list, each with the fix you propose, and the lead's word decides: fix them
-and check them yourself (`finding fix <id> --how`, no further reader), or accept them (`finding decide <id> --why
-"the lead accepted: ..."`). Every pass after pass 1 reads only what it re-checks (fewer tokens). The same rule as
-convert-to-wordpress 0.18.0's fix loop.
+**Pass 1, then only what needs it (at most 3)** (0.10.0, the lead, 12 Dec 2026: a real task ran about nine QA passes
+in three chats, because each pass searched wider; then "1 pass diba? if kailangan then 2 and if reallyneede 3 dun
+palang diba?"). Pass 1 is the full run (step 2); it always runs, and it is the only full sweep. Pass 1 finds 0: QA 0,
+no pass 2. Otherwise one fix pass (step 3); pass 2 is the re-check (step 4) of pass 1's findings and what their fixes
+touched, nothing else (`--phase "qa run 2"`). What pass 2 notices outside them goes on its "Seen after pass 1" list
+for the lead (section 6), never a new finding or a new pass, so step 5's "next pass" ends here. A finding marked
+`decided` in the fix pass was logged after pass 1 started: it stays on the list, with its reason. Pass 2 finds 0: QA
+0. Pass 3 only when pass 2 still finds real errors that would reach the client (wrong text, a broken link, a form,
+the layout): fix them, and pass 3 (`--phase "qa run 3"`) re-checks only those items; never a third pass for wording
+or judgment items. Then stop: what is left goes to the lead in one list, each with the fix you propose, and the
+lead's word decides: fix them and check them yourself (`finding fix <id> --how`, no further reader), or accept them
+(`finding decide <id> --why "the lead accepted: ..."`). Every pass after pass 1 reads only what it re-checks (fewer
+tokens). The same rule as convert-to-wordpress 0.18.0's fix loop.
 
 **QA in the background** (0.10.0): while the reader runs, draft the stop report (after go-live, `_figma/report.md`
 too); show nothing as done before the loop ends (QA 0, or the lead's word on the last list). A finding updates
@@ -344,5 +345,5 @@ and what that shares.
 - Anything found outside it goes under "Findings (not touched)" in the stop report and `_figma/report.md`: never into
   a fix pass, never into an option that grows the task.
 - No "A or B" option that adds scope: take the in-scope path yourself and list the rest as a follow-up.
-- A fix pass never adds pages to the scope. The fix loop still runs until a re-check finds 0, inside the scope,
-  two passes, a third only for client-facing errors (section 10).
+- A fix pass never adds pages to the scope. The fix loop still runs until a re-check finds 0, inside the scope:
+  pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing errors (section 10).

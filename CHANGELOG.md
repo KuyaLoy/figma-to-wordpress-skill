@@ -30,8 +30,9 @@ because each pass searched wider. Documentation and tests only; no script change
   the loop ends.
 - **Pass 2 re-checks only pass 1's findings** and what their fixes touched; anything new goes on one "Seen after
   pass 1" list for the lead (something serious named first), never a new finding or pass.
-- **Two passes, a third only for client-facing errors** (section 10, sections 9 and 13, `references/phase-steps.md`,
-  the SKILL.md phase table and QA paragraph): the full run, one fix pass, one re-check. Re-check 0: QA 0. Real errors
+- **Pass 1, then only what needs it (at most 3)** (section 10, sections 9 and 13, `references/phase-steps.md`, the
+  SKILL.md phase table and QA paragraph): pass 1, the full run, always; 0 is QA 0, with no pass 2. Otherwise one fix
+  pass and one re-check. Re-check 0: QA 0. Real errors
   that would reach the client left (wrong text, a broken link, a form, the layout): fixed, and pass 3 re-checks only
   those; never for wording or judgment items. Then what is left goes to the lead in one list, each with the proposed
   fix; the lead's word decides (`finding fix` after the chat's own check, no further reader; or `finding decide`).
