@@ -106,6 +106,18 @@ test('check.mjs --responsive runs responsive.mjs', { skip }, async () => {
   assert.equal(r.code, 1);
 });
 
+test('exit 2 with a FIX line when no page loads', { skip: !pw && 'Playwright not installed' }, async () => {
+  const r = await new Promise((resolve) => {
+    const p = spawn(process.execPath, [path.join(SCRIPTS, 'responsive.mjs'), '--base', 'http://127.0.0.1:9', '--route', '/',
+      '--widths', '390', '--out', tmp('noload')]);
+    let out = '';
+    p.stdout.on('data', (d) => { out += d; });
+    p.on('close', (code) => resolve({ code, out }));
+  });
+  assert.equal(r.code, 2);
+  assert.match(r.out, /^FIX: no page loaded/m);
+});
+
 test('exit 2 with a FIX line when Playwright cannot be found', async () => {
   const r = await new Promise((resolve) => {
     const p = spawn(process.execPath, [path.join(SCRIPTS, 'responsive.mjs'), '--base', 'http://127.0.0.1:9', '--route', '/'],
