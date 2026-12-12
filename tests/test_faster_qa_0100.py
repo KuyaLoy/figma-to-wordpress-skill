@@ -11,7 +11,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 SKILL = REPO / 'skills' / 'figma-to-wordpress'
-SIZE_070 = 18205  # bytes of the 0.7.0 SKILL.md: still the cap
+from changed_0110 import SKILL_CAP as SIZE_070  # one byte cap since 0.11.0; was 18205 (bytes of the 0.7.0 SKILL.md: still the cap)
 
 
 def read(*p):
@@ -31,8 +31,8 @@ class FasterQA0100(unittest.TestCase):
     qa = read('references', 'qa.md')
 
     def test_version(self):
-        self.assertEqual(json.loads((REPO / '.claude-plugin' / 'plugin.json').read_text(encoding='utf-8'))['version'],
-                         '0.10.0')
+        v = json.loads((REPO / '.claude-plugin' / 'plugin.json').read_text(encoding='utf-8'))['version']
+        self.assertGreaterEqual(tuple(map(int, v.split('.'))), (0, 10, 0))  # 0.10.0 or a later release
         self.assertIn('## [0.10.0] - 2026-12-12', (REPO / 'CHANGELOG.md').read_text(encoding='utf-8'))
         self.assertIn('### Item 17: faster QA', (REPO / 'CHANGELOG.md').read_text(encoding='utf-8'))
 
@@ -67,7 +67,7 @@ class FasterQA0100(unittest.TestCase):
         for p in ('Repeat 3 and 4 until a re-check finds 0 and no finding is open: pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing errors',
                   '**Pass 1, then only what needs it (at most 3)**', 'it always runs, and it is the only full sweep',
                   'Pass 1 finds 0: QA 0, no pass 2.', 'Pass 3 only when pass 2 still finds real errors',
-                  '(0.10.0: Pass 1, then only what needs it, below)',
+                  '(Pass 1, then only what needs it, below)',
                   'pass 2 is the re-check (step 4) of pass 1\'s findings and what their fixes touched, nothing else',
                   '"Seen after pass 1"', 'Pass 2 finds 0: QA 0.', 'each with the fix you propose', 'no further reader',
                   'pass 3 (`--phase "qa run 3"`) re-checks only those items',
@@ -102,7 +102,7 @@ class DecidedByTheLead(unittest.TestCase):
         with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'skills',
                                'figma-to-wordpress', 'references', 'qa.md'), encoding='utf-8') as f:
             text = ' '.join(f.read().split())
-        self.assertIn('**Decided by the lead** (0.10.0): an item left after the last pass '
+        self.assertIn('**Decided by the lead**: an item left after the last pass '
                       'that the lead accepts', text)
         self.assertIn('- **Decided:** with numeric proof that Figma itself is inconsistent', text)  # re-plan: no "only"
         self.assertNotIn('**Decided:** only with', text)
@@ -113,7 +113,7 @@ class EveryTool(unittest.TestCase):
         with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'skills',
                                'figma-to-wordpress', 'references', 'other-tools.md'), encoding='utf-8') as f:
             text = ' '.join(f.read().split())
-        self.assertIn('**Any other tool** (0.10.0, e.g. Muse Code): the read-only QA check is a read-only subagent if '
+        self.assertIn('**Any other tool** (e.g. Muse Code): the read-only QA check is a read-only subagent if '
                       'it has one, else a new chat with the same brief', text)
 
 

@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import unittest
 
-from changed_0100 import CHANGED_LINES, apply_0100, apply_changes
+from changed_0110 import CHANGED_LINES, REF_BLOCKS_0110, SKILL_CAP, apply_0110, apply_changes
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SKILL_DIR = os.path.join(ROOT, 'skills', 'figma-to-wordpress')
@@ -108,7 +108,7 @@ class TokenDiet(unittest.TestCase):
     steps = read('references', 'phase-steps.md')
 
     def test_room_under_the_limit(self):
-        self.assertLess(len(self.skill.encode('utf-8')), 19000)
+        self.assertLess(len(self.skill.encode('utf-8')), SKILL_CAP)
 
     def test_no_self_check_lines(self):
         for name, text in [('SKILL.md', self.skill)] + [(r, read('references', r)) for r in REFS]:
@@ -160,7 +160,10 @@ class TokenDiet(unittest.TestCase):
         if before is None:
             self.skipTest('no git or no 0.3.2 tag here')
         m = re.search(r'(?ms)^3\. \*\*Intake, once\.\*\*.*?(?=^6\. \*\*Gate)', before)
-        self.assertIn(flat(m.group(0)), flat(read('references', 'start.md')))
+        want = flat(m.group(0))
+        for x, y in REF_BLOCKS_0110['start.md']:  # 0.11.0: the plan lines changed on purpose, listed
+            want = want.replace(flat(x), flat(y))
+        self.assertIn(want, flat(read('references', 'start.md')))
         self.assertIn('`references/start.md`', self.skill)
 
     def test_nothing_lost_since_032(self):
@@ -177,7 +180,7 @@ class TokenDiet(unittest.TestCase):
             self.assertIn(h, self.skill, f'heading lost from SKILL.md: {h}')
         self.assertEqual(section(self.skill, 'Rules (always)'), apply_changes(section(before, 'Rules (always)')))
         table = lambda text: section(text, 'The phases').split('\n### ')[0]  # noqa: E731 (the loop summary changed)
-        self.assertEqual(table(self.skill), apply_0100(table(before)))
+        self.assertEqual(table(self.skill), apply_0110(table(before)))
         self.assertEqual(section(self.skill, 'Done means'), section(before, 'Done means'))
         for r in REFS:
             prev = old(f'references/{r}')

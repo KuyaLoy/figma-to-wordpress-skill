@@ -44,8 +44,7 @@ tool (0.9.14 or later) and do what its column says. This skill's own steps there
 ## Rules (always)
 
 1. **One chat builds the whole site.** No builder, tester or QA chats, no helpers for building. The only other
-   agent is the read-only QA check at the end of each phase. (Learned 18 Nov 2026: a six-chat build spent 79% of
-   its usage on chats re-reading their own history.)
+   agent is the read-only QA check at the end of each phase.
 2. **The task first.** A Zoho (or other tracker) task's instructions win over this skill's defaults. Read all of
    it (description, linked docs, comments, attachments) before the inventory and save it verbatim to
    `_figma/brief.md`. Follow it verbatim: copy, icons, emoji, long titles, no rewording.
@@ -96,8 +95,7 @@ tool (0.9.14 or later) and do what its column says. This skill's own steps there
     heads-up line, work on. 80% (70% after a jump of 10% in one turn): at the next safe point, a page or phase
     end when possible, write `_figma/checkpoint.md` with the exact next step, report CHECKPOINT, give the exact
     continue line and end the turn. Never past 85% (`references/progress.md` > Context and checkpoints).
-13. **Clean code: reusable, simple, no spaghetti.** (Learned 19 Nov 2026: one large build had about 2,000 one-off
-    values and PHPCS passing only through ignore comments.)
+13. **Clean code: reusable, simple, no spaghetti.**
     - **Tokens, not one-offs:** a design value with no token gets one (`@theme` or a CSS variable), never
       `text-[19px]`, `bg-[#...]` or a hex in CSS; a shared map (colours, variants) lives once.
     - **Ship only what is used:** only the kit files the build uses; no unused helpers, empty configs or seed files
@@ -130,12 +128,12 @@ chat and every report get the command, its result line, the failures and the log
    <project>/_figma status`. Re-check only what can have changed since: the site or dev server answers (and the
    database, on WordPress), and the files the checkpoint lists as touched (git status or their times). Don't
    re-read the whole plan or re-run QA; continue from its next step.
-2. **The task.** Read it in full and save it verbatim to `_figma/brief.md` (rule 2). Note its definition of done.
+2. **The task** (rule 2): note its definition of done.
 Steps 3 to 5 in full (what to ask, what the inventory and the plan hold): open `references/start.md` now, once.
 3. **Intake, once:** one batch of questions, defaults first, only what the task and the profile don't answer.
 4. **Inventory, once:** `_figma/inventory.md` and `_figma/tokens.json`, then every page in `progress.py`.
-5. **Plan** in `_figma/plan.md`: all rules at the plan and the Recommended additions (form attribution, SEO, site
-   speed, testing, tracking), first in the plan-ready report; then render and publish the progress page.
+5. **Plan** in `_figma/plan.md`: all rules at the plan and the Recommended additions (one line from what the
+   task already knows, never a five-area review), first in the plan-ready report; then render and publish the progress page.
 6. **Gate: the plan.** Show the plan in 3 lines plus the progress link and wait for the developer's OK (in a
    Command Center project: the lead's go typed in this chat, quoted in notes.md). Nothing is built before it.
 

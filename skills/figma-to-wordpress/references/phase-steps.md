@@ -1,7 +1,7 @@
 # The phase steps in full
 
 SKILL.md keeps the rules, the phase table and a short summary of each loop; the steps with their commands are here,
-moved unchanged in 0.3.0, and what each phase must prove (0.4.0). Open a section when its step starts, and only that
+and what each phase must prove. Open a section when its step starts, and only that
 section. Paths are relative to the skill folder.
 
 ## Contents
@@ -25,12 +25,16 @@ For every section, in page order:
 3. **Build** from the spec, in the project's own stack: real layout (flex, grid), never Figma's absolute
    positions; tokens, never raw values; the copy verbatim; `data-section="<slug>"` on the section's root (the
    check script finds it there). WordPress: a template part with its ACF fields, seeded
-   with the Figma copy (`references/wordpress.md`). Next.js: a component with typed props.
+   with the Figma copy (`references/wordpress.md`). Next.js: a component with typed props. Every deliberate
+   difference from Figma or the task is logged as a decision when it is made (`progress.py log`, the report's
+   Decisions), so QA does not flag it.
 4. **Check:** `node <kit>/scripts/check.mjs --base <url> --route <path> --page <page> --section
    <slug>` (1440 and the phone frame: box, elements, states; pixel diff when pixel-perfect). Make your own mismatches match now: that is
    building, not the fix loop. Stop when the section passes (rule 3); open the diff image only if it fails.
 5. `progress.py <dir> set <page> <section> built` (one write per section). When the page's last section is built:
-   publish the progress page (`references/progress.md`: at every unit end and every stop).
+   publish the progress page (`references/progress.md`: at every unit end and every stop). Then run the phase's
+   `Pass|Fail` lines that cover the page (> What each phase must prove), not first at the phase end; a failing
+   line is fixed on the spot, like step 4.
 
 Statuses: `todo` > `building` > `built` > `checked` (QA passed on it) > `fixed` (it had findings; all fixed and
 re-checked). A section with an open finding shows it on the page.

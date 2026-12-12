@@ -5,6 +5,30 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-12
+
+The lean release: slim text, stay inside the task, right the first time. Documentation and tests only; no script
+changed, no file renamed, no command or option removed.
+
+- **Slimmer skill text (item 18):** the dated history tags and origin stories ("Learned 18 Nov 2026", "(0.10.0, the
+  lead, 12 Dec 2026: ...)", "moved word for word in 0.5.0") left SKILL.md and the references; each is kept word for
+  word under "Rule history (moved from the skill text in 0.11.0)" at the end of this file. Start step 2 points at
+  rule 2 instead of saying it again. SKILL.md 18,189 -> 17,918 bytes; one byte cap for every size test
+  (`tests/changed_0110.py` `SKILL_CAP = 18100`, was 18,205 to 19,000).
+- **Stay inside the task (item 21):** "Findings (not touched)" holds only what was seen while doing the task, never
+  searched for. The read-only reader reports nothing outside its locked scope except at most 3 one-line items it
+  happened to see, never into a fix pass (`references/qa.md` sections 6 and 13). Recommended additions at the plan:
+  one line from what the task already knows, never a review of the five areas (SKILL.md > Start, `references/start.md`);
+  form attribution stays built in by default.
+- **Right the first time (item 22):** the section loop logs every deliberate difference from Figma or the task as a
+  decision when it is made, so QA does not flag it, and runs the phase's `Pass|Fail` lines when a page is built, a
+  failing line fixed on the spot (`references/phase-steps.md` > The section loop, steps 3 and 5). A content task may
+  prove its text with the zoho-command-center skill's shared `scripts/doc_check.py`, in any AI tool
+  (`references/qa.md` section 12).
+- Tests: `tests/test_lean_release.py` (every edited rule's operative words, no dated tag left, every moved tag in
+  Rule history, the items 21 and 22 lines); `tests/changed_0110.py` lists the changed text for the older "nothing
+  lost" tests.
+
 ## [0.10.0] - 2026-12-12
 
 Faster QA without lowering quality (the lead, 11 and 12 Dec 2026; convert-to-wordpress 0.18.0 has the same rules).
@@ -645,3 +669,28 @@ First version: a Figma design built 1:1 as a WordPress or Next.js site by one ch
 - References: `figma.md`, `wordpress.md`, `nextjs.md`, `qa.md`, `progress.md`.
 - Release automation as the other skill repos: `check` (validate, tests, release guard) and `release` (tag
   `figma-to-wordpress--v<version>` and the GitHub Release).
+
+## Rule history (moved from the skill text in 0.11.0)
+
+The dated tags and origin stories that were in the skill text, word for word, by file and rule. The rules
+themselves stay in the skill with their operative words.
+
+- SKILL.md > Rule 1 One chat builds the whole site: (Learned 18 Nov 2026: a six-chat build spent 79% of its usage on chats re-reading their own history.)
+- SKILL.md > Rule 13 Clean code: reusable, simple, no spaghetti: (Learned 19 Nov 2026: one large build had about 2,000 one-off values and PHPCS passing only through ignore comments.)
+- references/other-tools.md > Intro (this skill's own steps): (moved word for word from SKILL.md in 0.5.0)
+- references/other-tools.md > Any other tool: 0.10.0,
+- references/phase-steps.md > The phase steps in full (intro): moved unchanged in 0.3.0
+- references/phase-steps.md > The phase steps in full (intro): (0.4.0)
+- references/progress.md > Context and checkpoints: (0.6.0, matching zoho-command-center 3.0.0's task tab and convert-to-wordpress 0.14.0; was 50% and 75%)
+- references/progress.md > progress.json keys: came in 0.2.6 (the same keys as convert-to-wordpress 0.9.5's board), `live_url` in 0.2.7, `refresh` (seconds, only when set) in 0.2.14
+- references/qa.md > 6. The read-only check > Proves, not repeats: (0.10.0, the lead, 11 Dec 2026: a real task's reader re-ran all 19 checks the build had already proved)
+- references/qa.md > 6. The read-only check > Pass 2 checks only pass 1's findings: (0.10.0)
+- references/qa.md > 6. The read-only check > Decisions for the lead, not findings: (0.10.0, the lead, 11 and 12 Dec 2026: on a real task 3 of 4 findings were decisions already logged; another counted wording as findings)
+- references/qa.md > 6. The read-only check > Not checked: (0.10.0)
+- references/qa.md > 9. Findings > Decided by the lead: (0.10.0)
+- references/qa.md > 10. The fix loop, step 5: 0.10.0:
+- references/qa.md > 10. Pass 1, then only what needs it (at most 3): (0.10.0, the lead, 12 Dec 2026: a real task ran about nine QA passes in three chats, because each pass searched wider; then "1 pass diba? if kailangan then 2 and if reallyneede 3 dun palang diba?")
+- references/qa.md > 10. Pass 1, then only what needs it (at most 3): 0.18.0's
+- references/qa.md > 10. QA in the background: (0.10.0)
+- references/qa.md > 12. QA sized to the task: (0.10.0, the lead, 11 Dec 2026: a real task's QA took 20 minutes on one page built on an existing template)
+- references/start.md > Plan > Two more plan lines: (0.7.0)

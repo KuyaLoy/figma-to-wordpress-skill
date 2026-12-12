@@ -4,6 +4,8 @@ attribution pins of 0.4.1 (the eleven labelled fields) moved to tests/test_attri
 import os
 import unittest
 
+from changed_0110 import SKILL_CAP  # one byte cap since 0.11.0 (was 19000 here)
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SKILL_DIR = os.path.join(ROOT, 'skills', 'figma-to-wordpress')
 LABELS = ('Lead Source', 'Google Ads Campaign ID', 'Google Click ID', 'Landing Page', 'Referrer', 'Lead Source Date',
@@ -26,7 +28,7 @@ class Attribution041(unittest.TestCase):
     nx = flat(read('references', 'nextjs.md'))
 
     def test_skill_names_the_rule_under_the_limit(self):
-        self.assertLess(len(read('SKILL.md').encode('utf-8')), 19000)
+        self.assertLess(len(read('SKILL.md').encode('utf-8')), SKILL_CAP)
         self.assertIn('## Every site, whatever the design shows', self.skill)
         for s in ('agency badge with its link', "client's recorded request", '`references/nextjs.md`'):
             self.assertIn(s, self.skill)

@@ -80,8 +80,7 @@ folded below.
 
 ## Context and checkpoints (SKILL.md rule 12)
 
-The same in every project (0.6.0, matching zoho-command-center 3.0.0's task tab and convert-to-wordpress 0.14.0; was
-50% and 75%). Check the context % (the tool's own meter) before each section.
+The same in every project. Check the context % (the tool's own meter) before each section.
 
 - **Under 60%:** keep working. Never checkpoint earlier "to have room for the next step".
 - **60%:** one heads-up line to the developer, then keep working: "Context <n>%: I stop and save at 80%."
@@ -150,9 +149,9 @@ progress.json stays the source of truth; the rows are made from it.
 }
 ```
 
-`updated` is the time of the last write or render, ISO with minutes. `now`, `next`, `waiting` and `blocked` came in
-0.2.6 (the same keys as convert-to-wordpress 0.9.5's board), `live_url` in 0.2.7, `refresh` (seconds, only when
-set) in 0.2.14; a file without them still loads and renders. The live page's state lives next to it:
+`updated` is the time of the last write or render, ISO with minutes. `now`, `next`, `waiting` and `blocked` (the same
+keys as convert-to-wordpress's board), `live_url` and `refresh` (seconds, only when set) are optional; a file
+without them still loads and renders. The live page's state lives next to it:
 `progress-rows.json` (to push) and `progress-pushed.json` (what the database holds).
 
 Other skills may render the same shape (for example a conversion skill's board): keep these keys stable, only add.

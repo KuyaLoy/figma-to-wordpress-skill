@@ -8,12 +8,12 @@ import shutil
 import subprocess
 import unittest
 
-from changed_0100 import CHANGED_LINES, apply_changes
+from changed_0110 import CHANGED_LINES, SKILL_CAP, apply_changes
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SKILL_DIR = os.path.join(ROOT, 'skills', 'figma-to-wordpress')
 OLD_TAG = 'figma-to-wordpress--v0.4.1'
-SIZE_041 = 18579  # bytes of the 0.4.1 SKILL.md
+from changed_0110 import SKILL_CAP as SIZE_041  # one byte cap since 0.11.0; was 18579 (bytes of the 0.4.1 SKILL.md)
 
 
 def read(*parts):

@@ -127,7 +127,8 @@ conversation); without subagents, a new chat with the same brief. The chat that 
 > last phase gate) against the code checklist and the self-check output. Return findings first, one line each:
 > severity (blocker, major, minor), page/section or file:line, what is wrong, what Figma or the rule says, what
 > the site or code does. No style opinions beyond the rules. Check only the QA scope ([the plan's `QA scope:`
-> line]); anything outside it goes under "Findings (not touched)". At most 40 lines.
+> line]); nothing outside it except at most 3 one-line items you happened to see, under "Findings (not
+> touched)"; never search for them. At most 40 lines.
 > Pass [1: the full run | 2: re-check of pass 1's findings: IDs | 3: client-facing errors left after pass 2: IDs].
 > QA size: [the full run: 1440, 768 and the phone |
 > a page or content on an existing template: 1440 and the phone, about 15 tool calls | a layout, template, CSS,
@@ -139,25 +140,23 @@ conversation); without subagents, a new chat with the same brief. The chat that 
 It returns findings; the building chat adds them (`progress.py finding add`), merging duplicates. The code review
 runs at every phase gate, not only the first ones.
 
-- **Proves, not repeats** (0.10.0, the lead, 11 Dec 2026: a real task's reader re-ran all 19 checks the build had
-  already proved). First it proves the evidence it is given is real: the check's JSON in `_figma/qa/`, the code
+- **Proves, not repeats**. First it proves the evidence it is given is real: the check's JSON in `_figma/qa/`, the code
   gates and self-check output, the phase's `Pass|Fail` lines: the output exists and says what is claimed. Weak
   evidence: no output, a check that cannot fail (a hard-coded pass, a compare that strips what it compares),
   output that does not match the line. Then it re-runs only the risky items (forms, payments, tracking, SEO tags,
   the live status), every weak line, the visual check and speed, and one or two strong lines of its own choosing
   as a sample. A sample that does not reproduce is a finding, and then it re-runs everything. Never a claim taken
   on trust.
-- **Pass 2 checks only pass 1's findings** (0.10.0) and what their fixes touched; a pass 3 only pass 2's
-  client-facing errors. Anything new it notices goes on one "Seen after pass 1" list for the lead, one line each,
-  never a finding or a new pass; something serious (a broken page, a security hole) is named first on that list.
-- **Decisions for the lead, not findings** (0.10.0, the lead, 11 and 12 Dec 2026: on a real task 3 of 4 findings
-  were decisions already logged; another counted wording as findings). A `decided` finding or a decision in
+- **Pass 2 checks only pass 1's findings** and what their fixes touched; a pass 3 only pass 2's
+  client-facing errors. Anything new it notices goes on one "Seen after pass 1" list for the lead, one line each
+  (at most 3), never a finding or a new pass; something serious (a broken page, a security hole) is named first on that list.
+- **Decisions for the lead, not findings**. A `decided` finding or a decision in
   `_figma/plan.md` or the progress log logged before the QA pass started, and a wording, tone or other judgment
   item that breaks no rule, check or source line, go under "Decisions for the lead", one line each (what, where it
   is logged, what Figma or the task says): never a finding, no fix loop. Still a finding: a decision that breaks a
   hard rule, security, a form or the page; one logged after the pass started; Figma or task text not copied 1:1
   with no logged decision. The stop report carries them under its decisions.
-- **Not checked** (0.10.0): the reply's "Not checked" line names what was not run and any assumption the result
+- **Not checked**: the reply's "Not checked" line names what was not run and any assumption the result
   rests on (e.g. "live files judged from the page output"); no list of the files read.
 
 ## 7. Code gates and the self-check (every phase gate, and before DONE)
@@ -214,7 +213,7 @@ SKILL.md rule 13 in commands. Run in the theme (WordPress) or the app (Next.js);
   section and width; `progress.py <dir> finding fix <id> --how "<what changed, how verified>"`.
 - **Decided:** with numeric proof that Figma itself is inconsistent (two frames disagree), or a client item
   outside the build: `progress.py <dir> finding decide <id> --why "..."`. Listed in the report.
-- **Decided by the lead** (0.10.0): an item left after the last pass that the lead accepts is the third way to
+- **Decided by the lead**: an item left after the last pass that the lead accepts is the third way to
   decide one (section 10): `progress.py <dir> finding decide <id> --why "the lead accepted: ..."`.
 - **The loop after phase 4:** section 10. When a re-check finds 0 and no finding is open (or the lead decided the
   last list): `progress.py <dir> set '*' '*' checked`.
@@ -243,13 +242,11 @@ items in code already reviewed, and a second full pixel run of 600 shots found n
 5. **Blockers and majors** found by a re-check are fixed at once, in the next pass. A **minor** found later outside
    the changed code is logged and fixed in the next fix pass, with no new full run for it. Repeat 3 and 4 until a
    re-check finds 0 and no finding is open: pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing
-   errors (0.10.0: Pass 1, then only what needs it, below).
+   errors (Pass 1, then only what needs it, below).
 6. **A new full run** only when a change touched most of the site (a refactor, a new starter, a token or CSS rebuild
    that moved most rules): say why in the log.
 
-**Pass 1, then only what needs it (at most 3)** (0.10.0, the lead, 12 Dec 2026: a real task ran about nine QA passes
-in three chats, because each pass searched wider; then "1 pass diba? if kailangan then 2 and if reallyneede 3 dun
-palang diba?"). Pass 1 is the full run (step 2); it always runs, and it is the only full sweep. Pass 1 finds 0: QA 0,
+**Pass 1, then only what needs it (at most 3)**. Pass 1 is the full run (step 2); it always runs, and it is the only full sweep. Pass 1 finds 0: QA 0,
 no pass 2. Otherwise one fix pass (step 3); pass 2 is the re-check (step 4) of pass 1's findings and what their fixes
 touched, nothing else (`--phase "qa run 2"`). What pass 2 notices outside them goes on its "Seen after pass 1" list
 for the lead (section 6), never a new finding or a new pass, so step 5's "next pass" ends here. A finding marked
@@ -259,9 +256,9 @@ the layout): fix them, and pass 3 (`--phase "qa run 3"`) re-checks only those it
 or judgment items. Then stop: what is left goes to the lead in one list, each with the fix you propose, and the
 lead's word decides: fix them and check them yourself (`finding fix <id> --how`, no further reader), or accept them
 (`finding decide <id> --why "the lead accepted: ..."`). Every pass after pass 1 reads only what it re-checks (fewer
-tokens). The same rule as convert-to-wordpress 0.18.0's fix loop.
+tokens). The same rule as convert-to-wordpress's fix loop.
 
-**QA in the background** (0.10.0): while the reader runs, draft the stop report (after go-live, `_figma/report.md`
+**QA in the background**: while the reader runs, draft the stop report (after go-live, `_figma/report.md`
 too); show nothing as done before the loop ends (QA 0, or the lead's word on the last list). A finding updates
 the drafts.
 
@@ -305,11 +302,13 @@ frame width (usually 375), else **390**. Per page in the QA scope (section 13) a
    colours and fonts, spacing close. Never a screenshot per section or per breakpoint.
 3. **Re-check passes** look again only at the pages that changed (section 10).
 
-**QA sized to the task** (0.10.0, the lead, 11 Dec 2026: a real task's QA took 20 minutes on one page built on an
-existing template). The build's full run (section 10 step 2) stays the one full sweep at 1440, 768 and the phone. A
+**QA sized to the task**. The build's full run (section 10 step 2) stays the one full sweep at 1440, 768 and the phone. A
 change after launch that is a page or content on an existing template (no layout, template, CSS, header or footer
 change): 1440 and the phone only, about 15 tool calls for the reader. A layout, template, CSS, header or footer
 change: 768 too. The reader's brief names the size (section 6).
+A content task (a doc into a page, a copy edit) may prove its text with the zoho-command-center skill's shared
+checker, `python <zoho skill folder>/scripts/doc_check.py --help`, in any AI tool (Claude Code, Codex, Antigravity,
+Muse Code), instead of writing its own checks script.
 
 check.mjs stays the 1:1 evidence in numbers at 1440 and the phone (boxes, type, colour, images, states; no image
 tokens). **No pixel diff by default:** the Figma renders (section 3) and the pixel diff with its pass mark run only
@@ -344,6 +343,9 @@ and what that shares.
 - Every QA pass, re-check and read-only reader checks only that list.
 - Anything found outside it goes under "Findings (not touched)" in the stop report and `_figma/report.md`: never into
   a fix pass, never into an option that grows the task.
+- "Findings (not touched)" holds only what was seen while doing the task, never searched for. The read-only reader
+  reports nothing outside its locked scope except at most 3 one-line items it happened to see; they go there (or
+  on its "Seen after pass 1" list), never into a fix pass.
 - No "A or B" option that adds scope: take the in-scope path yourself and list the rest as a follow-up.
 - A fix pass never adds pages to the scope. The fix loop still runs until a re-check finds 0, inside the scope:
   pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing errors (section 10).

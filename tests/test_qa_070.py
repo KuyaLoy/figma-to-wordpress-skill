@@ -9,7 +9,7 @@ import unittest
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILL_DIR = os.path.join(REPO, 'skills', 'figma-to-wordpress')
-SIZE_062 = 18212  # bytes of the 0.6.2 SKILL.md
+from changed_0110 import SKILL_CAP as SIZE_062  # one byte cap since 0.11.0; was 18212 (bytes of the 0.6.2 SKILL.md)
 
 
 def read(*p):

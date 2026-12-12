@@ -8,12 +8,12 @@ import shutil
 import subprocess
 import unittest
 
-from changed_0100 import CHANGED_LINES, apply_0100, apply_refs_0100
+from changed_0110 import CHANGED_LINES, SKILL_CAP, apply_0110, apply_refs_0110
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SKILL_DIR = os.path.join(ROOT, 'skills', 'figma-to-wordpress')
 OLD_TAG = 'figma-to-wordpress--v0.5.0'
-SIZE_050 = 18218  # bytes of the 0.5.0 SKILL.md
+from changed_0110 import SKILL_CAP as SIZE_050  # one byte cap since 0.11.0; was 18218 (bytes of the 0.5.0 SKILL.md)
 CONTINUE_CC = ('`⚠ Context 80%: checkpoint saved. Open a new tab and paste: Continue task <ID>: read '
                'tasks/<ID>/checkpoint.md and notes.md, then carry on.`')
 
@@ -102,7 +102,7 @@ class LeanCC(unittest.TestCase):
         for h in re.findall(r'(?m)^#{1,3} .+$', before):
             self.assertIn(h, self.skill, f'heading lost from SKILL.md: {h}')
         for name in ('The phases', 'Done means', 'Long output (always)', 'Start'):
-            self.assertEqual(section(self.skill, name), apply_0100(section(before, name)), name)  # 0.10.0: the QA row
+            self.assertEqual(section(self.skill, name), apply_0110(section(before, name)), name)  # 0.10.0: the QA row; 0.11.0
         for r in REFS:
             prev = old(f'references/{r}')
             if not prev:
@@ -111,9 +111,9 @@ class LeanCC(unittest.TestCase):
             for h in re.findall(r'(?m)^#{1,3} .+$', prev):
                 self.assertIn(h, now, f'heading lost from {r}: {h}')
             if r == 'progress.md':
-                self.assertTrue(now.startswith(prev.split('## The live page')[0]))  # a section added, nothing changed
+                self.assertTrue(now.startswith(apply_refs_0110(r, prev.split('## The live page')[0])))  # a section added; 0.11.0's listed
             else:
-                self.assertEqual(now, apply_refs_0100(r, prev), r)  # 0.7.0 to 0.10.0 changed some, listed
+                self.assertEqual(now, apply_refs_0110(r, prev), r)  # 0.7.0 to 0.11.0 changed some, listed
 
 
 if __name__ == '__main__':

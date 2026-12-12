@@ -8,7 +8,7 @@ import unittest
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILL_DIR = os.path.join(REPO, 'skills', 'figma-to-wordpress')
-SIZE_070 = 18205  # bytes of the 0.7.0 SKILL.md
+from changed_0110 import SKILL_CAP as SIZE_070  # one byte cap since 0.11.0; was 18205 (bytes of the 0.7.0 SKILL.md)
 PROOF_URL = '?utm_source=google&utm_medium=cpc&utm_campaign=Test&gclid=TEST'
 OLD = ('eleven labelled', 'eleven Lead Attribution rows', "Lead Attribution table", 'kitwp_attr_first',
        'kitwp_attr_last', '`first_gad_campaignid`', 'gad_campaignid=123', 'The labels, in this order',
