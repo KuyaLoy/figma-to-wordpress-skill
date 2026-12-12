@@ -103,6 +103,13 @@ class SharedBlocks(unittest.TestCase):
         self.assertNotIn('document.body.querySelectorAll', qa)
         self.assertTrue((SKILL / 'scripts' / 'responsive.mjs').is_file())
 
+    def test_design_context_without_screenshot(self):  # F15: no default screenshot per section
+        for rel in ('references/figma.md', 'references/phase-steps.md'):
+            for line in pointers.flat(text(rel)).split('. '):
+                if '`get_design_context`' in line and ('section' in line or 'Always' in line):
+                    self.assertIn('excludeScreenshot: true', line, f'{rel}: {line[:80]}')
+        self.assertIn('one `get_screenshot`', pointers.flat(text('references/figma.md')))
+
     def test_reader_brief_points_only_to_the_reader_part(self):
         reader = text('references/qa-reader.md')
         self.assertNotIn('`references/qa.md` section', reader)
