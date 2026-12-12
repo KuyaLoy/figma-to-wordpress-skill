@@ -5,6 +5,45 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-12
+
+The review release (SKILLS-REVIEW-1212 findings 2-4, 6-10, 15): scripts that no longer give false findings, one
+responsive script, a lighter QA read, tests that check behaviour. No file renamed; every moved heading keeps a
+"Moved to" pointer.
+
+- **check.mjs (F3):** a `srcset` or `<picture>` image is measured by the candidate the browser picked (the largest
+  when it can't tell), so it is no longer "soft at DPR 2"; a section with neither a spec nor a render, a spec without
+  `box@W` or `el@W` lines, a missing render in a pixel-perfect build and a progress.json section with no
+  `data-section` are issues with their reason (were skipped silently); `--section` counts overflow, clipped text,
+  images and console errors only inside the section (the rest is one "outside section" info line). Playwright comes
+  from the project, then from `npm root -g`; exit 2 prints a FIX line. New option `--responsive`.
+- **scripts/responsive.mjs (F4, new):** overflow with the selectors past the edge, clipped text, text over an image
+  under 4.5:1 (or "not measured"), tap targets under 24x24 px, per route and width; one FAIL line each, full JSON in
+  `<out>/responsive.json`; exit 0/1/2. It replaces the pasted responsive snippet in `references/qa.md` section 12 (a
+  pointer line stays). convert-to-wordpress carries a byte-identical copy; landing-page runs this one.
+- **oneoff.py (F3):** exit 1 while it has hits (was always 0); the node-ID search hits Figma ids ("node 12:345",
+  "node-id=12-345", "I12:345;67:89", a bare id in a comment), never times, ratios, IPs or ports.
+- **UTF-8 output (F3):** `progress.py` and `oneoff.py` print UTF-8 on a Windows pipe (cp1252 crashed on ✓ ▶ →).
+- **QA read (F2, F6):** `references/qa.md` is the builder's part; the reader's brief and checklists moved to the new
+  `references/qa-reader.md` (sections 6 and 8 keep "Moved to" pointers), with the shared scope-of-findings line. The
+  leads-portal text moved to the new `references/leads-portal.md`, behind one "only if the settings name a Leads
+  portal" pointer.
+- **Plan rules (F9):** rule lists (banned words, compliance phrases, PII patterns) become one grep check at the plan;
+  the attribution and PII cleaner comes from the landing-page starter (`references/start.md`).
+- **One value per rule (F7):** context 60/80 and the build continues in the same tab; a running task keeps its rules
+  after a skill update; a cheaper model only for the read-only reader, never for an L task; QA budget about 15/40/80
+  tool calls (S/M/L); the Command Center task tab posts Zoho comments, status changes and client emails on the
+  lead's OK on a draft (was "never posts in Zoho"); one size limit, 300 lines, as the kit's self-check.
+- **Next.js forms (F10):** phase 3 copies the landing-page starter's lead route, form, mail, thank-you page and lead
+  test; the thank-you path is the starter's `/thankyou/` (was `/thank-you`).
+- **Figma MCP (F15):** `get_design_context` with `excludeScreenshot: true`; one `get_screenshot` only where the look
+  check needs it.
+- **Tests (F8):** sentence locks replaced by behaviour tests: size caps (`tests/caps.py`), every "`file` > Heading"
+  pointer resolves (`tests/pointers.py`), shared blocks identical, no old conflicting value, a cp1252 run of every
+  Python script (`tests/test_encoding.py`), check.mjs and responsive.mjs on a local fixture page with planted faults
+  (`tests/fixture.test.mjs`), the Next.js starter files exist (`tests/test_nextjs_starter.py`). The
+  `tests/changed_0xx.py` files and the wording tests are dropped (history stays in git).
+
 ## [0.11.0] - 2026-12-12
 
 The lean release: slim text, stay inside the task, right the first time. Documentation and tests only; no script
