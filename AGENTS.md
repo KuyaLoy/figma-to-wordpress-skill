@@ -20,9 +20,11 @@ builds also use the convert-to-wordpress skill's kit (`references/wordpress.md` 
   page's collections and fields (`scripts/live.py`) stay the same as convert-to-wordpress's `live.py`.
 - Before a change is done:
   - `claude plugin validate . --strict` passes;
-  - `python -m unittest discover -s tests`, `node --check skills/figma-to-wordpress/scripts/check.mjs` and
-    `node --test tests/check.test.mjs` pass; a change to check.mjs also runs once on a small local page with one
-    planted failure per check;
+  - `python -m unittest discover -s tests` and `node --test tests/check.test.mjs tests/fixture.test.mjs` pass (the
+    fixture test runs check.mjs and responsive.mjs on a local page with planted faults; it needs Playwright, the
+    project's or the global one); tests check behaviour (pointers resolve, shared blocks match, scripts work, size
+    caps in `tests/caps.py`), never exact sentences, except the short must-keep list of hard-rule phrases;
+  - `scripts/responsive.mjs` is shared byte for byte with convert-to-wordpress: change it here, then copy it there;
   - steps stay in plain words that any AI tool can follow; a Claude-only tool gets its fallback next to it;
     the SKILL.md frontmatter keeps only name (equal to the folder), description and license;
   - every changed line is in CHANGELOG.md: a change to the skill or the manifests (`skills/`, `.claude-plugin/`)

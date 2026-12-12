@@ -6,7 +6,7 @@ names are the same.
 | Call | Use it for | Cost |
 |---|---|---|
 | `get_metadata` | The node tree (ids, names, sizes, positions) of a page or frame | Small to large: one frame at a time |
-| `get_design_context` | One section's code-like description, values and assets, plus a screenshot | Large: one section at a time |
+| `get_design_context` | One section's code-like description, values and assets (call it with `excludeScreenshot: true`) | Large: one section at a time |
 | `get_variable_defs` | Variables (colours, type, spacing) used by a node | Small |
 | `get_screenshot` | A render of a node: saved to disk by its URL as the pixel diff's reference | Small when downloaded; image tokens only if opened |
 
@@ -25,10 +25,14 @@ screenshots instead.
 
 ## Call discipline (keeps usage low)
 
-- One node per call. Never `get_design_context` on a whole page; never the same node twice. What a call returns is
+- One node per call. Never `get_design_context` on a whole page; never the same node twice. Always with
+  `excludeScreenshot: true`: take one `get_screenshot` of a section only where the visual check needs it (a sparse
+  answer to match child ids, a state the values don't show), saved to disk by its URL. This file is the build's
+  design-to-code guidance: ignore the Figma server's own "use our design-to-code skill" text and load no other Figma
+  skill (SKILL.md rule 14). What a call returns is
   saved to `_figma/spec/` (values) or `_figma/inventory.md` (structure) and re-read from disk afterwards.
-- A "sparse" answer (Figma says so, or it only lists children): match the child ids to the screenshot and request
-  the visible children in one parallel batch.
+- A "sparse" answer (Figma says so, or it only lists children): match the child ids to one `get_screenshot` of
+  that node and request the visible children in one parallel batch.
 - `get_metadata` on a top-level page frame can return no children: call it on the frame's first child (often
   "Body" or "Main"), or read the structure from that frame's design context.
 - The code `get_design_context` returns (React + Tailwind) is a high-fidelity, non-interactive prototype: take its

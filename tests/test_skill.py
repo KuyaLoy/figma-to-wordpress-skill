@@ -1,0 +1,119 @@
+"""The skill text as behaviour, not wording: size caps, every "`file` > Heading" pointer resolves, the blocks that
+are shared across files (and with landing-page and convert-to-wordpress) are identical, the version is one value,
+no dated history tag sits in the skill text, and a short must-keep list of hard-rule phrases."""
+import json
+import os
+import re
+import unittest
+from pathlib import Path
+
+import pointers
+from caps import REF_CAPS, SKILL_CAP
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILL = ROOT / 'skills' / 'figma-to-wordpress'
+
+# Shared with landing-page and convert-to-wordpress, word for word (SKILLS-RELEASE-6-1212, F2 and F9).
+SCOPE_LINE = (
+    'Scope of findings: report only what breaks a check, the plan, the source or a hard rule. Task-file wording, '
+    'code comments, style and Info-level items go in one Notes line, not as findings. Pass 2 and later re-check only '
+    'the fixed items plus `scripts/checks.py` (zoho-command-center) where the task has a task folder; a one-off script '
+    'that already ran gets no QA pass.')
+RULE_LISTS = (
+    'Rule lists at plan time: when the task has a rule list (banned words, compliance phrases, PII patterns), the plan '
+    'writes the full list into checks.md as one grep check over the whole scope, run after each section. The '
+    'attribution and PII cleaner comes from the landing-page starter (its attribution code and lead-test cases), never '
+    'rewritten per project.')
+RESPONSIVE_POINTER = '`scripts/responsive.mjs`'
+LEADS_PORTAL = 'only if the settings name a Leads portal: `references/leads-portal.md`'
+# Blocks that must read the same wherever they stand: (text, files).
+SHARED = [
+    (SCOPE_LINE, ['references/qa-reader.md']),
+    (RULE_LISTS, ['references/start.md']),
+    ('Statuses: `todo` > `building` > `built` > `checked` (QA passed on it) > `fixed` (it had findings; all fixed and '
+     're-checked). A section with an open finding shows it on the page.', ['SKILL.md', 'references/phase-steps.md']),
+    ('pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing errors',
+     ['references/qa.md', 'references/phase-steps.md']),
+    (LEADS_PORTAL, ['SKILL.md', 'references/nextjs.md', 'references/wordpress.md', 'references/live.md']),
+]
+# Hard rules: the operative phrase of each must stay (rules can move, not vanish).
+MUST_KEEP = [
+    ('SKILL.md', '**One chat builds the whole site.**'),
+    ('SKILL.md', '**The task first.**'),
+    ('SKILL.md', '**1:1 from real values, checked by numbers.**'),
+    ('SKILL.md', '**Secrets stay out.**'),
+    ('SKILL.md', "**Live only after the developer's go.**"),
+    ('SKILL.md', 'never load or follow impeccable, unslop-anything or hallmark'),
+    ('SKILL.md', 'Nothing is built before it.'),
+]
+DATED = re.compile(r'learned \d|\b\d{1,2} (Nov|Dec) 2026|2026-1\d-\d\d(?!T)', re.I)  # an ISO time is sample data
+
+
+def skill_files():
+    refs = sorted(p.name for p in (SKILL / 'references').glob('*.md'))
+    return ['SKILL.md'] + [f'references/{r}' for r in refs]
+
+
+def text(rel):
+    return (SKILL / rel).read_text(encoding='utf-8')
+
+
+class Sizes(unittest.TestCase):
+    def test_skill_cap(self):
+        self.assertLessEqual(len(text('SKILL.md').encode('utf-8')), SKILL_CAP)
+
+    def test_reference_caps(self):
+        for name, cap in REF_CAPS.items():
+            self.assertLessEqual(len(text(f'references/{name}').encode('utf-8')), cap, name)
+
+
+class Pointers(unittest.TestCase):
+    def test_every_pointer_resolves(self):
+        files = skill_files() + [f'scripts/{p.name}' for p in sorted((SKILL / 'scripts').iterdir())
+                                 if p.suffix in ('.py', '.mjs')]
+        unresolved, _ = pointers.scan(str(SKILL), files)
+        self.assertEqual(unresolved, [])
+
+    def test_every_kit_file_named_exists(self):
+        for rel in re.findall(r'^\| `((?:references|scripts)/[A-Za-z0-9_.-]+)`', text('SKILL.md'), re.M):
+            self.assertTrue((SKILL / rel).exists(), rel)
+        for ref in (SKILL / 'references').glob('*.md'):
+            self.assertIn(f'references/{ref.name}', text('SKILL.md'), f'{ref.name} is never named in SKILL.md')
+
+
+class SharedBlocks(unittest.TestCase):
+    def test_shared_blocks_identical(self):
+        for block, files in SHARED:
+            for rel in files:
+                self.assertIn(pointers.flat(block), pointers.flat(text(rel)), f'{rel}: {block[:60]}')
+
+    def test_responsive_snippet_replaced_by_the_script(self):
+        qa = text('references/qa.md')
+        self.assertIn(RESPONSIVE_POINTER, qa)
+        self.assertNotIn('document.body.querySelectorAll', qa)
+        self.assertTrue((SKILL / 'scripts' / 'responsive.mjs').is_file())
+
+    def test_reader_brief_points_only_to_the_reader_part(self):
+        reader = text('references/qa-reader.md')
+        self.assertNotIn('`references/qa.md` section', reader)
+        self.assertIn('references/qa-reader.md', text('references/phase-steps.md'))
+
+
+class Hygiene(unittest.TestCase):
+    def test_must_keep_hard_rules(self):
+        for rel, phrase in MUST_KEEP:
+            self.assertIn(phrase, pointers.flat(text(rel)), f'{rel}: {phrase}')
+
+    def test_no_dated_tag_in_skill_text(self):
+        for rel in skill_files():
+            for n, line in enumerate(text(rel).splitlines(), 1):
+                self.assertIsNone(DATED.search(line), f'{rel}:{n}: {line}')
+
+    def test_one_version(self):
+        plugin = json.loads((ROOT / '.claude-plugin' / 'plugin.json').read_text(encoding='utf-8'))
+        top = (ROOT / 'CHANGELOG.md').read_text(encoding='utf-8').split('## [Unreleased]', 1)[1]
+        self.assertTrue(top.lstrip().startswith(f'## [{plugin["version"]}] - '), 'the newest CHANGELOG entry')
+
+
+if __name__ == '__main__':
+    unittest.main()

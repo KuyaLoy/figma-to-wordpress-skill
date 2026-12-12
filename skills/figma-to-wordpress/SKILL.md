@@ -18,19 +18,21 @@ Paths are relative to this file's folder. Read a reference only when its step co
 
 | Path | What | Read when |
 |---|---|---|
-| `references/figma.md` | Figma MCP calls, the inventory, tokens, assets, design gaps | Start, and every section |
+| `references/figma.md` | Figma MCP calls, the inventory, tokens, assets, design gaps | Start, once |
 | `references/wordpress.md` | The WordPress target: what comes from convert-to-wordpress, what differs | Target WordPress |
 | `references/nextjs.md` | The Next.js target: stack, tokens, images, fonts, metadata, deploy | Target Next.js |
-| `references/qa.md` | The check script, spec lines, pass marks, long content, the read-only check, the fix loop | First section; end of each phase |
+| `references/qa.md` | The builder's QA: the check script, spec lines, pass marks, long content, gates, the fix loop | First section; end of each phase |
+| `references/qa-reader.md` | The read-only reader's brief and checklists | The reader only |
 | `references/progress.md` | progress.json and the progress page | Start; when publishing |
 | `references/start.md` | Intake, inventory and plan in full | Start, once |
 | `references/phase-steps.md` | The section loop, the QA steps with their commands, what each phase must prove | Phase 2's start; every phase end |
 | `references/other-tools.md` | This skill's own steps in Codex, Antigravity and other tools | Not in Claude Code |
-| `references/live.md` | The launch per target, the leads portal, live QA, the report | Go-live gate; the report |
+| `references/live.md` | The launch per target, live QA, the report | Go-live gate; the report |
 | `scripts/progress.py` | Now/Next, pages, sections, statuses, findings, log; renders the progress page | Every step |
 | `scripts/live.py` | The live progress page and its database rows (called by progress.py) | Never by hand |
 | `scripts/oneoff.py` | The self-check searches in Python, for any shell | Every phase gate |
 | `scripts/check.mjs` | Numbers at the designed widths (boxes, type, colour, images, states; pixels only if pixel-perfect) plus 768; summary only | Every section, every phase |
+| `scripts/responsive.mjs` | Overflow, clipping, contrast over images, tap targets (`check.mjs --responsive`) | Phase QA |
 
 WordPress builds also use the **convert-to-wordpress** skill's kit (setup scripts, theme, fields, forms, SEO,
 launch): `references/wordpress.md` says which parts and where to find it. Never copy its rules here; read them there.
@@ -94,7 +96,7 @@ tool (0.9.14 or later) and do what its column says. This skill's own steps there
 12. **Context watch.** Check your context % (the tool's own meter: > In other tools) before each section. 60%: one
     heads-up line, work on. 80% (70% after a jump of 10% in one turn): at the next safe point, a page or phase
     end when possible, write `_figma/checkpoint.md` with the exact next step, report CHECKPOINT, give the exact
-    continue line and end the turn. Never past 85% (`references/progress.md` > Context and checkpoints).
+    continue line (the same tab, never a new one) and end the turn. Never past 85% (`references/progress.md` > Context and checkpoints).
 13. **Clean code: reusable, simple, no spaghetti.**
     - **Tokens, not one-offs:** a design value with no token gets one (`@theme` or a CSS variable), never
       `text-[19px]`, `bg-[#...]` or a hex in CSS; a shared map (colours, variants) lives once.
@@ -113,8 +115,9 @@ tool (0.9.14 or later) and do what its column says. This skill's own steps there
     security-and-hardening is welcome for forms and uploads; vercel-react-best-practices where the type is Next.js.
 
 In a Command Center project this chat is the task tab: zoho-command-center's
-Worker rules apply as well (go quoted in notes.md, stops; Lean: it posts the Zoho comment and status after the
-developer's OK, Command Center is the front desk; Classic: no Zoho posts). Where they differ, they win.
+Worker rules apply as well (go quoted in notes.md, stops; Lean: it posts Zoho comments, status changes and client
+emails, each only on the lead's OK typed in this tab on a draft shown first; Classic: no Zoho posts). Where they
+differ, they win.
 
 ## Long output (always)
 
@@ -151,7 +154,7 @@ One phase at a time, in this order. Each phase ends with QA that only collects f
 |---|---|---|
 | 1 Setup | Local WordPress in one go, the plugins and the theme (`references/wordpress.md`); tokens, fonts and base styles from `tokens.json` | The app, Tailwind tokens from `tokens.json`, fonts with `next/font` (`references/nextjs.md`) |
 | 2 Pages | Section by section (below): global parts first (header, footer, menus, mobile menu), then the template most pages share, then the other pages; every page editable in ACF; last, the long content test pages | The same order, as components and routes; content in one typed content file per page unless the task names a CMS; last, the long content route |
-| 3 Forms and email | Contact Form 7 forms with the branded emails, spam protection, thank-you page; form attribution, and the leads portal sender only when the profile names one (`references/wordpress.md`) | Server actions or a route handler with validation, spam protection, the task's mail service, form attribution, and the leads portal sender only when the profile names one (`references/nextjs.md`) |
+| 3 Forms and email | Contact Form 7 forms with the branded emails, spam protection, thank-you page; form attribution (`references/wordpress.md`) | The landing-page starter's lead route, form, mail, thank-you page and lead test; form attribution (`references/nextjs.md`) |
 | 4 SEO, security, speed | Yoast, schema, redirects, hardening, speed checks | Metadata API, sitemap, robots, JSON-LD, headers, speed checks |
 | Fix | One full QA run over every route (its findings join the list), then every open finding fixed, blockers and majors first | Same |
 | QA until 0 | Each fix pass re-checked, scoped to what changed (`references/qa.md` section 10), until a re-check finds 0, 1 to 3 passes | Same |
@@ -173,7 +176,7 @@ re-checked). A section with an open finding shows it on the page.
 
 ## QA (after each phase, and the loop at the end)
 
-Details: `references/qa.md` (QA scope: section 13; widths: 12). Every phase ends the same way: `check.mjs` over
+Details: `references/qa.md` (QA scope: section 13; widths: 12); the reader's part: `references/qa-reader.md`. Every phase ends the same way: `check.mjs` over
 its routes and the code gates (rule 13), one read-only check by a reader that never saw the build (a background
 subagent), every finding added once (nothing fixed now, except a blocker), the page published, the phase's stop
 report (rule 11), and straight on: no go between phases. After phase 4: one full QA run, then fix passes,
@@ -187,8 +190,8 @@ each phase must prove as `Pass|Fail | item | evidence`; the evidence is the tool
 
 After the go-live gate, read `references/live.md`: the launch per target (WordPress through convert-to-wordpress's
 launch steps and its plugin list per environment, proven by its `plugin-check.py`; Next.js where the task says),
-the leads portal only when the profile names one, live QA, and the report (`_figma/report.md`, DONE first).
-The developer types every live password, licence key and API key.
+live QA, and the report (`_figma/report.md`, DONE first). The developer types every live password, licence key and
+API key. Leads portal: only if the settings name a Leads portal: `references/leads-portal.md`.
 
 ## Project files (private)
 
@@ -202,8 +205,7 @@ the developer's handoff rules.
 
 Every page and section `checked` or `fixed` on the progress page; QA's last full run found 0; the code gates pass
 (rule 13: PHPCS, Prettier, ESLint, the self-check, the code review); every page editable (WordPress) or every
-route built from typed content (Next.js); forms, emails and form attribution proven on live (and the leads portal
-when the profile names one); the
+route built from typed content (Next.js); forms, emails and form attribution proven on live; the
 Recommended additions raised at the plan and decided; SEO, tracking and the
 conversion proven on live; the live plugin checklist done and `plugin-check.py --env live` OK on a live WordPress,
 then Duplicator deleted (`--done`); nothing private reachable; the

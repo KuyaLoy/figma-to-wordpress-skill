@@ -32,6 +32,9 @@ import os
 import sys
 from datetime import datetime
 
+if hasattr(sys.stdout, 'reconfigure'):  # a Windows pipe is cp1252: print any site name or step text
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import live  # noqa: E402  (next to this file)
 

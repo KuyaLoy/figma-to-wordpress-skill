@@ -25,10 +25,13 @@ jobs:
           python-version: '3.12'
       - name: Validate the plugin and the marketplace
         run: npx -y @anthropic-ai/claude-code@2.1.323 plugin validate . --strict
+      - name: Playwright for the fixture test (global, as on a developer's machine)
+        run: npm i -g playwright --no-audit --no-fund --loglevel=error && npx playwright install --with-deps chromium
       - name: Script tests
         run: |
           python -m unittest discover -s tests -v
           node --check skills/figma-to-wordpress/scripts/check.mjs
-          node --test tests/check.test.mjs
+          node --check skills/figma-to-wordpress/scripts/responsive.mjs
+          node --test tests/check.test.mjs tests/fixture.test.mjs
       - name: Release guard (a skill change needs a new version and its CHANGELOG section)
         run: sh .github/scripts/release-guard.sh "${{ github.event.pull_request.base.sha }}"

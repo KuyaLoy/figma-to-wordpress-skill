@@ -44,60 +44,49 @@ WordPress; only the stack differs.
 
 ## Phase 3: forms and email
 
-- A Server Action (or `app/api/<form>/route.ts`) with schema validation (zod), a honeypot field, and the spam
-  protection the task names (reCAPTCHA v3 or Cloudflare Turnstile). The keys go in environment variables the
-  developer sets; `.env.local` is never committed, `.env.example` lists the names only.
-- Mail through the task's service (Resend, SMTP, the client's provider). HTML email built from the design's colours
-  and logo; a plain-text part too. The lead email and the visitor's auto-reply share one branded template (logo
-  header, brand-colour footer strip) and both end with the agency badge, linked, from the same `agencyBadge` as the
-  footer (a PNG at 2x: email clients show no SVG or WebP).
-  Redirect to `/thank-you` (noindex) where the conversion fires.
-- Without JavaScript the form still posts (progressive enhancement with a Server Action).
-- Leads go only to the email and, when the profile names one, the leads portal (below), never to a database, file
-  or admin page of the build's own.
+The landing-page skill's Next.js starter (`skills/landing-page/assets/nextjs-starter/` in its repo; installed:
+`~/.claude/skills/landing-page/assets/nextjs-starter/`) already ships the tested lead pipeline: copy its files as they
+are (only `site.ts` values change; any other change listed with its reason in the notes), never rebuild them:
+- **The handler:** `src/app/api/lead/route.node.ts` (validation, honeypot, reCAPTCHA v3, the per-IP limit, both
+  emails; a post without JavaScript gets a 303 to the thank-you page), with `src/lib/lead-schema.ts` (zod),
+  `mail.ts` (nodemailer over SMTP; `.mail-dry-run/` locally), `recaptcha.ts`, `recaptcha-client.ts`,
+  `rate-limit.ts`, `lead-endpoint.ts` and `lead-email.ts`; the env names in its `.env.example` (names only; the keys
+  are set by the developer, `.env.local` never committed). Another mail service the task names replaces `mail.ts`
+  only.
+- **The form:** `src/components/LeadForm.tsx` restyled to the Figma spec, its field names, honeypot, error elements
+  and `data-lead-form` kept; `src/app/thankyou/page.tsx` (noindex, one `generate_lead`) and
+  `src/app/form-error/page.tsx`.
+- **The thank-you path** is the starter's `thankYouPath` in `src/content/site.ts`: `/thankyou/`.
+- **The lead test:** its `scripts/lead-test.mjs` (`npm run test:lead`), then the landing-page skill's
+  `scripts/form-check.mjs --base <local url>` in a browser; their result lines are the phase 3 proof.
+- Leads go only to the email, never to a database, file or admin page of the build's own. Leads portal: only if the
+  settings name a Leads portal: `references/leads-portal.md`.
 - **Where the lead came from (form attribution): the company standard,** on every lead form by default. Pointed
   to, never copied here:
   - **The rules:** convert-to-wordpress's `references/forms-email.md` > Where the lead came from (0.16.0 or later):
     channel, platform, intent score, the journey, consent, the one `attribution` field and its server checks, the
     lead record and `generate_lead`.
-  - **The code:** the landing-page skill's Next.js starter (`assets/nextjs-starter/`, 0.4.0 or later), copied as
-    it is: `src/lib/attribution.ts`, `attribution-fields.ts`, `attribution-server.ts` and `lead-email.ts` (with
-    `lead-schema.ts`, which it imports); `src/components/Attribution.tsx` (root layout) and `ThankYouEvent.tsx`
-    (the thank-you page); the `site.ts` exports they read (`site` with `agencyBadge`, `brandColour`, `timeZone`;
-    `leadForm` with `autoReply`; `attribution`), named as in the starter. Its `src/app/api/lead/route.node.ts`
-    shows the server side (`parseAttribution`, `cleanAttribution`, `leadEmail`, `autoReplyEmail`) and
-    `LeadForm.tsx` the form side (`data-lead-form`, `fillLeadForm`, `rememberLead`). Settings change in `site.ts`.
+  - **The code:** the same starter, copied as it is: `src/lib/attribution.ts`, `attribution-fields.ts`,
+    `attribution-server.ts` with the handler files above; `src/components/Attribution.tsx` (root layout) and
+    `ThankYouEvent.tsx` (the thank-you page); the `site.ts` exports they read (`site` with `agencyBadge`,
+    `brandColour`, `timeZone`; `leadForm` with `autoReply`; `attribution`), named as in the starter. Settings change
+    in `site.ts`.
   - **The lead email:** first line "HOT LEAD · Intent 45/100", the form's rows, then "Where this lead came from"
     and "What they did", each row only when it has a value.
   - **The auto-reply:** the value blocks in `site.ts` `leadForm.autoReply` (rating text and reviews link, up to 4
     services, up to 2 next steps), each left out while empty. Both emails end with the agency badge, linked.
-  - **No CRM or app connection for Next.js builds yet:** the lead record goes to the lead email (and to the leads
-    portal when the profile names one); the developer says when and how a connection comes.
+  - **No CRM or app connection for Next.js builds yet:** the lead record goes to the lead email; the developer says
+    when and how a connection comes.
   - **Upgrading** a Next.js site on the 11-field block: the landing-page skill's `references/nextjs.md` >
     Upgrading a landing site on the 11-field block.
-- **The leads portal** (only when the profile names one, as convert-to-wordpress's `references/forms-email.md` > The
-  leads portal, 0.10.2 or later; without one, leads go by email only and none of this is built): a server-only
-  `sendLead()` in `src/lib/leads.ts` (`import 'server-only'`), called from each form's action **whether the mail service
-  succeeded or failed**, once per submission:
-  - `POST` JSON to `process.env.LEADS_ENDPOINT` with `Authorization: Bearer ${process.env.LEADS_WRITE_KEY}`:
-    `form` (the form's name), a unique `idempotency_key` (`crypto.randomUUID()`), the posted fields, `source_url`,
-    `ip_address` (from `x-forwarded-for`), the lead record (`leadRecord()` in `attribution-server.ts`: the eleven
-    posted names, then the new columns), `fbp`, `fbc` (from the `_fbp`/`_fbc` cookies). Never files, consent, the
-    honeypot or sensitive fields (health, dates of birth).
-  - A 5 second timeout (`AbortSignal.timeout(5000)`); 200 and 202 count as delivered; any failure is logged with the
-    status only and never blocks the visitor or the thank-you page.
-  - Off unless both variables are set: they are set only for the live (Production) environment on the host, never
-    in `.env.local` or preview deployments. `.env.example` lists the two names only. They stay environment
-    variables here (WordPress keeps them in ACF Theme Settings; Next.js has no ACF).
-  - The portal's own Next.js example (in its admin) is the reference; the portal's address comes from the
-    developer's profile or the task, never from this skill.
 
 ## Phase 4: SEO, security, speed
 
 - Metadata API: `metadata` or `generateMetadata` per route (title, description, canonical, Open Graph, Twitter);
   `app/sitemap.ts`, `app/robots.ts`; JSON-LD in a `<script type="application/ld+json">` per page where it fits
   (Organization or LocalBusiness, BreadcrumbList, FAQPage only with answers).
-- `/thank-you` noindex and out of the sitemap; a real `not-found.tsx` with the design's parts.
+- `/thankyou/` (the starter's `thankYouPath`) noindex and out of the sitemap; a real `not-found.tsx` with the
+  design's parts.
 - Security headers in `next.config.ts` (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` or CSP
   `frame-ancestors`, `Permissions-Policy`); no secrets in client code (`NEXT_PUBLIC_` only for public values).
 - Speed: `next build` with no warnings (`npm run build > _figma/logs/build.log 2>&1`; the chat gets the result
@@ -108,12 +97,10 @@ WordPress; only the stack differs.
 ## Live
 
 Deploy where the task says (Vercel by default: the developer connects the repo and sets the environment variables).
-Domain and redirects as the task says. The leads portal, when the profile names one: the project in the portal
-admin (domain = the live domain),
-`LEADS_ENDPOINT` and `LEADS_WRITE_KEY` set for Production only, then the GET check, which stores nothing (the
-convert-to-wordpress kit's `scripts/report/leads-check.py` works for any site; the developer runs it with the key
-from the environment or its hidden prompt), then one TEST lead per form after the developer agrees (one from a page
-opened with `?utm_source=google&utm_medium=cpc&utm_campaign=Test&gclid=TEST` shows "Paid Search (Google Ads)", the
-intent line and both sections (the portal, if any, gets the record); a plain visit shows "Direct"; both emails end with
-the linked badge; the auto-reply shows its value blocks only when set).
+Domain and redirects as the task says. One TEST lead per form after the developer agrees (one from a page opened
+with `?utm_source=google&utm_medium=cpc&utm_campaign=Test&gclid=TEST` shows "Paid Search (Google Ads)", the intent
+line and both sections; a plain visit shows "Direct"; both emails end with the linked badge; the auto-reply shows its
+value blocks only when set); the landing-page skill's `scripts/live_check.py <live url> --endpoint /api/lead/
+--thankyou /thankyou/` for headers, private paths, robots, sitemap and the thank-you noindex. Leads portal: only if
+the settings name a Leads portal: `references/leads-portal.md`.
 Live QA as in SKILL.md.

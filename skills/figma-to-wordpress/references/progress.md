@@ -93,11 +93,11 @@ The same in every project. Check the context % (the tool's own meter) before eac
 The checkpoint: write `_figma/checkpoint.md` (task, the go quoted, done so far, state, the exact next step: the
 command, the page and section, the route, not "continue QA"); in a Command Center project also
 `tasks/<ID>/checkpoint.md` and notes.md, and the task's board row. Publish the progress page, report CHECKPOINT, give
-the developer this line exactly and end the turn (no new work after it):
-- Command Center project: `⚠ Context 80%: checkpoint saved. Open a new tab and paste: Continue task <ID>: read
-  tasks/<ID>/checkpoint.md and notes.md, then carry on.` (Codex: `$zoho-command-center ` before "Continue";
-  Antigravity: `/zoho-command-center `).
-- Otherwise: `⚠ Context 80%: checkpoint saved. Open a new chat and paste: Continue the Figma build: read
+the developer the continue line and end the turn (no new work after it). The build continues in the SAME tab, never a
+new tab or a chat under a chat:
+- Command Center project: zoho-command-center's `references/context-watch.md` (the continue line `Continue task
+  <ID>: read tasks/<ID>/checkpoint.md, then carry on.`, then the clear in this same tab).
+- Otherwise: `⚠ Context 80%: checkpoint saved. Clear this chat (/clear), then paste: Continue the Figma build: read
   _figma/checkpoint.md, then carry on.`
 
 `progress.json` and the checkpoint are enough to resume cold (SKILL.md > Start, Resuming).
@@ -107,18 +107,19 @@ the developer this line exactly and end the turn (no new work after it):
 Every render also writes `_figma/progress-live.html` and `_figma/progress-rows.json` (`scripts/live.py`). Publish
 the live page once, privately, with
 `capabilities: {"db": {"rules": [{"path": "", "read": "view", "write": "admin"}]}}`, and save its link with
-`progress.py <dir> url <link> --live` (`"live_url"` in progress.json). From then on the open page updates itself; at
-each step start and stop:
+`progress.py <dir> url <link> --live` (`"live_url"` in progress.json). From then on the open page updates itself.
+progress.py writes at each step as above; the rows go to the database only at the publish moments of > Publishing
+(unit ends and stops), not per step:
 
 1. The `progress.py` write for the step (`now`, `set`, `finding`, `phase`, `log`): it renders and says how many
    database writes are waiting.
-2. Send each batch in progress-rows.json with ArtifactData `batch` (url = live_url; at most 50 writes each). A write
-   to a document listed in `"existing"` needs its version: one ArtifactData `list` of that collection gives every
-   version; add it as `if_version`. A refused batch (someone else wrote, or the versions moved) writes nothing:
+2. Send each batch in progress-rows.json with ArtifactData `batch` (url = live_url; at most 50 writes each; some
+   hosts name the artifact database tools `db_write` and `db_list`). A write to a document listed in `"existing"`
+   needs its version: one ArtifactData `list` of that collection gives every version; add it as `if_version`. A refused batch (someone else wrote, or the versions moved) writes nothing:
    list again, retry once.
 3. Then `progress.py <dir> render --pushed`, so the next render sends only what changed.
 
-Most steps send two or three writes (meta/now, a section, a log line). Republish the live page only when the skill's
+A publish sends what changed since the last one (meta/now, the sections, the log lines). Republish the live page only when the skill's
 page changes. Without the database (a local preview, another tool) the page shows the data of its last render.
 
 | Collection / doc | Fields (the same as convert-to-wordpress 0.9.6) |

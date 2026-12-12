@@ -17,12 +17,15 @@ Open this file once, at the start (after the task is saved). Paths are relative 
 5. **Plan** in `_figma/plan.md`, about 20 lines: target and stack, pages and templates, the field model in one table
    (WordPress) or the routes and components (Next.js), forms and emails, plugins or packages, design gaps and how
    each is built, decisions taken, blockers. Render and publish the progress page (`references/progress.md`).
-   **All rules at the plan:** every form and where its leads go (email, CFDB7 on WordPress, a leads portal only
-   when the profile names one), missing content (marked placeholders), the live plugin checklist (WordPress),
+   **All rules at the plan:** every form and where its leads go (email, CFDB7 on WordPress), missing content (marked placeholders), the live plugin checklist (WordPress),
    tracking, redirects, a chat or search.
    They go in the plan and the plan OK covers them, so no rule arrives mid-build and reopens finished work. A skill
-   update during a task applies at the next phase boundary, never inside a QA run or a fix pass: finish it, then
-   update and log the new version.
+   update mid-task: a running task keeps its rules (its brief and plan win); new rules apply from its next task or
+   from a boundary the lead names (a site or phase end, never inside a QA run); log the version it moved to.
+   Rule lists at plan time: when the task has a rule list (banned words, compliance phrases, PII patterns), the plan
+   writes the full list into checks.md as one grep check over the whole scope, run after each section. The
+   attribution and PII cleaner comes from the landing-page starter (its attribution code and lead-test cases), never
+   rewritten per project.
    **Recommended additions, raised at the plan** (the plan's list, and first in the plan-ready report): one line
    from what the task already knows, never a review of the five areas ("nothing to add" is a valid line). Form attribution is built in by default; the rest are recommendations: the
    developer decides, approved ones go into the plan, the others into the report. Anything else that changes the

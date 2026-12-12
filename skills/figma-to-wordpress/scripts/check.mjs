@@ -1,13 +1,20 @@
 #!/usr/bin/env node
 // check.mjs: numeric check of a Figma build at the designed widths plus the tablet width. Full result on disk,
-// a short summary on screen. Needs Playwright in the project (or globally); pixel diffs also need pixelmatch and pngjs:
-//   npm i -D playwright pixelmatch pngjs && npx playwright install chromium
+// a short summary on screen. Needs Playwright: the project's, else the global one (`npm root -g`); pixel diffs also
+// need pixelmatch and pngjs (npm i -D playwright pixelmatch pngjs && npx playwright install chromium).
 //
 //   node check.mjs --base http://example.test --route / [--route /about/] [--page home] [--section hero]
 //   node check.mjs --base http://example.test --progress _figma/progress.json      (every page's route)
 //   options: --spec-dir _figma/spec  --out _figma/qa  --widths 1440,375  --sweep 768
 //            --tol 1440:1,375:2  --max-diff 0.02  --marks size=0.5,line=1,tracking=0.1,color=3,opacity=0.02
 //            --settle 400  --no-shots  --no-pixel  --no-states
+//            --responsive  also runs responsive.mjs (overflow, clipped text, contrast over images, tap targets) on the
+//                          same routes at the designed widths plus the sweep, into the same --out
+//
+// Nothing is skipped silently: a section with neither a spec nor a render, a spec without box@W or el@W lines, a
+// missing render in a pixel-perfect build (when <out>/figma/ holds renders), and a progress.json section (not todo)
+// with no data-section on the page are issues with their reason. With --section, page-wide rows (overflow, clipped
+// text, images, console errors) count only inside that section; the rest is one "outside section" info line.
 //
 // Sections are found by data-section="<slug>" on each section's root element. The spec file
 // <spec-dir>/<page>--<section>.md holds the Figma values, one per line (see references/qa.md):
@@ -21,15 +28,16 @@
 // failing diffs are kept in <out>/diff/. Exit code: 0 no issues, 1 issues found, 2 the check could not run.
 import fs from 'node:fs';
 import path from 'node:path';
+import { execSync, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const MARKS = { size: 0.5, line: 1, tracking: 0.1, color: 3, opacity: 0.02, radius: 0.5 };
 
 function parseArgs(argv) {
   const a = { route: [], widths: '1440,375', sweep: '768', tol: '1440:1,375:2',
     out: '_figma/qa', specDir: '_figma/spec', shots: true, pixel: true, states: true, maxDiff: 0.02,
-    marks: '', settle: 400 };
+    marks: '', settle: 400, responsive: false };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     const v = () => argv[++i];
@@ -49,6 +57,7 @@ function parseArgs(argv) {
     else if (k === '--no-shots') a.shots = false;
     else if (k === '--no-pixel') a.pixel = false;
     else if (k === '--no-states') a.states = false;
+    else if (k === '--responsive') a.responsive = true;
     else if (k === '--help' || k === '-h') a.help = true;
     else throw new Error(`unknown option ${k}`);
   }
@@ -180,28 +189,52 @@ export function compareProps(want, got, marks, boxTol) {
 function targets(a) {
   if (a.progress) {
     const data = JSON.parse(fs.readFileSync(a.progress, 'utf8'));
-    return data.pages.filter((p) => p.route).map((p) => ({ route: p.route, page: p.slug }));
+    return data.pages.filter((p) => p.route).map((p) => ({ route: p.route, page: p.slug,
+      sections: (p.sections || []).map((x) => ({ slug: x.slug, status: x.status || '' })) }));
   }
   return a.route.map((r) => ({ route: r, page: a.page || '' }));
 }
 
-// From this script's own folder first, then from the project the check runs in (CommonJS or ES module).
-async function loadModule(name) {
-  let m = null;
-  try { m = await import(name); } catch { /* try the project */ }
-  if (!m) {
-    try {
-      const file = createRequire(path.join(process.cwd(), 'noop.js')).resolve(name);
-      m = await import(pathToFileURL(file).href);
-    } catch { return null; }
+const FIX = 'FIX: npm i -g playwright && npx playwright install chromium (or npm i -D playwright in the project)';
+
+// The project's module first, then the global one (`npm root -g`), then this script's own folder (CommonJS or ES
+// module; a CommonJS package arrives as its default export).
+export async function loadModule(name) {
+  const tries = [() => createRequire(path.join(process.cwd(), 'noop.js')).resolve(name)];
+  tries.push(() => {
+    const root = execSync('npm root -g', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return createRequire(path.join(root, 'noop.js')).resolve(name);
+  });
+  for (const t of tries) {
+    try { const m = await import(pathToFileURL(t()).href); return m.default ?? m; } catch { /* next */ }
   }
-  return m.default ?? m; // a CommonJS package arrives as its default export
+  try { const m = await import(name); return m.default ?? m; } catch { return null; }
 }
 
 // Runs inside the page: page-wide checks.
 function inspect({ dpr, section }) {
   const vw = window.innerWidth;
-  const out = { overflow: [], clipped: [], h1: 0, images: [], meta: {}, figmaUrls: [], lazyAboveFold: [], sections: {} };
+  const out = { overflow: [], clipped: [], h1: 0, images: [], meta: {}, figmaUrls: [], lazyAboveFold: [], sections: {},
+    outside: 0 };
+  const scope = section ? document.querySelector(`[data-section="${CSS.escape(section)}"]`) : null;
+  const inScope = (el) => !section || (scope && scope.contains(el));
+  // The file's own width: naturalWidth of a srcset (or <picture>) image is already divided by its density, so read
+  // the width descriptor of the candidate the browser picked (the largest one when it can't tell).
+  const fileWidth = (img) => {
+    const sets = [img.getAttribute('srcset') || ''];
+    if (img.parentElement && img.parentElement.tagName === 'PICTURE') {
+      for (const s of img.parentElement.querySelectorAll('source[srcset]')) sets.push(s.getAttribute('srcset'));
+    }
+    const cands = sets.join(',').split(/,\s+/).map((c) => c.trim().split(/\s+/)).filter((c) => c[0])
+      .map(([u, d = '1x']) => ({ url: new URL(u, document.baseURI).href, w: /w$/.test(d) ? parseFloat(d) : null,
+        x: /x$/.test(d) ? parseFloat(d) : null }));
+    if (!cands.length || (cands.length === 1 && cands[0].x === 1 && !img.getAttribute('srcset'))) return img.naturalWidth;
+    const hit = cands.find((c) => c.url === img.currentSrc);
+    if (hit && hit.w) return hit.w;
+    if (hit && hit.x) return img.naturalWidth * hit.x;
+    const ws = cands.map((c) => c.w).filter(Boolean);
+    return ws.length ? Math.max(...ws) : img.naturalWidth * Math.max(...cands.map((c) => c.x || 1));
+  };
   const doc = document.documentElement;
   const label = (el) => {
     const id = el.id ? `#${el.id}` : '';
@@ -210,14 +243,17 @@ function inspect({ dpr, section }) {
     return `${sec ? `[${sec.dataset.section}] ` : ''}${el.tagName.toLowerCase()}${id}${cls}`;
   };
   if (doc.scrollWidth > vw + 1) {
+    let any = false;
     for (const el of document.querySelectorAll('body *')) {
       const r = el.getBoundingClientRect();
       if (r.width && r.right > vw + 1 && getComputedStyle(el).position !== 'fixed') {
+        any = true;
+        if (!inScope(el)) { out.outside++; continue; }
         out.overflow.push(`${label(el)} right=${Math.round(r.right)}`);
         if (out.overflow.length >= 5) break;
       }
     }
-    if (!out.overflow.length) out.overflow.push(`page scrollWidth ${doc.scrollWidth} > ${vw}`);
+    if (!any && !section) out.overflow.push(`page scrollWidth ${doc.scrollWidth} > ${vw}`);
   }
   // Text cut by its box: overflow hidden or clip, content larger than the box. Line clamps and ellipses are meant.
   for (const el of document.querySelectorAll('body *')) {
@@ -231,6 +267,7 @@ function inspect({ dpr, section }) {
     if (!own && !el.textContent.trim()) continue;
     const cutY = hid(cs.overflowY) && el.scrollHeight > el.clientHeight + 1;
     const cutX = own && hid(cs.overflowX) && el.scrollWidth > el.clientWidth + 1;
+    if ((cutY || cutX) && !inScope(el)) { out.outside++; continue; }
     if (cutY || cutX) {
       const by = [cutX && `${el.scrollWidth}>${el.clientWidth}w`, cutY && `${el.scrollHeight}>${el.clientHeight}h`].filter(Boolean);
       out.clipped.push(`${label(el)} ${by.join(' ')}`);
@@ -238,13 +275,15 @@ function inspect({ dpr, section }) {
   }
   out.h1 = document.querySelectorAll('h1').length;
   for (const img of document.images) {
+    if (!inScope(img)) continue;
     const r = img.getBoundingClientRect();
     const src = img.currentSrc || img.src || '';
     const name = src.split('/').pop().split('?')[0].slice(0, 60);
     if (!img.hasAttribute('alt')) out.images.push(`no alt: ${name}`);
     if (img.complete && img.naturalWidth === 0 && src) out.images.push(`broken: ${name}`);
-    else if (r.width >= 40 && img.naturalWidth && img.naturalWidth < r.width * dpr * 0.95 && !/\.svg/i.test(src)) {
-      out.images.push(`soft at DPR ${dpr}: ${name} ${img.naturalWidth}px for ${Math.round(r.width)}px`);
+    else if (r.width >= 40 && img.naturalWidth && !/\.svg/i.test(src)) {
+      const fw = fileWidth(img);
+      if (fw < r.width * dpr * 0.95) out.images.push(`soft at DPR ${dpr}: ${name} ${fw}px for ${Math.round(r.width)}px`);
     }
     if (r.top < window.innerHeight && r.bottom > 0 && img.loading === 'lazy') out.lazyAboveFold.push(name);
   }
@@ -336,17 +375,18 @@ async function main() {
   const list = targets(a);
   if (!list.length) { console.log('ERROR: no routes (--route or --progress)'); process.exit(2); }
   const pw = await loadModule('playwright');
-  if (!pw) { console.log('ERROR: Playwright not found. npm i -D playwright && npx playwright install chromium'); process.exit(2); }
+  if (!pw) { console.log('ERROR: Playwright not found (the project, then npm root -g).'); console.log(FIX); process.exit(2); }
   const marks = { ...MARKS, ...Object.fromEntries(a.marks.split(',').filter(Boolean).map((x) => { const [k, v] = x.split('='); return [k, parseFloat(v)]; })) };
   const widths = nums(a.widths);
   const sweep = nums(a.sweep).filter((w) => !widths.includes(w));
   const tol = Object.fromEntries(a.tol.split(',').map((x) => x.split(':').map(Number)));
   const figDir = path.join(a.out, 'figma');
+  const hasRenders = fs.existsSync(figDir) && fs.readdirSync(figDir).some((f) => f.endsWith('.png'));
   const diffDir = path.join(a.out, 'diff');
   fs.mkdirSync(path.join(a.out, 'shots'), { recursive: true });
   let pix = null;
   let pixMissing = false;
-  if (a.pixel && fs.existsSync(figDir) && fs.readdirSync(figDir).some((f) => f.endsWith('.png'))) {
+  if (a.pixel && hasRenders) {
     const pixelmatch = await loadModule('pixelmatch');
     const pngjs = await loadModule('pngjs');
     if (pixelmatch && pngjs) pix = { pixelmatch, pngjs }; else pixMissing = true;
@@ -356,7 +396,8 @@ async function main() {
     browser = await pw.chromium.launch();
   } catch {
     try { browser = await pw.chromium.launch({ channel: 'chrome' }); } catch {
-      console.log('ERROR: no browser for Playwright: npx playwright install chromium');
+      console.log('ERROR: no browser for Playwright.');
+      console.log('FIX: npx playwright install chromium');
       process.exit(2);
     }
   }
@@ -370,6 +411,7 @@ async function main() {
   let issues = 0;
   let pixelRuns = 0;
   const lines = [];
+  const notes = [];
   // The shared row shape (also written by convert-to-wordpress's design-check): one QA reader reads both.
   const rows = [];
   const label = (tg) => tg.css || `"${tg.text}"`;
@@ -390,6 +432,7 @@ async function main() {
       const row = (check, selector, state, prop, ref, got, pass, image = null) => rows.push({ check, route: t.route,
         width: w, selector, state, prop, ref, got, pass, image });
       let res = null;
+      let outside = 0;
       try {
         res = await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
       } catch (e) {
@@ -400,6 +443,7 @@ async function main() {
         const r = await page.evaluate(inspect, { dpr: 2, section: a.section || '' });
         for (const o of r.overflow) found.push(`overflow: ${o}`);
         for (const c of r.clipped) found.push(`clipped text: ${c}`);
+        outside = r.outside;
         if (designed) {
           if (!a.section && r.h1 !== 1) found.push(`h1 count ${r.h1} (want 1)`);
           for (const i of r.images) found.push(`image ${i}`);
@@ -411,14 +455,25 @@ async function main() {
             if (!r.meta.canonical) found.push('no canonical');
             if (!r.meta.lang) found.push('no <html lang>');
           }
-          for (const e of errors) found.push(`console: ${e}`);
+          if (a.section) outside += errors.length;
+          else for (const e of errors) found.push(`console: ${e}`);
+          if (a.section && outside) notes.push(`${t.route} @${w}: outside section ${a.section}: ${outside} not counted (overflow, clipped text or console errors; the full run checks them)`);
+          if (!t.page && !a.section) notes.push(`${t.route} @${w}: no --page, so spec lines and renders not checked`);
+          for (const x of (t.sections || [])) {
+            if (x.status !== 'todo' && !(x.slug in r.sections)) found.push(`section ${x.slug}: in progress.json, no data-section on the page`);
+          }
           if (a.section && !Object.keys(r.sections).length) found.push(`no element with data-section="${a.section}"`);
           nPage = found.length;
           const tl = tol[w] ?? 1;
           const withStates = [];
           for (const [slug, box] of Object.entries(r.sections)) {
-            const spec = specFor(t.page, slug);
+            const spec = t.page ? specFor(t.page, slug) : null;
+            const render = t.page && fs.existsSync(path.join(figDir, `${t.page}--${slug}@${w}.png`));
+            if (t.page && !spec && !render) found.push(`section ${slug}: no spec and no render (${path.join(a.specDir, `${t.page}--${slug}.md`)})`);
+            else if (t.page && hasRenders && !render) found.push(`section ${slug}: no render at ${w} (${path.join(figDir, `${t.page}--${slug}@${w}.png`)})`);
             if (!spec) continue;
+            if (!spec.box[w]) found.push(`section ${slug}: spec has no box@${w}`);
+            if (!(spec.el[w] || []).length) found.push(`section ${slug}: spec has no el@${w} lines`);
             const want = spec.box[w];
             if (want) {
               const dh = Math.round((box.h - want.h) * 10) / 10;
@@ -514,7 +569,7 @@ async function main() {
         }
       }
       for (const text of found.slice(0, nPage < 0 ? found.length : nPage)) row('page', null, null, text.split(':')[0], null, text, false);
-      rr.widths[w] = { designed, issues: found, pixel };
+      rr.widths[w] = { designed, issues: found, pixel, outside };
       issues += found.length;
       if (found.length) lines.push(`${t.route} @${w}: ${found.length} issue(s): ${found.slice(0, 4).join(' | ')}${found.length > 4 ? ' | ...' : ''}`);
       await ctx.close();
@@ -531,7 +586,16 @@ async function main() {
   console.log(`${issues ? 'ISSUES' : 'PASS'}: ${list.length} route(s), widths ${widths.join('/')} + sweep ${sweep.join('/') || 'none'}, ${pixelRuns} pixel diff(s), ${issues} issue(s). Full: ${file}`);
   for (const l of lines.slice(0, 30)) console.log(`- ${l}`);
   if (lines.length > 30) console.log(`- ... ${lines.length - 30} more lines in the file`);
-  process.exit(issues ? 1 : 0);
+  for (const n of [...new Set(notes)].slice(0, 10)) console.log(`- info: ${n}`);
+  let code = issues ? 1 : 0;
+  if (a.responsive) {
+    const args = [path.join(path.dirname(fileURLToPath(import.meta.url)), 'responsive.mjs'), '--base', a.base,
+      '--widths', [...widths, ...sweep].join(','), '--out', a.out, ...list.flatMap((t) => ['--route', t.route]),
+      ...(a.section ? ['--section', a.section] : [])];
+    const res = spawnSync(process.execPath, args, { stdio: 'inherit' });
+    code = Math.max(code, res.status ?? 2);
+  }
+  process.exit(code);
 }
 
 // Run only as a script (a junction or symlink path ends the same way), never on import by the tests.

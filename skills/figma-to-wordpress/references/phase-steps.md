@@ -15,8 +15,9 @@ section. Paths are relative to the skill folder.
 For every section, in page order:
 
 1. `progress.py <dir> set <page> <section> building` and `progress.py <dir> now "<page>: <section>" --next ...`.
-2. **Figma:** `get_design_context` for that section's desktop node and its mobile node only. Sparse answer:
-   request its visible child nodes in one parallel batch. Save the values to `_figma/spec/<page>--<section>.md`
+2. **Figma:** `get_design_context` with `excludeScreenshot: true` for that section's desktop node and its mobile
+   node only (`references/figma.md` > Call discipline). Sparse answer: request its visible child nodes in one
+   parallel batch. Save the values to `_figma/spec/<page>--<section>.md`
    (sizes, spacing, type, colours as token names, assets, interactions, copy) with the lines the check reads:
    `box@W`, `el@W` for each text style, button and image, `state@W` for each variant (`references/qa.md`). Pixel-perfect
    only (the brief or the lead says so): Figma's render of the node at 1x to
@@ -30,7 +31,8 @@ For every section, in page order:
    Decisions), so QA does not flag it.
 4. **Check:** `node <kit>/scripts/check.mjs --base <url> --route <path> --page <page> --section
    <slug>` (1440 and the phone frame: box, elements, states; pixel diff when pixel-perfect). Make your own mismatches match now: that is
-   building, not the fix loop. Stop when the section passes (rule 3); open the diff image only if it fails.
+   building, not the fix loop. Stop when the section passes (rule 3); open the diff image only if it fails. Exit 2
+   (could not run) is a blocker for that check: follow its FIX line, never replace it with a look.
 5. `progress.py <dir> set <page> <section> built` (one write per section). When the page's last section is built:
    publish the progress page (`references/progress.md`: at every unit end and every stop). Then run the phase's
    `Pass|Fail` lines that cover the page (> What each phase must prove), not first at the phase end; a failing
@@ -44,15 +46,16 @@ re-checked). A section with an open finding shows it on the page.
 Details: `references/qa.md`.
 
 1. First `progress.py now "QA <phase>"` and publish (a QA run is a long step). Then `check.mjs` over the phase's
-   routes inside the QA scope (and the long content test pages from phase 2) at 1440, 768 and the phone, then the
-   responsive pass (`references/qa.md` sections 12 and 13).
+   routes inside the QA scope (and the long content test pages from phase 2) at 1440, 768 and the phone, with
+   `--responsive` for the responsive rows (`references/qa.md` sections 12 and 13).
    It writes the full result to `_figma/qa/` and prints a summary. Then the code gates (rule 13): PHPCS, Prettier,
    ESLint and the self-check (`references/qa.md`).
-2. One read-only check by a reader that never saw the build (a subagent run in the background; in Claude Code on a
-   cheaper model such as Sonnet; other tools: > In other tools; without subagents, a new chat with the same brief; the
-   chat that built it never stands in): the check's numbers first, images only for its failures,
-   then the phase's checklist, then a code review of the files the phase changed (`references/qa.md`). Every phase, not
-   only the first ones. It changes nothing and returns findings.
+2. One read-only check by a reader that never saw the build (a subagent run in the background; a cheaper model is
+   allowed for this read-only reader, never for an L task; other tools: > In other tools; without subagents, a new
+   chat with the same brief; the chat that built it never stands in): the check's numbers first, images only for its
+   failures, then the phase's checklist, then a code review of the files the phase changed. Its brief and checklists:
+   `references/qa-reader.md` (the reader opens only that). Every phase, not only the first ones. It changes nothing
+   and returns findings.
 3. Every finding goes into the list once: `progress.py <dir> finding add ...` (severity, page, section, what,
    expected from Figma, measured). Duplicates are merged. Nothing is fixed now, except a blocker.
 4. Publish the progress page (the run's findings with their status), report the phase's stop (rule 11) with the
@@ -94,10 +97,11 @@ logged (`progress.py status`).
   the email in the local mail capture, honeypot and the task's spam protection (the markup); both: a post from a
   page opened with `?utm_source=google&utm_medium=cpc&utm_campaign=Test&gclid=TEST` shows "Paid Search (Google
   Ads)", the intent line and both sections, a plain post "Direct", both emails end with the linked agency badge, the
-  auto-reply's value blocks only when set (mail capture); `/thank-you` pushes one `generate_lead` (the browser's
-  dataLayer); a leads portal sender only when the profile names one (the code).
+  auto-reply's value blocks only when set (mail capture); the thank-you page (Next.js: the starter's `/thankyou/`)
+  pushes one `generate_lead` (the browser's dataLayer); Next.js: `npm run test:lead` and the landing-page skill's
+  `form-check.mjs` result lines.
 - **4 SEO, security, speed:** title, description, canonical, one H1, alt and `lang` with 0 failing rows, the LCP
-  image not lazy (check.mjs page rows); sitemap and robots 200, `/thank-you` noindex, private files 403 or outside
+  image not lazy (check.mjs page rows); sitemap and robots 200, the thank-you page noindex, private files 403 or outside
   `public/`, security headers (curl -I); each `application/ld+json` block parses (JSON.parse); local Lighthouse
   scores (as measured, a regression guard).
 - **Fix and QA loop:** one full run logged (`--phase "qa run 1"`); the last re-check found 0, none open, every
