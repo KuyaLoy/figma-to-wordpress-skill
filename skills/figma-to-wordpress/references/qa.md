@@ -257,8 +257,8 @@ check.mjs stays the 1:1 evidence in numbers at 1440 and the phone (boxes, type, 
 tokens). **No pixel diff by default:** the Figma renders (section 3) and the pixel diff with its pass mark run only
 when the brief or the lead says pixel-perfect.
 
-The responsive snippet that was pasted here: `scripts/responsive.mjs` runs it (step 1), the same file in
-convert-to-wordpress and landing-page.
+The responsive snippet that was pasted here: `scripts/responsive.mjs` runs it (step 1); convert-to-wordpress
+carries the same file, landing-page runs this one.
 
 ## 13. QA scope: fixed before pass 1
 
