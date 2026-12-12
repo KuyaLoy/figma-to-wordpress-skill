@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import unittest
 
-from changed_080 import CHANGED_LINES, apply_changes
+from changed_0100 import CHANGED_LINES, apply_0100, apply_changes
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SKILL_DIR = os.path.join(ROOT, 'skills', 'figma-to-wordpress')
@@ -177,7 +177,7 @@ class TokenDiet(unittest.TestCase):
             self.assertIn(h, self.skill, f'heading lost from SKILL.md: {h}')
         self.assertEqual(section(self.skill, 'Rules (always)'), apply_changes(section(before, 'Rules (always)')))
         table = lambda text: section(text, 'The phases').split('\n### ')[0]  # noqa: E731 (the loop summary changed)
-        self.assertEqual(table(self.skill), table(before))
+        self.assertEqual(table(self.skill), apply_0100(table(before)))
         self.assertEqual(section(self.skill, 'Done means'), section(before, 'Done means'))
         for r in REFS:
             prev = old(f'references/{r}')

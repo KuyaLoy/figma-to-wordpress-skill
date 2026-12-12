@@ -8,7 +8,7 @@ import subprocess
 import unittest
 
 from changed_070 import STEPS_070
-from changed_080 import CHANGED_LINES, apply_changes
+from changed_0100 import CHANGED_LINES, STEPS_0100, apply_0100, apply_changes
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SKILL_DIR = os.path.join(ROOT, 'skills', 'figma-to-wordpress')
@@ -114,7 +114,7 @@ class Slim(unittest.TestCase):
             phases = section(old, 'The phases')
             for a, b in PHASES_032:
                 phases = phases.replace(a, b)
-            self.assertEqual(section(self.skill, 'The phases'), phases)
+            self.assertEqual(section(self.skill, 'The phases'), apply_0100(phases))
 
     def test_moved_steps_word_for_word(self):
         old = old_skill()
@@ -123,7 +123,7 @@ class Slim(unittest.TestCase):
         for heading, level in (('The section loop (phase 2)', '###'),
                                ('QA (after each phase, and the loop at the end)', '##')):
             want = flat(section(old, heading, level))
-            for x, y in STEPS_040 + STEPS_070:
+            for x, y in STEPS_040 + STEPS_070 + STEPS_0100:
                 want = want.replace(x, y)
             self.assertEqual(flat(section(self.steps, heading)), want, heading)
 

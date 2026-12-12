@@ -156,7 +156,7 @@ One phase at a time, in this order. Each phase ends with QA that only collects f
 | 3 Forms and email | Contact Form 7 forms with the branded emails, spam protection, thank-you page; form attribution, and the leads portal sender only when the profile names one (`references/wordpress.md`) | Server actions or a route handler with validation, spam protection, the task's mail service, form attribution, and the leads portal sender only when the profile names one (`references/nextjs.md`) |
 | 4 SEO, security, speed | Yoast, schema, redirects, hardening, speed checks | Metadata API, sitemap, robots, JSON-LD, headers, speed checks |
 | Fix | One full QA run over every route (its findings join the list), then every open finding fixed, blockers and majors first | Same |
-| QA until 0 | Each fix pass re-checked, scoped to what changed (`references/qa.md` section 10), until a re-check finds 0 | Same |
+| QA until 0 | Each fix pass re-checked, scoped to what changed (`references/qa.md` section 10), until a re-check finds 0, two passes at most | Same |
 | Gate: go-live | The developer's go | Same |
 | Live | Launch, then convert-to-wordpress's live plugin checklist and plugin check (`references/wordpress.md` > Live); staging gets none of the live list; live QA; report; then Duplicator deleted | Deploy where the task says; live QA; report |
 
@@ -178,9 +178,9 @@ re-checked). A section with an open finding shows it on the page.
 Details: `references/qa.md` (QA scope: section 13; widths: 12). Every phase ends the same way: `check.mjs` over
 its routes and the code gates (rule 13), one read-only check by a reader that never saw the build (a background
 subagent), every finding added once (nothing fixed now, except a blocker), the page published, the phase's stop
-report (rule 11), and straight on: no go is needed between phases. After phase 4: one full QA run, then fix passes,
-each re-checking what it changed, until a re-check finds 0; then the go-live gate. Open `references/phase-steps.md` >
-QA (after each phase, and the loop at the end) at every phase end (the steps with their commands).
+report (rule 11), and straight on: no go between phases. After phase 4: one full QA run, then fix passes,
+each re-checking what it changed, until a re-check finds 0, two passes at most; then the go-live gate. Open
+`references/phase-steps.md` > QA (after each phase, and the loop at the end) at every phase end.
 
 At the plan gate and every phase close, the stop report carries each item of `references/phase-steps.md` > What
 each phase must prove as `Pass|Fail | item | evidence`; the evidence is the tool's output, and none is Fail.

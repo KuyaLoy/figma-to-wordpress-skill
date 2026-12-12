@@ -34,8 +34,9 @@ of the report uses > The report.
 ## The report
 
 `_figma/report.md`, standing alone: **DONE** first; what was built (pages, sections, forms); how it was verified
-(QA rounds, final 0, routes and widths checked, the pass marks used, live checks); what is not verified; decisions
-and defaults taken;
+(QA rounds, final 0, routes and widths checked, the pass marks used, live checks); what is not verified, with any
+assumption the result rests on (no list of the files read); decisions and defaults taken (the reader's "Decisions
+for the lead" and "Seen after pass 1" lines among them);
 design gaps built from the design system; image edits made; what the client must supply or do (copy marked TBC,
 DNS, logins); rollback location; "Findings (not touched)". A Zoho task gets a short completion comment draft for the
 developer or Command Center to post; this skill never posts in Zoho itself.

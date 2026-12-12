@@ -1,5 +1,4 @@
 """0.9.0: global values (cwp kit, landing starter) and the Nova line at a WordPress go-live."""
-import json
 import unittest
 from pathlib import Path
 
@@ -9,8 +8,6 @@ REF = REPO / 'skills' / 'figma-to-wordpress' / 'references'
 
 class Release090Test(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(json.loads((REPO / '.claude-plugin' / 'plugin.json').read_text(encoding='utf-8'))['version'],
-                         '0.9.0')
         self.assertIn('## [0.9.0] - 2026-12-11', (REPO / 'CHANGELOG.md').read_text(encoding='utf-8'))
 
     def test_pointers(self):

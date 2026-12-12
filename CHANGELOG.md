@@ -5,6 +5,40 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-12
+
+Faster QA without lowering quality (the lead, 11 and 12 Dec 2026; convert-to-wordpress 0.18.0 has the same rules).
+On real tasks the read-only reader re-ran every check the build had already proved, a page on an existing template got
+the full three-width sweep, decisions already logged came back as findings, and one task ran about nine QA passes
+because each pass searched wider. Documentation and tests only; no script changed.
+
+### Item 17: faster QA
+
+- **Proves, not repeats** (`references/qa.md` section 6): the reader first proves the evidence it is given is real
+  (the check's JSON, the code gates and self-check output, the phase's `Pass|Fail` lines: the output exists and says
+  what is claimed). Weak evidence: no output, a check that cannot fail, output that does not match. It re-runs only
+  the risky items (forms, payments, tracking, SEO tags, live status), weak lines, the visual check and speed, plus one
+  or two strong lines as a sample; a sample that does not reproduce is a finding, and then it re-runs everything.
+- **QA sized to the task** (section 12 and the reader's brief): the full run (section 10 step 2) stays the one full
+  sweep at 1440, 768 and the phone. A change after launch that is a page or content on an existing template: 1440 and
+  the phone only, about 15 tool calls. A layout, template, CSS, header or footer change: 768 too.
+- **Decisions for the lead:** `decided` findings and plan or log decisions logged before the pass started, and
+  wording, tone or judgment items that break no rule, check or source line, are one line each for the lead, never
+  findings. Still a finding: a decision that breaks a hard rule, security, a form or the page; one logged after the
+  pass started; Figma or task text not copied 1:1 with no logged decision.
+- **QA in the background:** while the reader runs, the chat drafts its stop report; nothing is shown as done before
+  the loop ends.
+- **Pass 2 re-checks only pass 1's findings** and what their fixes touched; anything new goes on one "Seen after
+  pass 1" list for the lead (something serious named first), never a new finding or pass.
+- **Two passes, then stop** (section 10, sections 9 and 13, `references/phase-steps.md`, the SKILL.md phase table and
+  QA paragraph): the full run, one fix pass, one re-check. Re-check 0: QA 0. Not 0: the remaining items go to the
+  lead in one list, each with the proposed fix; the lead's word decides (`finding fix` after the chat's own check,
+  no third reader; or `finding decide`).
+- **Not checked:** the reader's reply and the report's "not verified" line (`references/live.md` > The report) name
+  any assumption the result rests on; no list of the files read.
+- SKILL.md stays under its size cap (the QA paragraph is a little shorter).
+- Tests: `tests/changed_0100.py` lists the changed text for the older "nothing lost" tests; `test_faster_qa_0100.py`.
+
 ## [0.9.0] - 2026-12-11
 
 Global values and the Nova line at a WordPress go-live (convert-to-wordpress 0.17.0, landing-page 0.5.0).

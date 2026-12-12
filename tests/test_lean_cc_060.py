@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import unittest
 
-from changed_090 import CHANGED_LINES, apply_refs_090
+from changed_0100 import CHANGED_LINES, apply_0100, apply_refs_0100
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SKILL_DIR = os.path.join(ROOT, 'skills', 'figma-to-wordpress')
@@ -102,7 +102,7 @@ class LeanCC(unittest.TestCase):
         for h in re.findall(r'(?m)^#{1,3} .+$', before):
             self.assertIn(h, self.skill, f'heading lost from SKILL.md: {h}')
         for name in ('The phases', 'Done means', 'Long output (always)', 'Start'):
-            self.assertEqual(section(self.skill, name), section(before, name), name)
+            self.assertEqual(section(self.skill, name), apply_0100(section(before, name)), name)  # 0.10.0: the QA row
         for r in REFS:
             prev = old(f'references/{r}')
             if not prev:
@@ -113,7 +113,7 @@ class LeanCC(unittest.TestCase):
             if r == 'progress.md':
                 self.assertTrue(now.startswith(prev.split('## The live page')[0]))  # a section added, nothing changed
             else:
-                self.assertEqual(now, apply_refs_090(r, prev), r)  # 0.7.0, 0.8.0 and the next release changed some, listed
+                self.assertEqual(now, apply_refs_0100(r, prev), r)  # 0.7.0 to 0.10.0 changed some, listed
 
 
 if __name__ == '__main__':

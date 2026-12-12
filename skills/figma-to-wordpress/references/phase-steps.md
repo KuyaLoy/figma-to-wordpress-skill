@@ -60,7 +60,8 @@ fix every open finding (`progress.py finding fix <id>` after each, with how it w
 fix batch), then re-check what the pass changed: each fixed item, a full read-only review of the changed files and
 their callers, check.mjs and the responsive pass only on the routes whose rendering changed (`references/qa.md` section 10; WordPress: the
 kit's fix loop). Blockers and majors at once; a later minor outside the changed code goes in the next pass, with no
-new full run. Repeat until a re-check finds 0 and none is open. Then publish the progress page, write the
+new full run. Repeat until a re-check finds 0 and none is open, at most two passes (`references/qa.md` section 10:
+not 0, the lead decides the rest). Then publish the progress page, write the
 pre-launch part of the report (`references/live.md` > The report), and ask for the go-live gate.
 
 ## What each phase must prove
