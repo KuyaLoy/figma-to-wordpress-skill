@@ -111,7 +111,7 @@ at twice the rows, an image of the wrong ratio).
   built theme's `tests/parity/`). `php long-content.php make <route>` once per page makes a noindex copy at
   `/kit-long-test-<page>/` (the front page: `kit-long-test-home`), marked by the post meta `_<prefix>_long_test`;
   `list` prints their IDs and paths; `remove` deletes exactly those IDs, before live. Its `references/build.md` >
-  "Design checks: states, motion, long content" has the details.
+  Design checks: states, motion, long content has the details.
 - **WordPress, older kit:** one page by hand, `qa-long-content`, title starting `[QA-LONG]`; removed before live
   by its ID (the marker finds it).
 - **Next.js:** a route `/qa-long-content` built from a long copy of the content file; deleted before live.

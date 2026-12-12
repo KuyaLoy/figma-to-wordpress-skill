@@ -8,7 +8,7 @@ source is a Figma design instead of an existing website.
 
 - Installed skill: `~/.claude/skills/convert-to-wordpress/` (a clone of github.com/KuyaLoy/convert-wordpress-skill;
   it has `SKILL.md`, `scripts/`, `assets/`, `references/` and the developer's `profile.local.json`). In another
-  tool, that tool's skills folder (the kit's `references/agents.md` > Where the skill lives).
+  tool, that tool's skills folder (the kit's `references/agents.md` > Where the skill lives, and updating it).
 - Read its **WordPress essentials**, `references/wordpress-essentials.md` (from its 0.8.0; an older kit: its
   SKILL.md), only the part for the current phase, and use the scripts each item names by path. Not installed: ask
   the developer once where it is, or clone it with their OK.
@@ -60,7 +60,7 @@ page with the type scale and colours, deleted after), `_figma/` answers 403.
   Markup from the spec; fields from the start; seeded with the Figma copy verbatim, so the page shows the design
   right after seeding. Anything used on two pages (phone, address, CTA, footer, social links) lives in Theme
   Settings: one group with tabs across the top (the kit's field builder default, placement "top"; "left" only when
-  the developer asks): the kit's `references/build.md` > Theme Settings (0.9.12 or later).
+  the developer asks): the kit's `references/build.md` > ACF: JSON, the builder, sync, Theme Settings (0.9.12 or later).
 - Global values (phone, email, prices, hours): the kit's, as they are (Theme Settings > Global values). Content and
   Yoast text write `{phone}`, never the typed value; the theme's `AGENTS.md` lists the names.
 - Field names editors understand (labels in plain words, instructions where needed, defaults from Figma).
@@ -69,7 +69,7 @@ page with the type scale and colours, deleted after), `_figma/` answers 403.
 - Global parts: header, footer, menus (WordPress menus), mobile menu (a gap in most files: built from the design
   system), pop-ups and banners as in Figma.
 - The agency badge in the footer's bottom bar on every site, even when Figma has none: the kit's rule as it is (its
-  `references/build.md` > Agency badge, 0.12.0 or later: dynamic from Theme Settings > Branding with its link,
+  `references/build.md` > Foundation: CSS, head, clean-up, global layout, its Agency badge, 0.12.0 or later: dynamic from Theme Settings > Branding with its link,
   hidden only with the client's recorded request). Never copied here. Where Figma lacks it, it is a known diff in
   the footer's pixel check (pixel-perfect builds) (`references/qa.md` section 3): noted in the footer's spec, judged by its element lines.
 - Thank-you and 404 always exist, from the design's parts when Figma lacks them.

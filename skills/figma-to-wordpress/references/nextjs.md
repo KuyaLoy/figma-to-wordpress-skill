@@ -23,7 +23,7 @@ WordPress; only the stack differs.
 
 - App Router: one folder per route under `src/app/`, the URLs from the task or the menu in Figma. Global parts in
   `src/components/site/` (header, footer, mobile menu), sections in `src/components/sections/`.
-- **Agency badge, on every site** (the same rule as convert-to-wordpress's `references/build.md` > Agency badge,
+- **Agency badge, on every site** (the same rule as convert-to-wordpress's `references/build.md` > Foundation: CSS, head, clean-up, global layout, its Agency badge,
   0.12.0 or later), even when Figma has none: in the footer's bottom bar next to the copyright; a footer without
   one gets one in the footer's own style. Dynamic, never hard-coded in the component: `agencyBadge` (image, link,
   alt) in `src/content/site.ts`, filled from the developer's profile `branding`; its `hide` works only with the

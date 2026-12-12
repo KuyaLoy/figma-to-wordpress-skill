@@ -8,7 +8,7 @@ from the developer's profile or the task, never from this skill.
 ## WordPress
 
 - **Theme Settings:** the kit's Leads portal group (the field builder writes it when the profile names a portal; keep
-  it when the example spec is replaced): the kit's `references/build.md` > Theme Settings (0.9.12 or later).
+  it when the example spec is replaced): the kit's `references/build.md` > ACF: JSON, the builder, sync, Theme Settings (0.9.12 or later).
 - **Phase 3:** the kit's rule as it is: its sender posts each lead form whether the email went out or failed, the
   code is in from this phase, and it is off locally and on staging. The address and password always live in Theme
   Settings > Leads portal (administrators only, seeded empty, pasted on live; wp-config constants win when defined).
