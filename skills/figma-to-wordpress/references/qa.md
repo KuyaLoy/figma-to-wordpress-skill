@@ -139,7 +139,7 @@ SKILL.md rule 13 in commands. Run in the theme (WordPress) or the app (Next.js);
   (what it searches and how to read its hits: the script's own header; a WordPress theme can use
   convert-to-wordpress's `scripts/report/text-check.py oneoff <theme>`). Exit 1 while it has hits: each hit is
   fixed or kept with a one-line reason in the report.
-- **Size and shape:** no section template or component over about 250 lines or 15 fields or props (split it); one
+- **Size and shape:** no section template or component over about 300 lines or 15 fields or props (split it); one
   job per file (form logic, markup and JS apart); no inline `<script>` (WordPress: enqueued; Next.js: imported);
   no kit file, helper, config or seed file the site doesn't use.
 

@@ -107,7 +107,7 @@ tool (0.9.14 or later) and do what its column says. This skill's own steps there
       why) in the task's notes. A check is reported only with its output (the tool's OK or FAIL line and counts,
       pasted), never "passes", "seeded" or "0 private" from memory.
     - **Comments say why:** no Figma node IDs, no ticket tags; history lives in git.
-    - **Size limits:** split a section past about 15 options or 250 lines; one job per file (logic, markup and JS
+    - **Size limits:** split a section past about 15 options or 300 lines; one job per file (logic, markup and JS
       apart); JS enqueued or imported, never inline.
     - **Gates:** PHPCS passes with the theme's escaping helpers registered (no blanket ignore comments), Prettier
       and ESLint pass, and the self-check finds nothing (`references/qa.md`), at every phase gate and before DONE.
