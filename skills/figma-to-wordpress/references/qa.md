@@ -243,8 +243,9 @@ frame width (usually 375), else **390**. Per page in the QA scope (section 13) a
    under 24x24 px is a hard fail (WCAG 2.2 AA, what responsive.mjs and check.mjs test); under 44 px is a look note
    only, never a fail.
 2. **One screenshot per page per width**, scaled down (about half size), read once: does it look right (layout,
-   spacing, order)? Whether it matches the design or the original is the numbers' job, not the eye's: check.mjs's
-   spec rows (below). Never a screenshot per section or per breakpoint.
+   spacing, order)? At 1440 and the phone the same sections, order, content and images as the design; sizes,
+   colours, fonts and spacing are the numbers' job, not the eye's: check.mjs's spec rows (below). Never a screenshot
+   per section or per breakpoint.
 3. **Re-check passes** look again only at the pages that changed (section 10).
 
 **QA sized to the task**. The build's full run (section 10 step 2) stays the one full sweep at 1440, 768 and the phone. A
