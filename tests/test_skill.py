@@ -24,6 +24,23 @@ RULE_LISTS = (
     'writes the full list into checks.md as one grep check over the whole scope, run after each section. The '
     'attribution and PII cleaner comes from the landing-page starter (its attribution code and lead-test cases), never '
     'rewritten per project.')
+# Shared with zoho-command-center, convert-to-wordpress and landing-page, word for word (SKILLS-RELEASE-7-1214).
+CONNECTED = (
+    'Connected work: work connected to the task that we can do ourselves (no client, SEO team or CXM needed) is done '
+    'inside the task, even when it is not badly needed (fewer edit rounds). Seen at the plan: list it under its own '
+    'plan heading "Connected work", so the go covers it. Seen after the go, small and reversible: do it, log it in '
+    'notes.md and in the report under "Connected fixes". Big, live-risky or needing a new decision: RE-PLAN first. '
+    'Not connected: "Findings (not touched)", as before. Needs the client, SEO team or CXM: the comment or reply '
+    'draft. A hacked site or malware: unchanged.')
+READERS_LOCK = (
+    'QA readers keep their scope lock (they report; they never fix). The task tab may take a connected item from a '
+    'reader\'s "Findings (not touched)" into its fix pass when it is small and reversible; the next pass re-checks it '
+    'like any fix.')
+CONTEXT_LONG = (
+    'Read the context % also after each helper or subagent returns and about every 10 tool calls inside one long '
+    'step, not only between plan steps; at 80% stop at the next safe point, even mid-step (helpers first reach a safe '
+    'point).')
+TAP_RULE = 'under 44 px is a look note only, never a fail'
 RESPONSIVE_POINTER = '`scripts/responsive.mjs`'
 LEADS_PORTAL = 'only if the settings name a Leads portal: `references/leads-portal.md`'
 # Blocks that must read the same wherever they stand: (text, files).
@@ -35,6 +52,13 @@ SHARED = [
     ('pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing errors',
      ['references/qa.md', 'references/phase-steps.md']),
     (LEADS_PORTAL, ['SKILL.md', 'references/nextjs.md', 'references/wordpress.md', 'references/live.md']),
+    (CONNECTED, ['references/qa.md']),
+    (READERS_LOCK, ['references/qa.md', 'references/qa-reader.md']),
+    (CONTEXT_LONG, ['references/progress.md']),
+    (TAP_RULE, ['references/qa.md']),
+    ('every 10 tool calls inside one long step', ['SKILL.md']),
+    ('"Connected work"', ['SKILL.md', 'references/start.md']),
+    ('"Connected fixes"', ['references/live.md']),
 ]
 # Hard rules: the operative phrase of each must stay (rules can move, not vanish).
 MUST_KEEP = [
@@ -63,6 +87,7 @@ OLD_VALUES = [
     re.compile(r'on a cheaper model such as Sonnet'),       # allowed for the read-only reader, never for an L task
     re.compile(r'\b250 lines'),                             # one size value with the kit's self-check: 300
     re.compile(r'review of the five areas, one line each'), # Recommended additions: one line
+    re.compile(r'tap targets? about 44', re.I),             # 24 px is the fail, 44 px a look note (release 7)
 ]
 DATED = re.compile(r'learned \d|\b\d{1,2} (Nov|Dec) 2026|2026-1\d-\d\d(?!T)', re.I)  # an ISO time is sample data
 
@@ -117,6 +142,17 @@ class SharedBlocks(unittest.TestCase):
                 if '`get_design_context`' in line and ('section' in line or 'Always' in line):
                     self.assertIn('excludeScreenshot: true', line, f'{rel}: {line[:80]}')
         self.assertIn('one `get_screenshot`', pointers.flat(text('references/figma.md')))
+
+    def test_look_check_uses_baseline_numbers(self):  # F20: the original's numbers, not an eyeballed look
+        self.assertTrue((SKILL / 'scripts' / 'baseline.mjs').is_file())
+        qa = pointers.flat(text('references/qa.md'))
+        self.assertIn('`scripts/baseline.mjs`', qa)
+        self.assertNotIn('colours and fonts, spacing close', qa)
+
+    def test_description_says_what_it_is_not_for(self):  # F21: a short "Not for:" as landing-page has
+        desc = re.search(r'^description: (.+)$', text('SKILL.md'), re.M).group(1)
+        self.assertIn('Not for:', desc)
+        self.assertLess(len(desc), 1024)
 
     def test_reader_brief_points_only_to_the_reader_part(self):
         reader = text('references/qa-reader.md')

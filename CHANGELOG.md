@@ -5,6 +5,34 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-14
+
+Release 7 (SKILLS-RELEASE-7-1214): connected work, the context watch inside long steps, and the original's look
+in numbers (SKILLS-REVIEW-1212 findings 20 and 21).
+
+- **Connected work (shared rule):** work connected to the task that we can do ourselves (no client, SEO team or
+  CXM) is done inside the task: at the plan under its own "Connected work" heading (`references/start.md`, SKILL.md
+  Start step 5), after the go when small and reversible as "Connected fixes" in notes.md and the report
+  (`references/live.md` > The report), else a re-plan. Not connected stays "Findings (not touched)". QA readers keep
+  their scope lock; the task tab may take a small, reversible connected item from a reader's list into its fix pass
+  (`references/qa.md` section 13, `references/qa-reader.md`).
+- **Context watch inside long steps (shared rule):** the context % is read also after each helper or subagent
+  returns and about every 10 tool calls inside one long step; at 80% the stop comes at the next safe point, even
+  mid-step (SKILL.md rule 12, `references/progress.md` > Context and checkpoints).
+- **scripts/baseline.mjs (F20, new):** measures the original page per `data-section` at 1440 and the phone and
+  writes its numbers as spec lines check.mjs reads (`box@W`; `el@W` for headings, buttons, each other text style
+  and images) to `_figma/baseline/`; `--renders` also saves renders for the 2% pixel diff. landing-page's
+  baseline.mjs with spec lines added. `references/qa.md` section 12: whether a page matches the design or the
+  original is check.mjs's numbers, no longer a screenshot by eye. Tests: `tests/fixture.test.mjs` (the fixture's
+  own numbers pass, a changed heading fails with both values, exit 1 and 2), `tests/check.test.mjs` (its lines read
+  back through parseSpec and pass).
+- **Tap targets (one rule):** under 24x24 px is a hard fail (WCAG 2.2 AA, what responsive.mjs and check.mjs test);
+  under 44 px is a look note only, never a fail (`references/qa.md` section 12).
+- **Description (F21):** a short "Not for:" (a one-page landing page: landing-page; a built site moving to
+  WordPress: convert-to-wordpress).
+- **Tests:** shared blocks for the connected-work rule, the readers' scope lock and the context watch; size caps
+  raised by the added text (`tests/caps.py`).
+
 ## [0.12.0] - 2026-12-12
 
 The review release (SKILLS-REVIEW-1212 findings 2-4, 6-10, 15): scripts that no longer give false findings, one

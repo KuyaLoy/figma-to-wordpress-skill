@@ -66,3 +66,28 @@ test('unmangle undoes the Git Bash path rewrite', () => {
   assert.equal(unmangle('C:/Program Files/Git/about/'), '/about/');
   assert.equal(unmangle('/about/'), '/about/');
 });
+
+test('baseline.mjs spec lines read back through parseSpec and pass against the values they came from', async () => {
+  const { specFile, hex } = await import('../skills/figma-to-wordpress/scripts/baseline.mjs');
+  assert.equal(hex([21, 32, 43, 1]), '#15202b');
+  assert.equal(hex([0, 0, 0, 0.5]), '#00000080');
+  const heading = { font: 'Inter Tight', size: 40, weight: 600, line: 48, tracking: -0.8, color: [21, 32, 43, 1],
+    bg: [0, 0, 0, 0], w: 600, h: 48, fit: 'fill', pos: '50% 50%', radius: 0 };
+  const button = { ...heading, size: 16, line: null, tracking: 0, color: [255, 255, 255, 1], bg: [245, 65, 44, 1],
+    w: 180.5, h: 48, radius: 8 };
+  const image = { ...heading, w: 343, h: 257, fit: 'cover', pos: '50% 30%' };
+  const text = specFile('home', 'hero', 'http://example.test/', { 1440: { box: { w: 1440, h: 760 }, items: [
+    { kind: 'heading', target: { text: 'Our services' }, got: heading },
+    { kind: 'button', target: { css: ':scope > div:nth-child(2) > a:nth-child(1)' }, got: button },
+    { kind: 'image', target: { css: 'img[alt="Hero photo"]' }, got: image }] } });
+  const s = parseSpec(text);
+  assert.deepEqual(s.box, { 1440: { w: 1440, h: 760 } });
+  assert.equal(s.el[1440].length, 3);
+  assert.deepEqual(s.el[1440][0].target, { text: 'Our services' });
+  assert.deepEqual(s.el[1440][1].target, { css: ':scope > div:nth-child(2) > a:nth-child(1)' });
+  assert.deepEqual(s.el[1440][2].target, { css: 'img[alt="Hero photo"]' });
+  assert.equal(s.el[1440][1].props.line, undefined);
+  for (const [i, got] of [heading, button, image].entries()) {
+    assert.deepEqual(compareProps(s.el[1440][i].props, got, MARKS, 1), [], s.el[1440][i].line);
+  }
+});

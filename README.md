@@ -79,7 +79,8 @@ skills/figma-to-wordpress/SKILL.md    the workflow and its rules
 skills/figma-to-wordpress/references/ figma, wordpress, nextjs, qa, qa-reader, progress, start, phase-steps, live,
                                       leads-portal
 skills/figma-to-wordpress/scripts/    progress.py and live.py (progress page), check.mjs (browser check),
-                                      responsive.mjs (responsive rows), oneoff.py (the self-check searches)
+                                      responsive.mjs (responsive rows), baseline.mjs (an original page's
+                                      numbers as spec lines), oneoff.py (the self-check searches)
 tests/                                tests for the scripts
 CHANGELOG.md                          what changed in each version
 AGENTS.md                             rules for changing the skill

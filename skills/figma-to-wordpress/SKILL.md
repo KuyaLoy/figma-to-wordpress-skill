@@ -1,6 +1,6 @@
 ---
 name: figma-to-wordpress
-description: Builds a Figma design 1:1 as a WordPress site (every page editable in ACF PRO, forms in Contact Form 7, Yoast SEO) or as a Next.js site (App Router, TypeScript, Tailwind), in one chat. The task's instructions come first, the design is inventoried once, then the build runs phase by phase (setup, pages section by section, forms and email, SEO, security and speed) with QA that only collects findings, one fix loop until QA finds 0, the developer's go, then live. A progress page shows what is done and what is not. Use whenever a Figma file or link has to become a website, for requests like "build this Figma design", "Figma to WordPress", "Figma to Next.js", "turn this Figma into a website", "code this design from Figma" or "make this Figma page in WordPress".
+description: Builds a Figma design 1:1 as a WordPress site (every page editable in ACF PRO, forms in Contact Form 7, Yoast SEO) or as a Next.js site (App Router, TypeScript, Tailwind), in one chat. The task's instructions come first, the design is inventoried once, then the build runs phase by phase (setup, pages section by section, forms and email, SEO, security and speed) with QA that only collects findings, one fix loop until QA finds 0, the developer's go, then live. A progress page shows what is done and what is not. Use whenever a Figma file or link has to become a website, for requests like "build this Figma design", "Figma to WordPress", "Figma to Next.js", "turn this Figma into a website", "code this design from Figma" or "make this Figma page in WordPress". Not for: a one-page landing page with a lead form (landing-page) or a built site moving to WordPress (convert-to-wordpress).
 license: MIT
 ---
 
@@ -32,6 +32,7 @@ Paths are relative to this file's folder. Read a reference only when its step co
 | `scripts/live.py` | The live progress page and its database rows (called by progress.py) | Never by hand |
 | `scripts/oneoff.py` | The self-check searches in Python, for any shell | Every phase gate |
 | `scripts/check.mjs` | Numbers at the designed widths (boxes, type, colour, images, states; pixels only if pixel-perfect) plus 768; summary only | Every section, every phase |
+| `scripts/baseline.mjs` | The original page's numbers as spec lines, before a change (`references/qa.md` section 12) | A change to an existing page |
 | `scripts/responsive.mjs` | Overflow, clipping, contrast over images, tap targets (`check.mjs --responsive`) | Phase QA |
 
 WordPress builds also use the **convert-to-wordpress** skill's kit (setup scripts, theme, fields, forms, SEO,
@@ -93,10 +94,12 @@ tool (0.9.14 or later) and do what its column says. This skill's own steps there
     `▶ RUNNING | `, `⏸ WAITING on <who> | `, `✋ BLOCKED | `, `✓ DONE | ` (also in review) at the front of the chat's
     own title, one call per state change, the rest unchanged, never for anything else (`references/progress.md` >
     Publishing).
-12. **Context watch.** Check your context % (the tool's own meter: > In other tools) before each section. 60%: one
-    heads-up line, work on. 80% (70% after a jump of 10% in one turn): at the next safe point, a page or phase
-    end when possible, write `_figma/checkpoint.md` with the exact next step, report CHECKPOINT, give the exact
-    continue line (the same tab, never a new one) and end the turn. Never past 85% (`references/progress.md` > Context and checkpoints).
+12. **Context watch.** Check your context % (the tool's own meter: > In other tools) before each section, after each
+    helper or subagent returns and about every 10 tool calls inside one long step. 60%: one heads-up line, work on.
+    80% (70% after a jump of 10% in one turn): at the next safe point, a page or phase end when possible, even
+    mid-step (helpers first reach a safe point), write `_figma/checkpoint.md` with the exact next step, report
+    CHECKPOINT, give the exact continue line (the same tab, never a new one) and end the turn. Never past 85%
+    (`references/progress.md` > Context and checkpoints).
 13. **Clean code: reusable, simple, no spaghetti.**
     - **Tokens, not one-offs:** a design value with no token gets one (`@theme` or a CSS variable), never
       `text-[19px]`, `bg-[#...]` or a hex in CSS; a shared map (colours, variants) lives once.
@@ -135,8 +138,9 @@ chat and every report get the command, its result line, the failures and the log
 Steps 3 to 5 in full (what to ask, what the inventory and the plan hold): open `references/start.md` now, once.
 3. **Intake, once:** one batch of questions, defaults first, only what the task and the profile don't answer.
 4. **Inventory, once:** `_figma/inventory.md` and `_figma/tokens.json`, then every page in `progress.py`.
-5. **Plan** in `_figma/plan.md`: all rules at the plan and the Recommended additions (one line from what the
-   task already knows, never a five-area review), first in the plan-ready report; then render and publish the progress page.
+5. **Plan** in `_figma/plan.md`: all rules at the plan, the Recommended additions (one line from what the
+   task already knows, never a five-area review), first in the plan-ready report, and "Connected work" (connected
+   work we can do ourselves, `references/qa.md` section 13); then render and publish the progress page.
 6. **Gate: the plan.** Show the plan in 3 lines plus the progress link and wait for the developer's OK (in a
    Command Center project: the lead's go typed in this chat, quoted in notes.md). Nothing is built before it.
 

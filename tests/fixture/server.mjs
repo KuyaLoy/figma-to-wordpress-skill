@@ -53,6 +53,10 @@ export const PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <script>console.error('planted console error');</script>
 </body></html>`;
 
+// The same page after a change (for baseline.mjs): the hero heading is bigger; and a page with no sections.
+export const CHANGED = PAGE.replace('font-size:32px;line-height:40px', 'font-size:40px;line-height:48px');
+const PLAIN = '<!doctype html><html lang="en"><head><title>Plain</title></head><body><p>No sections</p></body></html>';
+
 const FILES = {
   '/img-400.png': () => png(400, 50, [200, 60, 40]),
   '/img-800.png': () => png(800, 100, [200, 60, 40]),
@@ -67,6 +71,10 @@ export function start() {
     if (p === '/' || p === '/index.html') {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
       return res.end(PAGE);
+    }
+    if (p === '/changed' || p === '/plain') {
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+      return res.end(p === '/changed' ? CHANGED : PLAIN);
     }
     if (FILES[p]) {
       res.writeHead(200, { 'content-type': 'image/png', 'cache-control': 'max-age=3600' });

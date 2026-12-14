@@ -8,6 +8,10 @@ comments, style and Info-level items go in one Notes line, not as findings. Pass
 items plus `scripts/checks.py` (zoho-command-center) where the task has a task folder; a one-off script that already
 ran gets no QA pass.
 
+QA readers keep their scope lock (they report; they never fix). The task tab may take a connected item from a
+reader's "Findings (not touched)" into its fix pass when it is small and reversible; the next pass re-checks it like
+any fix.
+
 ## 6. The read-only check (every phase)
 
 A read-only check that changes nothing, by a reader that never saw the build: a subagent run in the background (a

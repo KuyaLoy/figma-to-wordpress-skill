@@ -1,4 +1,4 @@
-// check.mjs and responsive.mjs against a local fixture page with planted faults (needs Playwright: the project's,
+// check.mjs, responsive.mjs and baseline.mjs against a local fixture page with planted faults (needs Playwright: the project's,
 // or the global one from `npm root -g`; skipped with a reason when neither is there). node --test tests/
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -104,6 +104,43 @@ test('check.mjs --responsive runs responsive.mjs', { skip }, async () => {
     '--sweep', '', '--spec-dir', specDir(), '--out', tmp('g'), '--no-shots', '--responsive']);
   assert.match(r.out, /responsive: 1 route\(s\) x 1440/);
   assert.equal(r.code, 1);
+});
+
+test('baseline.mjs writes the original\'s numbers as spec lines check.mjs reads', { skip }, async () => {
+  const spec = tmp('base');
+  const out = tmp('baseout');
+  const r = await run('baseline.mjs', ['--base', site.base, '--route', '/', '--page', 'home', '--widths', '1440',
+    '--spec-dir', spec, '--out', out, '--renders']);
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /^OK baseline: \d+ section spec\(s\)/m);
+  const hero = fs.readFileSync(path.join(spec, 'home--hero.md'), 'utf8');
+  assert.match(hero, /^box@1440: w=1440 h=300$/m);
+  assert.match(hero, /^el@1440: "Fixture" font=Arial size=32 weight=700 line=40 tracking=0 color=#000000$/m);
+  assert.match(hero, /^el@1440: img\[alt="srcset"\] w=400 h=50 fit=fill pos="50% 50%"$/m);
+  assert.ok(fs.statSync(path.join(out, 'figma', 'home--hero@1440.png')).size > 0, 'the render for the pixel diff');
+  // The same page passes against its own numbers; the changed page fails on the heading, with both values.
+  const same = await run('check.mjs', ['--base', site.base, '--route', '/', '--page', 'home', '--section', 'hero',
+    '--widths', '1440', '--sweep', '', '--spec-dir', spec, '--out', tmp('same'), '--no-shots', '--no-pixel']);
+  assert.equal(same.code, 0, same.out);
+  const after = tmp('after');
+  const changed = await run('check.mjs', ['--base', site.base, '--route', '/changed', '--page', 'home', '--section',
+    'hero', '--widths', '1440', '--sweep', '', '--spec-dir', spec, '--out', after, '--no-shots', '--no-pixel']);
+  assert.equal(changed.code, 1, changed.out);
+  const issues = JSON.parse(fs.readFileSync(path.join(after, fs.readdirSync(after).find((f) => f.startsWith('check-'))),
+    'utf8')).routes[0].widths['1440'].issues.join('\n');
+  assert.match(issues, /size 40px \(Figma 32px\)/);
+  assert.match(issues, /line 48px \(Figma 40px\)/);
+});
+
+test('baseline.mjs exits 1 on a page without data-section, 2 with a FIX line when it cannot run', { skip }, async () => {
+  const none = await run('baseline.mjs', ['--base', site.base, '--route', '/plain', '--page', 'home', '--widths',
+    '1440', '--spec-dir', tmp('none'), '--out', tmp('noneout')]);
+  assert.equal(none.code, 1, none.out);
+  assert.match(none.out, /^FAIL no \[data-section\]/m);
+  const down = await run('baseline.mjs', ['--base', 'http://127.0.0.1:9', '--route', '/', '--page', 'home', '--widths',
+    '1440', '--spec-dir', tmp('down'), '--out', tmp('downout')]);
+  assert.equal(down.code, 2, down.out);
+  assert.match(down.out, /^FIX: /m);
 });
 
 test('exit 2 with a FIX line when no page loads', { skip: !pw && 'Playwright not installed' }, async () => {

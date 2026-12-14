@@ -239,10 +239,12 @@ frame width (usually 375), else **390**. Per page in the QA scope (section 13) a
    _figma/progress.json --sweep 768 --responsive`: check.mjs's page rows (overflow, clipped text, console errors; the
    menu's `state@` line opens and closes it) plus `scripts/responsive.mjs`'s rows (overflow with the selectors past
    the edge, clipped text, text over images under 4.5:1, tap targets under 24x24 px), full JSON in
-   `_figma/qa/responsive.json`. Each FAIL line is a candidate: the screenshot confirms it.
+   `_figma/qa/responsive.json`. Each FAIL line is a candidate: the screenshot confirms it. Tap targets, one rule:
+   under 24x24 px is a hard fail (WCAG 2.2 AA, what responsive.mjs and check.mjs test); under 44 px is a look note
+   only, never a fail.
 2. **One screenshot per page per width**, scaled down (about half size), read once: does it look right (layout,
-   spacing, order)? At 1440 and the phone it also looks like the design: the same sections, order, content,
-   colours and fonts, spacing close. Never a screenshot per section or per breakpoint.
+   spacing, order)? Whether it matches the design or the original is the numbers' job, not the eye's: check.mjs's
+   spec rows (below). Never a screenshot per section or per breakpoint.
 3. **Re-check passes** look again only at the pages that changed (section 10).
 
 **QA sized to the task**. The build's full run (section 10 step 2) stays the one full sweep at 1440, 768 and the phone. A
@@ -257,6 +259,13 @@ check.mjs stays the 1:1 evidence in numbers at 1440 and the phone (boxes, type, 
 tokens). **No pixel diff by default:** the Figma renders (section 3) and the pixel diff with its pass mark run only
 when the brief or the lead says pixel-perfect.
 
+**The original's numbers** (a change to a page that already exists, or a page the build must keep looking like):
+before the change, `scripts/baseline.mjs` (`node <kit>/scripts/baseline.mjs --base <url> --route <path> --page
+<slug>`) measures each `data-section` at 1440 and the phone and writes its spec lines (`box@W`; `el@W` for
+headings, buttons, each other text style and images) to `_figma/baseline/`; after it, `check.mjs ... --spec-dir
+_figma/baseline` compares them with section 4's marks. A difference the task asked for is a decision with its
+number. `--renders` also saves the original's renders for the pixel diff (at most 2%), as landing-page does.
+
 The responsive snippet that was pasted here: `scripts/responsive.mjs` runs it (step 1); convert-to-wordpress
 carries the same file, landing-page runs this one.
 
@@ -268,11 +277,20 @@ global CSS). A full build's scope is the build's pages: the whole task. A change
 and what that shares.
 
 - Every QA pass, re-check and read-only reader checks only that list.
-- Anything found outside it goes under "Findings (not touched)" in the stop report and `_figma/report.md`: never into
-  a fix pass, never into an option that grows the task.
+- Connected work: work connected to the task that we can do ourselves (no client, SEO team or CXM needed) is done
+  inside the task, even when it is not badly needed (fewer edit rounds). Seen at the plan: list it under its own plan
+  heading "Connected work", so the go covers it. Seen after the go, small and reversible: do it, log it in notes.md and
+  in the report under "Connected fixes". Big, live-risky or needing a new decision: RE-PLAN first. Not connected:
+  "Findings (not touched)", as before. Needs the client, SEO team or CXM: the comment or reply draft. A hacked site or
+  malware: unchanged.
+- Anything else found outside it goes under "Findings (not touched)" in the stop report and `_figma/report.md`:
+  never into a fix pass, never into an option that grows the task.
 - "Findings (not touched)" holds only what was seen while doing the task, never searched for. The read-only reader
   reports nothing outside its locked scope except at most 3 one-line items it happened to see; they go there (or
-  on its "Seen after pass 1" list), never into a fix pass.
+  on its "Seen after pass 1" list).
+- QA readers keep their scope lock (they report; they never fix). The task tab may take a connected item from a
+  reader's "Findings (not touched)" into its fix pass when it is small and reversible; the next pass re-checks it like
+  any fix.
 - No "A or B" option that adds scope: take the in-scope path yourself and list the rest as a follow-up.
 - A fix pass never adds pages to the scope. The fix loop still runs until a re-check finds 0, inside the scope:
   pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing errors (section 10).

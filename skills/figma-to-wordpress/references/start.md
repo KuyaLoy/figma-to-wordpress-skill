@@ -30,6 +30,8 @@ Open this file once, at the start (after the task is saved). Paths are relative 
    from what the task already knows, never a review of the five areas ("nothing to add" is a valid line). Form attribution is built in by default; the rest are recommendations: the
    developer decides, approved ones go into the plan, the others into the report. Anything else that changes the
    work (a risk, a blocker, a better way) is said in one line as soon as it is known, never first at done.
+   **"Connected work"**, its own plan heading: work connected to the task that we can do ourselves (no client, SEO
+   team or CXM needed), even when not badly needed, so the go covers it (`references/qa.md` section 13).
    **Two more plan lines**: `Design skill: none (1:1 guard: the design is the spec)` (rule 14 wins: no
    design skill runs on a 1:1 build), and `QA scope:` the build's pages, the whole task (`references/qa.md` section
    13).

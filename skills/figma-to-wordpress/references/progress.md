@@ -80,12 +80,14 @@ folded below.
 
 ## Context and checkpoints (SKILL.md rule 12)
 
-The same in every project. Check the context % (the tool's own meter) before each section.
+The same in every project. Check the context % (the tool's own meter) before each section. Read the context %
+also after each helper or subagent returns and about every 10 tool calls inside one long step, not only between
+plan steps; at 80% stop at the next safe point, even mid-step (helpers first reach a safe point).
 
 - **Under 60%:** keep working. Never checkpoint earlier "to have room for the next step".
 - **60%:** one heads-up line to the developer, then keep working: "Context <n>%: I stop and save at 80%."
-- **80%:** stop at the next safe point, a page or phase end when possible rather than inside a section or a QA
-  run (a safe point: no half-done edit, upload, import or deploy; files saved; the site working; no subagent still
+- **80%:** stop at the next safe point, a page or phase end when possible, else the next one inside the step
+  (a safe point: no half-done edit, upload, import or deploy; files saved; the site working; no subagent still
   working). Never work on past 85%.
 - **Fast growth** (10% or more in one turn, for example with subagents): from 70%, stop at the next safe point.
 - **No meter** (for example Antigravity; `references/other-tools.md`): checkpoint at every page and phase end.
