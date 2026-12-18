@@ -64,6 +64,10 @@ page with the type scale and colours, deleted after), `_figma/` answers 403.
 - Global values (phone, email, prices, hours): the kit's, as they are (Theme Settings > Global values). Content and
   Yoast text write `{phone}`, never the typed value; the theme's `AGENTS.md` lists the names.
 - Field names editors understand (labels in plain words, instructions where needed, defaults from Figma).
+- A mega menu (site.json `"mega_menu": true`): its own options page, every part a field: the kit's
+  `references/build.md` > Mega menu. Images: the best original (Figma's 2x PNG or JPG export, never a compressed
+  WebP), no upscaling, the sharpness list: the kit's `references/build.md` > Media. The login page in the site's
+  design: the kit's `references/build.md` > The login page.
 - Images go into the Media Library and into their fields (never hard-coded); the theme prints them with
   `wp_get_attachment_image()` and correct `sizes`, the LCP image with `fetchpriority="high"` and no lazy loading.
 - Global parts: header, footer, menus (WordPress menus), mobile menu (a gap in most files: built from the design
@@ -146,9 +150,10 @@ ACF PRO, Contact Form 7 and Yoast SEO (Redirection if needed), none of the live 
 engines allowed, debug off, live QA, where the kit's `scripts/report/plugin-check.py <wp_root>/_plan/site.json --env
 live --profile <kit>/profile.local.json --list <wp plugin list JSON>` says OK (staging: `--env staging`).
 **The go-live finish** is the kit's `references/launch.md` > Go-live finish, never copied here: updates first,
-Converter for Media run, LiteSpeed Cache on its Essentials preset, comments off, and last, once live QA is at 0 and
-with no extra ask, Duplicator deleted before the report (`plugin-check.py ... --env live --done --files <listing>`,
-the kit's RUNBOOK section 5).
+Converter for Media run, LiteSpeed Cache on its Essentials preset, comments off, the hidden login (WPS Hide Login,
+live only), Duplicator deleted before the report once live QA is at 0 (no extra ask), Wordfence the very last step
+(application passwords left on for Nova; nova-ready and live-qa again, then `plugin-check.py ... --env live --done
+--files <listing>`, the kit's RUNBOOK section 5).
 **Edits on live after launch** follow the kit's `references/launch.md` > Changes on live after launch: exact-copy
 backups, never through File Manager's editor; no Preview Changes on a big-ACF live page before PHP
 `max_input_vars` covers its inputs (in a task tab also zoho-command-center's `references/safety.md` > Live WordPress

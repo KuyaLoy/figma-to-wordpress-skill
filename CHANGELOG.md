@@ -5,6 +5,19 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-18
+
+Release 9 (SKILLS-RELEASE-9-1218): convert-to-wordpress 0.23.0's mega menu options page, best-original images and
+hidden login with Wordfence last, each pointed to by name, never copied.
+
+- **Mega menu, images, login page (items 45-47):** `references/wordpress.md` Phase 2 points to the kit's
+  `references/build.md` > Mega menu, > Media (Figma's 2x PNG or JPG export as the original, never a compressed WebP,
+  the sharpness list) and > The login page.
+- **Go-live (item 47):** `references/wordpress.md` > Live and `references/live.md`: the hidden login (WPS Hide Login,
+  live only), Duplicator deleted before the report, Wordfence the very last step with nova-ready, live-qa and
+  `plugin-check.py --done` again.
+- Size caps: wordpress.md 13,700, live.md 3,700 (tests/caps.py).
+
 ## [0.14.0] - 2026-12-18
 
 Release 8B (SKILLS-RELEASE-8B-1218): convert-to-wordpress 0.22.0's go-live finish, comments off, lead-email

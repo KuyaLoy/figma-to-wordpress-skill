@@ -9,8 +9,9 @@ of the report uses > The report.
   list per environment, the one list (`references/wordpress.md` > Live): live gets exactly that list, staging the
   three core plugins and none of the live list; its `plugin-check.py` proves it. The go-live list is the kit's
   `references/launch.md` > Go-live finish, never copied here: updates first (versions in the report), Converter for
-  Media run, LiteSpeed Cache on its Essentials preset, comments off, and Duplicator deleted as the last go-live step
-  once live QA is at 0 (no extra ask), before the report (`plugin-check.py --done --files` in it). The developer
+  Media run, LiteSpeed Cache on its Essentials preset, comments off, the hidden login (WPS Hide Login, live only),
+  Duplicator deleted before the report once live QA is at 0 (no extra ask), Wordfence the very last step (application passwords
+  left on for Nova; nova-ready, live-qa and `plugin-check.py --done --files` again). The developer
   types every live password and licence key.
 - **Nova (WordPress):** at go-live, convert-to-wordpress's `scripts/report/nova-ready.py` on the live address; the
   go-live report says "Nova: <lead> connects and confirms." Never install Nova or say it is connected.
