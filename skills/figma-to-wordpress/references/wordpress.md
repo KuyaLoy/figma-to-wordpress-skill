@@ -121,8 +121,9 @@ the profile names a tracking plugin (`tracking.plugin`), it is the only way, wit
 page and no GTM in the theme; the plugin goes on live only and is filled from the tracking task. Speed: built in
 from the first section (rule 6 of SKILL.md). The cache plugin is the live checklist's (LiteSpeed Cache unless the
 profile's `cache_plugin` names another), on every live site (set by the go-live finish, Live below) and never
-locally or on staging. A heavy design (background video, large imagery, many animations) only uses more of its
-options, one at a time, never a second speed plugin (the kit's `references/seo-security.md` > Performance).
+locally or on staging. A heavy design (background video, large imagery, many animations) uses more of its options
+only on request, one at a time, each followed by a parity check, never a second speed plugin (the kit's
+`references/seo-security.md` > Performance).
 Comments: the kit's `references/build.md` > Comments off, as it is: off unless the brief says the blog needs them,
 decided at the plan (site.json `"comments"`).
 
