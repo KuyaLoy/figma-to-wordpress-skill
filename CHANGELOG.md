@@ -13,7 +13,8 @@ standard and live-edit rules, and the three code rules, each pointed to by name,
 - **Go-live finish (item 33):** the WordPress launch ends with the kit's `references/launch.md` > Go-live finish:
   updates first (versions in the report), Converter for Media run, LiteSpeed Cache on its Essentials preset,
   comments off, and Duplicator deleted as the last go-live step once live QA is at 0 (no extra ask), before the
-  report (`plugin-check.py --done`). `references/live.md` names the five parts; `references/wordpress.md` > Live,
+  report (`plugin-check.py --done`); extra cache options only on request, each followed by a parity check.
+  `references/live.md` names the five parts; `references/wordpress.md` > Live,
   `references/phase-steps.md` > What each phase must prove and SKILL.md (Live row, Done means) use the new order.
 - **Comments off (item 44):** `references/wordpress.md` > Phase 4 points to the kit's `references/build.md` >
   Comments off (off unless the brief says the blog needs them, site.json `"comments"`); the plan decides it with

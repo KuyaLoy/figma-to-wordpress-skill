@@ -75,7 +75,9 @@ class LeadEmailStandard(unittest.TestCase):  # item 37
     def test_proof_per_target(self):
         reader = part('references/qa-reader.md', '**Forms and email:**', '- **SEO')
         self.assertIn('forms-check.py', reader)
-        self.assertIn('lead-test.mjs', part('references/nextjs.md', '## Phase 3', '## Phase 4'))
+        phase3 = part('references/nextjs.md', '## Phase 3', '## Phase 4')
+        self.assertIn('lead-test.mjs', phase3)
+        self.assertIn(f"convert-to-wordpress's `scripts/report/{CHECKER}", phase3)  # the kit's, not the starter's
         self.assertIn(CHECKER, part('references/nextjs.md', '## Live', '\0'))
 
 

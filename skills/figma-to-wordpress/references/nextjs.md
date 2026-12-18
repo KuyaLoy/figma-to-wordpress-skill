@@ -72,8 +72,8 @@ are (only `site.ts` values change; any other change listed with its reason in th
     `brandColour`, `timeZone`; `leadForm` with `autoReply`; `attribution`), named as in the starter. Settings change
     in `site.ts`.
   - **The lead email:** every lead form's lines of convert-to-wordpress's `references/forms-email.md` > The
-    lead-email standard: pass/fail lines go in checks.md; proof: the starter's `lead-test.mjs` here, and its
-    `scripts/report/lead_email_check.py <saved email> --expect paid|direct` on each saved live test lead (> Live).
+    lead-email standard: pass/fail lines go in checks.md; proof: the starter's `lead-test.mjs` here, and
+    convert-to-wordpress's `scripts/report/lead_email_check.py <saved email> --expect paid|direct` on each saved live test lead (> Live).
   - **The auto-reply:** the value blocks in `site.ts` `leadForm.autoReply` (rating text and reviews link, up to 4
     services, up to 2 next steps), each left out while empty. Both emails end with the agency badge, linked.
   - **No CRM or app connection for Next.js builds yet:** the lead record goes to the lead email; the developer says
