@@ -83,13 +83,13 @@ folded below.
 
 ## Context and checkpoints (SKILL.md rule 12)
 
-Lean rule 8, in tokens, any window size. Check the context (the tool's own meter) before each section. Read the
+Lean rule 8 (a 400k window). Check the context (the tool's own meter) before each section. Read the
 context also after each helper or subagent returns and about every 10 tool calls inside one long step, not only
-between plan steps; past 200k stop at the next safe point, even mid-step (helpers first reach a safe point).
+between plan steps; past 320k stop at the next safe point, even mid-step (helpers first reach a safe point).
 
-- **Under 150k:** keep working. Never checkpoint earlier "to have room for the next step".
-- **150k:** one heads-up line to the developer, then keep working: "Context <n>k: I stop and save past 200k."
-- **Past 200k:** stop at the next safe point, a page or phase end when possible, else the next one inside the step
+- **Under 240k:** keep working. Never checkpoint earlier "to have room for the next step".
+- **240k:** one heads-up line to the developer, then keep working: "Context <n>k: I stop and save past 320k."
+- **Past 320k:** stop at the next safe point, a page or phase end when possible, else the next one inside the step
   (no half-done edit, upload, import or deploy; files saved; the site working; no subagent still working). No
   subagent works past 250k.
 - **No meter** (for example Antigravity; `references/other-tools.md`): checkpoint at every page and phase end.
@@ -101,7 +101,7 @@ the developer the continue line and end the turn (no new work after it). The bui
 new tab or a chat under a chat:
 - Command Center project: zoho-command-center's `references/context-watch.md` (the continue line `Continue task
   <ID>: read tasks/<ID>/checkpoint.md, then carry on.`, then the clear in this same tab).
-- Otherwise: `⚠ Context 200k: checkpoint saved. Clear this chat (/clear), then paste: Continue the Figma build: read
+- Otherwise: `⚠ Context 320k: checkpoint saved. Clear this chat (/clear), then paste: Continue the Figma build: read
   _figma/checkpoint.md, then carry on.`
 
 `progress.json` and the checkpoint are enough to resume cold (SKILL.md > Start, Resuming).

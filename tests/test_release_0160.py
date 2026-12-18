@@ -10,7 +10,7 @@ import pointers
 from test_skill import CONNECTED, CONTEXT_LONG, READERS_LOCK, SCOPE_LINE
 
 SKILL = Path(__file__).resolve().parents[1] / 'skills' / 'figma-to-wordpress'
-LEAN_SHA = '6de0a37e946ac6c76f5cea32a5d8a8bcaa1a8f403de9eb813bfd6160305b7e17'  # the master copy's sha256
+LEAN_SHA = '75462f200e96a32124497f32ac70d96a5ca14825f7c62eb6ddb2279e3ab49786'  # the master copy's sha256
 LEAN = re.compile(r'<!-- lean-rules:start.*?<!-- lean-rules:end -->', re.S)
 
 SIZE_SWITCH = [  # (phrase, files): the fast path and its reader rule
@@ -44,6 +44,10 @@ def flat(rel):
     return pointers.flat(text(rel))
 
 
+def flat_outside_block(rel):
+    return pointers.flat(LEAN.sub('', text(rel)))
+
+
 class LeanRules(unittest.TestCase):
     def test_block_equals_the_master(self):
         blocks = LEAN.findall(text('SKILL.md'))
@@ -57,7 +61,7 @@ class LeanRules(unittest.TestCase):
     def test_no_old_context_percent_or_reader_per_phase_as_a_rule(self):
         t = flat('SKILL.md')
         self.assertNotIn('The only other agent is the read-only QA check at the end of each phase', t)
-        self.assertNotRegex(t, r'\b(60|80|85)%')
+        self.assertNotRegex(flat_outside_block('SKILL.md'), r'\b(60|80|85)%')  # 0.17.0: the block's own 60%/80% pinned
 
 
 class SharedTexts(unittest.TestCase):

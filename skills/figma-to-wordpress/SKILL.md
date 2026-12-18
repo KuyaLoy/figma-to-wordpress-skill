@@ -58,8 +58,9 @@ skill's own steps: `references/other-tools.md` (once, at the start).
 6. **One go** covers building and publishing an S or M change once its checks pass; the Zoho draft OK stays.
 7. **Backups scoped to the change**: a post export and revision ID, a file copy; a database dump only for global
    or bulk work.
-8. **Context**: heads-up at 150k tokens; past 200k, checkpoint and clear at the next safe point (any window size).
-   Long output goes to a log file; no subagent works past 250k.
+8. **Context**: the window is 400k, the max and the default; heads-up at 60% (240k); past 80% (320k), checkpoint
+   and clear at the next safe point (60% and 80% of a smaller window). Long output goes to a log file; no subagent
+   works past 250k.
 9. **Never end a turn on your own shell job.** Long commands run in the foreground with a time limit and stdin
    closed (`< /dev/null`); a backgrounded command is read in the same turn and stopped when it shows no new output
    for 2 minutes. "Waiting on" always names a person; RUNNING is only for your own subagents.

@@ -37,7 +37,7 @@ READERS_LOCK = (
     'named into its fix pass when it is small and reversible; its script re-checks it like any fix.')
 CONTEXT_LONG = (
     'Read the context also after each helper or subagent returns and about every 10 tool calls inside one long '
-    'step, not only between plan steps; past 200k stop at the next safe point, even mid-step (helpers first reach a '
+    'step, not only between plan steps; past 320k stop at the next safe point, even mid-step (helpers first reach a '
     'safe point).')  # 0.16.0: was 80%
 # 0.16.0: one reader pass, a second only for a blocker or major (lean rule 3); was pass 1, 2 and 3.
 READER_PASSES = 'one reader pass; a second only for a blocker or major, on those items only'
@@ -80,7 +80,7 @@ MUST_KEEP = [
 ]
 # Values that conflicted with zoho-command-center (SKILLS-RELEASE-6-1212 F7): none may come back.
 OLD_VALUES = [
-    re.compile(r'Context (50|75)%|\b(50|75)%:'),           # context is 150k/200k (lean rule 8)
+    re.compile(r'Context (50|75)%|\b(50|75)%:'),           # context is 240k/320k (lean rule 8)
     re.compile(r'\b(60|70|80|85)%'),                        # 0.16.0: the old context percentages
     re.compile(r'"Findings \(not touched\)"(?! list)'),     # 0.16.0: not reported (lean rule 1)
     re.compile(r'Seen after pass 1|\bpass 3\b|qa run 3'),   # 0.16.0: a second reader only for a blocker or major
@@ -169,8 +169,8 @@ class Hygiene(unittest.TestCase):
             self.assertIn(phrase, pointers.flat(text(rel)), f'{rel}: {phrase}')
 
     def test_no_old_conflicting_values(self):
-        for rel in skill_files():
-            flat = pointers.flat(text(rel))
+        for rel in skill_files():  # 0.17.0: the pinned lean block (60% and 80% of the window) is left out
+            flat = pointers.flat(re.sub(r'<!-- lean-rules:start.*?<!-- lean-rules:end -->', '', text(rel), flags=re.S))
             for pat in OLD_VALUES:
                 self.assertIsNone(pat.search(flat), f'{rel}: {pat.pattern}')
 

@@ -5,6 +5,22 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-19
+
+SKILLS-RELEASE-52 (item 52): room for complex tasks.
+
+### Changed
+- Lean rule 8 (the same block in zoho-command-center 3.11.0, convert-to-wordpress, figma-to-wordpress and
+  landing-page; sha256 75462f20...): the window is 400k, the max and the default; heads-up at 60% (240k); past
+  80% (320k), checkpoint and clear at the next safe point (60% and 80% of a smaller window). Subagents keep the
+  250k cap.
+- The context lines follow (240k heads-up, 320k checkpoint and continue line): SKILL.md and
+  references/progress.md > Context and checkpoints.
+
+### Tests
+- The lean block's pinned hash and the shared context text now pin 240k/320k (they fail on the
+  old block).
+
 ## [0.16.0] - 2026-12-18
 
 Lean rules, shared texts and the size switch, as in landing-page 0.11.0 and convert-to-wordpress.
