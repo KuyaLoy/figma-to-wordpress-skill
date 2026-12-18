@@ -1,10 +1,10 @@
-"""Byte caps (size tests). SKILL.md's cap is the 0.11.0 SKILL.md (17,918) plus about 1%; the reference caps are the
-0.12.0 sizes plus about 3%, so text can only grow by a deliberate change here."""
+"""Byte caps (size tests). SKILL.md's cap is the 0.14.0 SKILL.md (17,650, trimmed 5% under 0.13.0) plus about 1%;
+the reference caps are the 0.12.0 sizes plus about 3%, so text can only grow by a deliberate change here."""
 
-SKILL_CAP = 18650  # 0.13.0: + connected work, context watch in long steps, baseline.mjs, the "Not for:" line
+SKILL_CAP = 17830  # 0.14.0: trimmed to 17,650 after the go-live finish, the lead-email standard and DRY/KISS/SOLID
 REF_CAPS = {  # references/<file>: bytes
     'qa.md': 23000,
-    'qa-reader.md': 8100,  # 0.13.0: + the readers' scope lock with connected work
+    'qa-reader.md': 8540,  # 0.14.0: 8,290 + the lead-email standard and the copied-block check
     'progress.md': 11300,  # 0.13.0: + the context watch inside long steps
     'nextjs.md': 9200,
     'wordpress.md': 13300,

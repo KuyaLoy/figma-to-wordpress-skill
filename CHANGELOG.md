@@ -5,6 +5,39 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-18
+
+Release 8B (SKILLS-RELEASE-8B-1218): convert-to-wordpress 0.22.0's go-live finish, comments off, lead-email
+standard and live-edit rules, and the three code rules, each pointed to by name, never copied; SKILL.md trimmed.
+
+- **Go-live finish (item 33):** the WordPress launch ends with the kit's `references/launch.md` > Go-live finish:
+  updates first (versions in the report), Converter for Media run, LiteSpeed Cache on its Essentials preset,
+  comments off, and Duplicator deleted as the last go-live step once live QA is at 0 (no extra ask), before the
+  report (`plugin-check.py --done`). `references/live.md` names the five parts; `references/wordpress.md` > Live,
+  `references/phase-steps.md` > What each phase must prove and SKILL.md (Live row, Done means) use the new order.
+- **Comments off (item 44):** `references/wordpress.md` > Phase 4 points to the kit's `references/build.md` >
+  Comments off (off unless the brief says the blog needs them, site.json `"comments"`); the plan decides it with
+  the other rules (`references/start.md` > All rules at the plan).
+- **The lead-email standard (item 37):** every lead form's lines of the kit's `references/forms-email.md` > The
+  lead-email standard: pass/fail lines go in checks.md (`references/qa-reader.md` > Forms and email,
+  `references/nextjs.md` > Phase 3 and Live, `references/live.md` > Live QA); proof: WordPress the kit's
+  `forms-check.py` and `lead_email_check.py`; Next.js the starter's `lead-test.mjs` and `lead_email_check.py` on a
+  saved live test lead. The copied lead-email details left those files.
+- **Edits on live (item 38):** `references/wordpress.md` > Live points to the kit's `references/launch.md` >
+  Changes on live after launch (exact-copy backups, never File Manager's editor; no Preview Changes on a big-ACF
+  live page before `max_input_vars` covers its inputs) and zoho-command-center's `references/safety.md` > Live
+  WordPress edits.
+- **DRY, KISS, SOLID's S (item 31):** SKILL.md rule 13 mirrors the kit's five code rules in order (its
+  `references/build.md` > Code quality): Tokens gains DRY (a block over about 10 lines is never copied, a smaller one
+  shared on the third copy), Ship only what is used gains KISS, Size limits gains one job per function or component
+  (O, L, I and D only in plugin or PHP class code); pointer to zoho-command-center's `references/code-quality.md` >
+  DRY, KISS and SOLID (S). `references/qa.md` section 7 and `references/qa-reader.md` > Code check them
+  (zoho's `scripts/dup_check.py` when installed, else the reader).
+- **SKILL.md trimmed** from 18,582 to 17,650 bytes after the additions, same rules (each cut sentence points to
+  where its rule lives); `tests/caps.py` SKILL_CAP lowered to 17,830, qa-reader.md's cap raised to 8,540.
+- **Tests:** `tests/test_release_0140.py` (12 tests, all failing on 0.13.0): the pointers, the five parts, the
+  Duplicator order, the checker per target, the three code rules, the trim.
+
 ## [0.13.0] - 2026-12-14
 
 Release 7 (SKILLS-RELEASE-7-1214): connected work, the context watch inside long steps, and the original's look

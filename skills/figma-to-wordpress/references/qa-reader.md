@@ -74,16 +74,19 @@ runs at every phase gate, not only the first ones.
   that belongs in a field; every section has its el and state lines; the footer carries the agency badge with its
   image and link on every page (WordPress: the kit's self-check, class `branding`).
 - **Code (every phase):** section 7 is clean; values come from tokens; a shared map (colours, variants) exists once;
-  sections reuse parts instead of copying them; comments say why, with no Figma node IDs or ticket tags.
+  no copied block over about 10 lines (zoho-command-center's `scripts/dup_check.py <changed files>` when installed,
+  else read); one job per function or component; no option, wrapper or abstraction nobody asked for; comments say
+  why, with no Figma node IDs or ticket tags.
 - **Forms and email:** every form submits locally, validation and error states, thank-you redirect, the email arrives
-  (local mail capture) with the right layout, recipients and reply-to; the lead email and the auto-reply in one
-  branded template, each ending with the linked agency badge; a form Figma lacks in the kit's default layout
-  (WordPress: the kit's `form-layout.mjs`); spam protection on; form attribution: a post from a page opened with
-  `?utm_source=google&utm_medium=cpc&utm_campaign=Test&gclid=TEST` shows "Paid Search (Google Ads)", the intent
-  line and both sections in the email (the record in CFDB7 on WordPress), a plain post shows "Direct", the
-  auto-reply shows its value blocks only when set, a tampered or oversized value is cut or dropped, and the thank-you
-  page (Next.js: the starter's `/thankyou/`) pushes one `generate_lead`; Next.js: the starter's `npm run test:lead`
-  and the landing-page skill's `form-check.mjs` result lines are present and say so.
+  (local mail capture) with the right recipients and reply-to; a form Figma lacks in the kit's default layout
+  (WordPress: the kit's `form-layout.mjs`); spam protection on; a tampered or oversized attribution value is cut or
+  dropped; the auto-reply's value blocks only when set; the thank-you page (Next.js: the starter's `/thankyou/`)
+  pushes one `generate_lead`. The lead email (a post from a page opened with
+  `?utm_source=google&utm_medium=cpc&utm_campaign=Test&gclid=TEST`, and a plain one): every lead form's lines of
+  convert-to-wordpress's `references/forms-email.md` > The lead-email standard: pass/fail lines are in checks.md
+  and pass, with their proof: WordPress the kit's `forms-check.py` and `lead_email_check.py` (the record in CFDB7);
+  Next.js the starter's `lead-test.mjs` (`npm run test:lead`) and the landing-page skill's `form-check.mjs` result
+  lines, then `lead_email_check.py` on a saved live test lead.
 - **SEO, security, speed:** one H1 and heading order, titles and descriptions, canonicals, Open Graph, sitemap,
   robots, schema valid, thank-you noindex, 404 real; no secrets in code; headers and hardening; LCP image preloaded,
   images sized, fonts swap, little JS; local Lighthouse as a regression guard only.

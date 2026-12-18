@@ -71,8 +71,9 @@ are (only `site.ts` values change; any other change listed with its reason in th
     `ThankYouEvent.tsx` (the thank-you page); the `site.ts` exports they read (`site` with `agencyBadge`,
     `brandColour`, `timeZone`; `leadForm` with `autoReply`; `attribution`), named as in the starter. Settings change
     in `site.ts`.
-  - **The lead email:** first line "HOT LEAD · Intent 45/100", the form's rows, then "Where this lead came from"
-    and "What they did", each row only when it has a value.
+  - **The lead email:** every lead form's lines of convert-to-wordpress's `references/forms-email.md` > The
+    lead-email standard: pass/fail lines go in checks.md; proof: the starter's `lead-test.mjs` here, and its
+    `scripts/report/lead_email_check.py <saved email> --expect paid|direct` on each saved live test lead (> Live).
   - **The auto-reply:** the value blocks in `site.ts` `leadForm.autoReply` (rating text and reviews link, up to 4
     services, up to 2 next steps), each left out while empty. Both emails end with the agency badge, linked.
   - **No CRM or app connection for Next.js builds yet:** the lead record goes to the lead email; the developer says
@@ -97,10 +98,10 @@ are (only `site.ts` values change; any other change listed with its reason in th
 ## Live
 
 Deploy where the task says (Vercel by default: the developer connects the repo and sets the environment variables).
-Domain and redirects as the task says. One TEST lead per form after the developer agrees (one from a page opened
-with `?utm_source=google&utm_medium=cpc&utm_campaign=Test&gclid=TEST` shows "Paid Search (Google Ads)", the intent
-line and both sections; a plain visit shows "Direct"; both emails end with the linked badge; the auto-reply shows its
-value blocks only when set); the landing-page skill's `scripts/live_check.py <live url> --endpoint /api/lead/
---thankyou /thankyou/` for headers, private paths, robots, sitemap and the thank-you noindex. Leads portal: only if
-the settings name a Leads portal: `references/leads-portal.md`.
+Domain and redirects as the task says. One TEST lead per form after the developer agrees (one from a page opened with
+`?utm_source=google&utm_medium=cpc&utm_campaign=Test&gclid=TEST`, one from a plain visit), each saved and checked with
+convert-to-wordpress's `lead_email_check.py --expect paid|direct` against the lead-email standard's lines in checks.md;
+the auto-reply shows its value blocks only when set; the landing-page skill's `scripts/live_check.py <live url>
+--endpoint /api/lead/ --thankyou /thankyou/` for headers, private paths, robots, sitemap and the thank-you noindex.
+Leads portal: only if the settings name a Leads portal: `references/leads-portal.md`.
 Live QA as in SKILL.md.

@@ -17,8 +17,9 @@ Open this file once, at the start (after the task is saved). Paths are relative 
 5. **Plan** in `_figma/plan.md`, about 20 lines: target and stack, pages and templates, the field model in one table
    (WordPress) or the routes and components (Next.js), forms and emails, plugins or packages, design gaps and how
    each is built, decisions taken, blockers. Render and publish the progress page (`references/progress.md`).
-   **All rules at the plan:** every form and where its leads go (email, CFDB7 on WordPress), missing content (marked placeholders), the live plugin checklist (WordPress),
-   tracking, redirects, a chat or search.
+   **All rules at the plan:** every form and where its leads go (email, CFDB7 on WordPress), missing content (marked
+   placeholders), the live plugin checklist and comments (WordPress: off unless the brief says the blog needs them,
+   `references/wordpress.md` > Phase 4), tracking, redirects, a chat or search.
    They go in the plan and the plan OK covers them, so no rule arrives mid-build and reopens finished work. A skill
    update mid-task: a running task keeps its rules (its brief and plan win); new rules apply from its next task or
    from a boundary the lead names (a site or phase end, never inside a QA run); log the version it moved to.

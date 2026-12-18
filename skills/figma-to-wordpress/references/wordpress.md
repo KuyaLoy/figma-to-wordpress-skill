@@ -87,16 +87,15 @@ Where leads are stored: the kit's rule 17 (Leads: CFDB7 only) and its `reference
 stored: CFDB7 only (0.10.1 or later), as they are. Its pre-QA self-check reports any storage of the build's own as a
 `lead-storage` finding (file:line). Never copied here.
 
-Form attribution: the company standard, the kit's rule as it is (its `references/forms-email.md` > Where the lead
-came from, 0.16.0 or later): built into the kit's theme on every Contact Form 7 form, nothing to set up. 0.16.0
-changed it: the lead email opens with the intent line, then "Where this lead came from" and "What they did" (the
-journey; titles in `KITWP_BRAND_COLOUR`, from the design's brand colour), and the auto-reply gets value blocks
-(Theme Settings > Auto-reply fields). On live every lead form is mapped in the app the profile's connector plugin
-feeds (its > The CRM or app). A site on the 11-field block: its > Upgrading a site on the 11-field block. The one
-hidden field doesn't change the Figma look. Its consent setting
-(`KITWP_ATTRIBUTION_CONSENT`) follows the site's consent banner, decided at the plan. A WordPress site the kit did
-not build gets the same as a must-use plugin (the kit's `scripts/launch/lead-source-plugin.py`). The plan's
-Recommended additions: one line, as in the kit's `assets/plan/PLAN.template.md`.
+Form attribution: the company standard, the kit's rule as it is (its `references/forms-email.md` > Where the lead came
+from, 0.16.0 or later): built into the kit's theme on every Contact Form 7 form, nothing to set up. The lead email meets
+its lead-email standard (`references/qa-reader.md` > 8. Checklists; titles in `KITWP_BRAND_COLOUR`, from the design's
+brand colour); the auto-reply's value blocks: Theme Settings > Auto-reply fields. On live every lead form is mapped in
+the app the profile's connector plugin feeds (its > The CRM or app). A site on the 11-field block: its > Upgrading a
+site on the 11-field block. The one hidden field doesn't change the Figma look. Its consent setting
+(`KITWP_ATTRIBUTION_CONSENT`) follows the site's consent banner, decided at the plan. A WordPress site the kit did not
+build gets the same as a must-use plugin (the kit's `scripts/launch/lead-source-plugin.py`). The plan's Recommended
+additions: one line, as in the kit's `assets/plan/PLAN.template.md`.
 
 Form layout: the kit's `references/forms-email.md` > Form layout (0.12.0 or later): a form Figma has is built 1:1
 from the spec; a lead form where Figma has none uses the kit default (`form_class` `kitwp-form`), proven with its
@@ -121,10 +120,11 @@ in `.htaccess` (host rules only) or theme code. Tracking as the kit's `reference
 the profile names a tracking plugin (`tracking.plugin`), it is the only way, with no ACF tracking fields or options
 page and no GTM in the theme; the plugin goes on live only and is filled from the tracking task. Speed: built in
 from the first section (rule 6 of SKILL.md). The cache plugin is the live checklist's (LiteSpeed Cache unless the
-profile's `cache_plugin` names another), on every live site and never locally or on staging. A heavy design
-(background video, large imagery, many animations) only uses more of its options on live, never a second speed
-plugin: page and browser cache first, then CSS and JS options one at a time, each followed by a parity check (the
-kit's `references/seo-security.md` > Performance).
+profile's `cache_plugin` names another), on every live site (set by the go-live finish, Live below) and never
+locally or on staging. A heavy design (background video, large imagery, many animations) only uses more of its
+options, one at a time, never a second speed plugin (the kit's `references/seo-security.md` > Performance).
+Comments: the kit's `references/build.md` > Comments off, as it is: off unless the brief says the blog needs them,
+decided at the plan (site.json `"comments"`).
 
 ## Live
 
@@ -144,6 +144,11 @@ Live has exactly the kit's list and nothing else unless the task asks (site.json
 ACF PRO, Contact Form 7 and Yoast SEO (Redirection if needed), none of the live list, and stays noindex. Then search
 engines allowed, debug off, live QA, where the kit's `scripts/report/plugin-check.py <wp_root>/_plan/site.json --env
 live --profile <kit>/profile.local.json --list <wp plugin list JSON>` says OK (staging: `--env staging`).
-**Clean-up** once live QA is at 0 and the report is done: Duplicator's backups deleted, the plugin deactivated and
-deleted, its backups folder and any installer or archive gone; `plugin-check.py ... --env live --done --files
-<listing>` confirms it (the kit's RUNBOOK section 5).
+**The go-live finish** is the kit's `references/launch.md` > Go-live finish, never copied here: updates first,
+Converter for Media run, LiteSpeed Cache on its Essentials preset, comments off, and last, once live QA is at 0 and
+with no extra ask, Duplicator deleted before the report (`plugin-check.py ... --env live --done --files <listing>`,
+the kit's RUNBOOK section 5).
+**Edits on live after launch** follow the kit's `references/launch.md` > Changes on live after launch: exact-copy
+backups, never through File Manager's editor; no Preview Changes on a big-ACF live page before PHP
+`max_input_vars` covers its inputs (in a task tab also zoho-command-center's `references/safety.md` > Live WordPress
+edits).

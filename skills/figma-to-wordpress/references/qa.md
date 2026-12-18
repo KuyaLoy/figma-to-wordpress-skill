@@ -140,8 +140,11 @@ SKILL.md rule 13 in commands. Run in the theme (WordPress) or the app (Next.js);
   convert-to-wordpress's `scripts/report/text-check.py oneoff <theme>`). Exit 1 while it has hits: each hit is
   fixed or kept with a one-line reason in the report.
 - **Size and shape:** no section template or component over about 300 lines or 15 fields or props (split it); one
-  job per file (form logic, markup and JS apart); no inline `<script>` (WordPress: enqueued; Next.js: imported);
-  no kit file, helper, config or seed file the site doesn't use.
+  job per function or component (SOLID's S; O, L, I and D only in plugin or PHP class code) and per file (form
+  logic, markup and JS apart); no copied block over about 10 lines (zoho-command-center's `scripts/dup_check.py
+  <changed files>` exits 0 when installed, else the reader); no option, wrapper or abstraction nobody asked for; no
+  inline `<script>` (WordPress: enqueued; Next.js: imported); no kit file, helper, config or seed file the site
+  doesn't use.
 
 ## 8. Checklists (the read-only check uses the one for the phase)
 

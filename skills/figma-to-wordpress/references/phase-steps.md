@@ -108,10 +108,10 @@ logged (`progress.py status`).
   section `checked` or `fixed` (`progress.py status`); the report's pre-launch part (`_figma/report.md`);
   **Go-live:** the developer's go (quoted in notes.md, `progress.py log`).
 - **Live:** WordPress: cwp's P6 Launch and P6 Live QA items (`plugin-check.py --env live`, `live-qa.py`, track.mjs,
-  PageSpeed Insights, the test leads), then Duplicator deleted (`plugin-check.py --done`); Next.js: the live address
-  200 (curl -I), `check.mjs --base <live url>` exit 0, one test lead per form (the developer's confirmation:
-  "Paid Search (Google Ads)", the intent line and both sections, the badge in both emails), the footer badge and
-  its link (curl and grep),
+  PageSpeed Insights, the test leads), its go-live finish with Duplicator deleted last, before the report
+  (`plugin-check.py --done`); Next.js: the live address 200 (curl -I), `check.mjs --base <live url>` exit 0, one
+  test lead per form (`lead_email_check.py` on each saved lead, the lead-email standard's lines in checks.md), the
+  footer badge and its link (curl and grep),
   `generate_lead` fires (the browser's dataLayer), PageSpeed Insights mobile and desktop (scores as measured); both:
   `_figma/`, private files and the long content pages not reachable (curl -I), `_figma/report.md` with DONE first,
   the progress page republished (its URL).

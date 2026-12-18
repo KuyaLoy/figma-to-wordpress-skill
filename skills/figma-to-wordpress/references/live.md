@@ -7,9 +7,11 @@ of the report uses > The report.
 
 - **WordPress:** follow convert-to-wordpress's launch steps (backup, package, move, checks, rollback) and its plugin
   list per environment, the one list (`references/wordpress.md` > Live): live gets exactly that list, staging the
-  three core plugins and none of the live list; its `plugin-check.py` proves it. After live QA is at 0 and the
-  report is done, Duplicator is deleted (`--done --files`). The developer types every live password and licence
-  key.
+  three core plugins and none of the live list; its `plugin-check.py` proves it. The go-live list is the kit's
+  `references/launch.md` > Go-live finish, never copied here: updates first (versions in the report), Converter for
+  Media run, LiteSpeed Cache on its Essentials preset, comments off, and Duplicator deleted as the last go-live step
+  once live QA is at 0 (no extra ask), before the report (`plugin-check.py --done --files` in it). The developer
+  types every live password and licence key.
 - **Nova (WordPress):** at go-live, convert-to-wordpress's `scripts/report/nova-ready.py` on the live address; the
   go-live report says "Nova: <lead> connects and confirms." Never install Nova or say it is connected.
 - **Next.js:** deploy where the task says (Vercel unless it names a host); environment variables typed by the
@@ -17,14 +19,14 @@ of the report uses > The report.
 - **Leads:** by email (with their attribution) and, on WordPress, CFDB7. A site without a lead form says so in the
   plan. Leads portal: only if the settings name a Leads portal: `references/leads-portal.md`.
 - **Live QA:** `check.mjs` on the live address over every route; forms with one real test lead each, named
-  `TEST <developer> - please ignore`, after the developer agrees, each reaching the email; one of them sent from a
-  page opened with `?utm_source=google&utm_medium=cpc&utm_campaign=Test&gclid=TEST` shows "Paid Search (Google
-  Ads)", the intent line and both sections (WordPress: in CFDB7 and the app the profile's connector plugin feeds), a
-  plain visit "Direct"; both emails and the footer show the agency badge, linked (WordPress: the
-  kit's `live-qa.py` check 11); the auto-reply's value blocks only when set; tracking and the conversion
-  (`generate_lead`) fire; nothing from
-  local left (search engines allowed, debug off, no `_figma/` or private files reachable, the long content test
-  pages removed: `references/qa.md`).
+  `TEST <developer> - please ignore`, after the developer agrees, each reaching the email: one sent from a page
+  opened with `?utm_source=google&utm_medium=cpc&utm_campaign=Test&gclid=TEST`, one from a plain visit. Every lead
+  form's lines of the kit's `references/forms-email.md` > The lead-email standard: pass/fail lines are in checks.md,
+  each saved test lead proved by its `scripts/report/lead_email_check.py <saved email> --expect paid|direct`
+  (WordPress: the lead also in CFDB7 and the app the profile's connector plugin feeds); the footer's badge linked
+  (WordPress: the kit's `live-qa.py` check 11); the auto-reply's value blocks only when set; tracking and the
+  conversion (`generate_lead`) fire; nothing from local left (search engines allowed, debug off, no `_figma/` or
+  private files reachable, the long content test pages removed: `references/qa.md`).
 
 ## The report
 
