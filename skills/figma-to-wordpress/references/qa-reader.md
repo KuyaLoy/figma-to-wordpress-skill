@@ -3,41 +3,41 @@
 The read-only reader opens only this file. The builder's part (the check script, spec lines, pass marks, code gates,
 findings, the fix loop, widths and the QA scope) is `references/qa.md`; section numbers stay the same in both files.
 
-Scope of findings: report only what breaks a check, the plan, the source or a hard rule. Task-file wording, code
-comments, style and Info-level items go in one Notes line, not as findings. Pass 2 and later re-check only the fixed
-items plus `scripts/checks.py` (zoho-command-center) where the task has a task folder; a one-off script that already
-ran gets no QA pass.
+Scope of findings: the task's change only; report only what breaks a check, the plan, the source or a hard rule.
+Unrelated minor findings are not reported; paperwork (task-file wording, code comments, style, Info-level items) is
+never a finding. A pass 2 (a blocker or major only) re-checks only those items plus `scripts/checks.py`
+(zoho-command-center) where the task has a task folder; a one-off script that already ran gets no QA pass.
 
-QA readers keep their scope lock (they report; they never fix). The task tab may take a connected item from a
-reader's "Findings (not touched)" into its fix pass when it is small and reversible; the next pass re-checks it like
-any fix.
+QA readers keep their scope lock (they report; they never fix). The task tab may take a connected item a reader
+named into its fix pass when it is small and reversible; its script re-checks it like any fix.
 
-## 6. The read-only check (every phase)
+## 6. The read-only check (full path: every phase; fast path: once)
 
 A read-only check that changes nothing, by a reader that never saw the build: a subagent run in the background (a
 cheaper model such as Sonnet is allowed for this read-only reader, never for an L task; Codex `spawn_agent`;
 Antigravity `invoke_subagent`, not a new conversation); without subagents, a new chat with the same brief. The chat
 that built it never stands in. Its brief (fill the brackets):
 
-> Read-only QA of [site] after phase [n]. Change nothing. Read `references/qa-reader.md` (only this part of the QA
-> rules), `_figma/progress.json`, the phase checklist there and the check's latest JSON in `_figma/qa/`. Start from the numbers: every failing line there is a finding. Open
-> images only for those failures (`_figma/qa/diff/`, the Figma render in `_figma/qa/figma/`), to say what differs.
-> Then the checklist items the script can't measure. Then review the code the phase changed (`git diff` since the
-> last phase gate) against the code checklist and the self-check output. Return findings first, one line each:
+> Read-only QA of [site] after [phase n (full path) | the build (fast path)]. Change nothing. Read
+> `references/qa-reader.md` (only this part of the QA rules), `_figma/progress.json`, the phase checklist there
+> (fast path: all of them) and the check's latest JSON in `_figma/qa/` (fast path: also the qa-fast lines in
+> checks.md). Start from the numbers: every failing line there is a finding. Open images only for those failures
+> (`_figma/qa/diff/`, the Figma render in `_figma/qa/figma/`), to say what differs. Then the checklist items the
+> script can't measure. Then review the code the phase changed (`git diff` since the last phase gate; fast path: all
+> the site's code) against the code checklist and the self-check output. Return findings first, one line each:
 > severity (blocker, major, minor), page/section or file:line, what is wrong, what Figma or the rule says, what
 > the site or code does. No style opinions beyond the rules. Check only the QA scope ([the plan's `QA scope:`
-> line]); nothing outside it except at most 3 one-line items you happened to see, under "Findings (not
-> touched)"; never search for them. At most 40 lines.
-> Pass [1: the full run | 2: re-check of pass 1's findings: IDs | 3: client-facing errors left after pass 2: IDs].
+> line]); nothing outside it, never searched for; a serious or major one you happened to see in one line. At
+> most 40 lines.
+> Pass [1: the full run | 2: re-check of pass 1's blockers and majors only: IDs].
 > QA size: [the full run (L): 1440, 768 and the phone, about 80 tool calls |
 > a page or content on an existing template (S): 1440 and the phone, about 15 tool calls | a layout, template, CSS,
 > header or footer change (M): 1440, 768 and the phone, about 40 tool calls]. Prove each check JSON, gate output and
 > `Pass|Fail` line first; re-run only the risky, weak, visual and speed items and a sample (Proves, not repeats). After the findings, one line each:
-> Decisions for the lead; Seen after pass 1 (passes 2 and 3); Not checked (with any assumption the result rests
-> on). No list of the files read.
+> Decisions for the lead; Not checked (with any assumption the result rests on). No list of the files read.
 
-It returns findings; the building chat adds them (`progress.py finding add`), merging duplicates. The code review
-runs at every phase gate, not only the first ones.
+It returns findings; the building chat adds them (`progress.py finding add`), merging duplicates. Full path: the
+code review runs at every phase gate; fast path: once, over all the code.
 
 - **Proves, not repeats**. First it proves the evidence it is given is real: the check's JSON in `_figma/qa/`, the code
   gates and self-check output, the phase's `Pass|Fail` lines: the output exists and says what is claimed. Weak
@@ -46,9 +46,8 @@ runs at every phase gate, not only the first ones.
   the live status), every weak line, the visual check and speed, and one or two strong lines of its own choosing
   as a sample. A sample that does not reproduce is a finding, and then it re-runs everything. Never a claim taken
   on trust.
-- **Pass 2 checks only pass 1's findings** and what their fixes touched; a pass 3 only pass 2's
-  client-facing errors. Anything new it notices goes on one "Seen after pass 1" list for the lead, one line each
-  (at most 3), never a finding or a new pass; something serious (a broken page, a security hole) is named first on that list.
+- **Pass 2 only for a blocker or major**: it checks only pass 1's blockers and majors and what their fixes
+  touched; never a new sweep. Something serious it notices (a broken page, a security hole) is one line first.
 - **Decisions for the lead, not findings**. A `decided` finding or a decision in
   `_figma/plan.md` or the progress log logged before the QA pass started, and a wording, tone or other judgment
   item that breaks no rule, check or source line, go under "Decisions for the lead", one line each (what, where it

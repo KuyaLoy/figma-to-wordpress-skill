@@ -6,9 +6,32 @@ section. Paths are relative to the skill folder.
 
 ## Contents
 
+- The size switch
 - The section loop (phase 2)
 - QA (after each phase, and the loop at the end)
 - What each phase must prove
+
+## The size switch
+
+Set at the plan from the inventory: `Path: fast|full` in `_figma/plan.md` with its counts (WordPress: also the
+kit's site.json `"path"`). The developer's word wins; unsure: the full path.
+
+- **Small, the fast path:** 15 templates or hand-built pages or fewer, no shop, no member login, one language.
+  Generated pages (location pages, service areas from one data source) count as one template plus data.
+- **Builders run in parallel** (fast path): at most 4 subagents (other tools: theirs, > In other tools; none: this
+  chat builds in order), one owner per file: layout (tokens, base styles, header, footer, menus), pages (templates
+  and sections), forms (forms, emails, thank-you page), SEO (meta, schema, sitemap, redirects). This chat writes the
+  plan and spec files first, hands each builder its files, and merges; no builder edits another's file (it asks
+  the owner). Each builder runs the section checks on its own work during the build (> The section loop (phase
+  2) step 4, the code gates on its files) and fixes a failure on the spot; it returns its result lines, and this
+  chat alone writes `progress.json`.
+- **One integration gate replaces the phase readers** (`references/qa.md` section 14): WordPress, the kit's
+  `scripts/report/qa-fast.py` (one call, one PASS/FAIL line per check, the lines into checks.md; all PASS or a listed SKIP
+  closes P1 to P4, no `gate.py`: it needs the kit's BUILD-MAP.md); Next.js, this skill's checks.
+- **The reader rule:** one fresh reader at the end (the full run after phase 4) and one fix pass; a second reader
+  only for a blocker or major, on those items only. Next.js the same, with this skill's checks.
+- **Bigger, the full path:** as before: this chat builds, a reader after each phase (> QA (after each phase, and
+  the loop at the end)), then the same fix loop.
 
 ## The section loop (phase 2)
 
@@ -50,27 +73,25 @@ Details: `references/qa.md`.
    `--responsive` for the responsive rows (`references/qa.md` sections 12 and 13).
    It writes the full result to `_figma/qa/` and prints a summary. Then the code gates (rule 13): PHPCS, Prettier,
    ESLint and the self-check (`references/qa.md`).
-2. One read-only check by a reader that never saw the build (a subagent run in the background; a cheaper model is
-   allowed for this read-only reader, never for an L task; other tools: > In other tools; without subagents, a new
-   chat with the same brief; the chat that built it never stands in): the check's numbers first, images only for its
-   failures, then the phase's checklist, then a code review of the files the phase changed. Its brief and checklists:
-   `references/qa-reader.md` (the reader opens only that). Every phase, not only the first ones. It changes nothing
-   and returns findings.
+2. **Full path:** one read-only check by a reader that never saw the build (a subagent run in the background; a
+   cheaper model is allowed for this read-only reader, never for an L task; other tools: > In other tools; without
+   subagents, a new chat with the same brief; the chat that built it never stands in): the check's numbers first,
+   images only for its failures, then the phase's checklist, then a code review of the files the phase changed. Its
+   brief and checklists: `references/qa-reader.md` (the reader opens only that). It changes nothing and returns
+   findings. **Fast path:** no reader here; the integration gate (`references/qa.md` section 14) instead.
 3. Every finding goes into the list once: `progress.py <dir> finding add ...` (severity, page, section, what,
    expected from Figma, measured). Duplicates are merged. Nothing is fixed now, except a blocker.
 4. Publish the progress page (the run's findings with their status), report the phase's stop (rule 11) with the
    phase's `Pass|Fail` lines (> What each phase must prove) and go straight on to the next phase. No go is needed
    between phases.
 
-After phase 4: **one full QA run** over every route (findings with `--phase "qa run 1"`), then **fix passes**:
-fix every open finding (`progress.py finding fix <id>` after each, with how it was verified; publish after each
-fix batch), then re-check what the pass changed: each fixed item, a full read-only review of the changed files and
-their callers, check.mjs and the responsive pass only on the routes whose rendering changed (`references/qa.md` section 10; WordPress: the
-kit's fix loop). Blockers and majors at once; a later minor outside the changed code goes in the next pass, with no
-new full run. Repeat until a re-check finds 0 and none is open: pass 1, a pass 2 only for its fixes,
-a pass 3 only for client-facing errors (`references/qa.md` section 10; then the lead decides the rest). Then
-publish the progress page, write the
-pre-launch part of the report (`references/live.md` > The report), and ask for the go-live gate.
+After phase 4: **one full QA run** over every route (findings with `--phase "qa run 1"`; on the fast path this is
+its one reader), then **one fix pass**: fix every open finding (`progress.py finding fix <id>` after each, with how
+it was verified; publish after each fix batch), each fix re-checked by the scripts, check.mjs and the responsive
+pass only on the routes whose rendering changed (`references/qa.md` section 10; WordPress: the kit's fix loop):
+one reader pass; a second only for a blocker or major, on those items only (then the lead decides the rest). Then
+publish the progress page, write the pre-launch part of the report (`references/live.md` > The report), and ask
+for the go-live gate.
 
 ## What each phase must prove
 
@@ -78,8 +99,8 @@ At the plan gate and each phase close, report every item as `Pass|Fail | item | 
 brackets) is the tool's output, pasted (SKILL.md rule 13); an item without it is Fail. "cwp" means that item of
 convert-to-wordpress's SKILL.md > What each phase must prove (0.11.0 or later), with its evidence, never copied
 here. Every phase close also carries the code gates (PHPCS 0 on WordPress, `npx prettier --check .` and ESLint 0,
-each `oneoff.py` hit fixed or kept with a reason: `references/qa.md` section 7) and the read-only check's findings
-logged (`progress.py status`).
+each `oneoff.py` hit fixed or kept with a reason: `references/qa.md` section 7) and the full path's reader
+findings logged (`progress.py status`) or the fast path's gate lines PASS (or a listed SKIP) in checks.md.
 
 - **Plan (no code):** `_figma/brief.md`, `inventory.md`, `tokens.json`, `plan.md` (ls); every page and section on
   the board (`progress.py status`); forms and where leads go, placeholders, the live plugin checklist (WordPress),

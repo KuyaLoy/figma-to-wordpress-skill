@@ -33,6 +33,7 @@ Open this file once, at the start (after the task is saved). Paths are relative 
    work (a risk, a blocker, a better way) is said in one line as soon as it is known, never first at done.
    **"Connected work"**, its own plan heading: work connected to the task that we can do ourselves (no client, SEO
    team or CXM needed), even when not badly needed, so the go covers it (`references/qa.md` section 13).
-   **Two more plan lines**: `Design skill: none (1:1 guard: the design is the spec)` (rule 14 wins: no
-   design skill runs on a 1:1 build), and `QA scope:` the build's pages, the whole task (`references/qa.md` section
-   13).
+   **Three more plan lines**: `Design skill: none (1:1 guard: the design is the spec)` (rule 14 wins: no
+   design skill runs on a 1:1 build); `QA scope:` the build's pages, the whole task (`references/qa.md` section
+   13); and `Path: fast|full` with its counts (templates and hand-built pages, shop, member login, languages:
+   `references/phase-steps.md` > The size switch).

@@ -10,14 +10,17 @@ A Claude Code skill (packaged as a plugin) that builds a Figma design 1:1 as a w
 
 How it works:
 
-- **One chat builds the whole site.** No team of builder, tester and QA chats: those cost far more usage than the
-  work needs.
+- **One chat leads the whole site.** No team of tester and QA chats: those cost far more usage than the work
+  needs. A small site (15 templates or fewer, no shop, no member login, one language) takes the fast path: up to 4
+  builders in parallel, one owner per file, one integration gate instead of a reader per phase, one fresh reader at
+  the end.
 - **The task first.** A Zoho (or other tracker) task's instructions win over the skill's defaults.
 - **Inventory once**: pages, desktop and mobile frames, breakpoints, tokens, fonts, video, motion, hidden layers,
   design gaps. Then a short plan and your OK.
 - **Phase by phase**: setup, pages (section by section, one small Figma call per section, values saved to disk),
   forms and email, SEO, security and speed. QA after each phase only collects findings; after the last phase the
-  whole list is fixed, then QA runs again until it finds 0. Then your go, then live.
+  whole list is fixed and re-checked by the scripts (a second reader only for a blocker or major). Then your go,
+  then live.
 - **1:1, by numbers**: every section within 1 px of Figma at 1440 and 2 px at 375, then checks of each heading, text, button and image (font, size, weight, line height, letter
   spacing, colour, crop) and of hover, focus, menus, tabs and sliders. A pixel diff against Figma's render only when the task asks for pixel-perfect.
   Images are opened only for failures and one scaled screenshot per page and width. Nothing cut or overflowing at

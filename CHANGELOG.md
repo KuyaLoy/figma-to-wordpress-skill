@@ -5,6 +5,36 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-18
+
+Lean rules, shared texts and the size switch, as in landing-page 0.11.0 and convert-to-wordpress.
+
+### Added
+
+- WordPress fast path: the checks against a source site (parity, page-states, seo) go in site.json `qa_fast_skip`
+  with their reason; qa-fast prints SKIP for them (convert-to-wordpress 0.24.0).
+- The lean rules block (SKILL.md, before the always-rules), the same 9 rules as the other build skills; a test pins
+  its hash.
+- **The size switch** (SKILL.md > Size switch, `references/phase-steps.md` > The size switch, `references/qa.md`
+  section 14): a small site (15 templates or hand-built pages or fewer, generated pages counting as one template
+  plus data, no shop, no member login, one language) takes the fast path: up to 4 builders in parallel, one owner
+  per file (layout, pages, forms, SEO), each running the section checks on its own work; one integration gate in
+  place of the phase readers (WordPress: the kit's `qa-fast.py` into checks.md, all PASS closing P1 to P4;
+  Next.js: this skill's checks); one fresh reader at the end and one fix pass. Bigger sites keep the full path.
+  `Path: fast|full` is a plan line (`references/start.md`).
+
+### Changed
+- The reader rule: one reader pass; a second only for a blocker or major, on those items only (was pass 1, a pass
+  2 for its fixes, a pass 3 for client-facing errors). Fixes are re-checked by the scripts.
+- QA scope = the task's change: unrelated minor findings are not reported (no "Findings (not touched)" list, no
+  "Seen after pass 1" list); a serious or major one is one line. The shared scope line, connected-work end and
+  readers' lock now read word for word as in landing-page 0.11.0.
+- Context watch: a heads-up at 150k, a checkpoint and clear at the next safe point past 200k (was 60% / 80%).
+- Rule 1: one chat leads the site (builders by size); rule 11: RUNNING only while the chat's own subagent works,
+  never a shell job; rule 9: the go-live keeps its own go.
+- SKILL.md trimmed to stay under 17,650 bytes with the block in: rules 11 to 13, Start, Project files and Done
+  means shortened; stop destinations moved to `references/progress.md` > Publishing.
+
 ## [0.15.0] - 2026-12-18
 
 Release 9 (SKILLS-RELEASE-9-1218): convert-to-wordpress 0.23.0's mega menu options page, best-original images and

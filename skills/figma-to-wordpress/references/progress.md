@@ -58,15 +58,18 @@ folded below.
 - **Before a long step** (a QA run, a full pixel run, a fix batch): write `now` first, publish, then start, so the
   page says what the chat is doing. A phase that runs for hours is many units, not one: a page that still shows
   this morning's open findings is wrong.
-- **Running, not stopped:** while a background step runs past the end of a turn (a background command, a subagent,
-  a check), the Now line reads `RUNNING, not stopped: <what>, started HH:MM; I continue by myself when it
+- **Where a stop goes:** lean Command Center (handoff.md `Mode: Command Center`): also under `## Stops` in the
+  task's notes.md and on its `board.md` row, no parent message; Classic (`(classic)`) or a parent session: also
+  upward.
+- **Running, not stopped:** while the chat's own subagent works past the end of a turn (never a shell job: lean
+  rule 9), the Now line reads `RUNNING, not stopped: <what>, started HH:MM; I continue by myself when it
   finishes.` (`progress.py <dir> now "RUNNING, not stopped: ..."`), the same words as the first line of the last
   message and the recap; the next status replaces it. A real stop (waiting on the developer, blocked, a checkpoint,
   a usage pause) never says RUNNING.
 - **The title:** in the Claude desktop app the chat also keeps its state at the front of its own title
   (`set_session_title` with "self", one call per state change, the rest of the title unchanged; other tools:
-  convert-to-wordpress's `references/agents.md` > Per tool): `▶ RUNNING | <title>` while it or its own background work
-  runs (a check, a build, a subagent), `⏸ WAITING on <who> | <title>` when it waits on the developer, Command Center or
+  convert-to-wordpress's `references/agents.md` > Per tool): `▶ RUNNING | <title>` while its own subagent works,
+  `⏸ WAITING on <who> | <title>` when it waits on the developer, Command Center or
   the client, `✋ BLOCKED | <title>`, `✓ DONE | <title>` at done (and in review). Never for anything else, never polling.
 - **Claude (Artifact tool): the live page,** below. It updates itself; "publish" means push the rows.
 - **Other tools (no Artifact):** the local page. Run `progress.py <dir> render --refresh 30 --open` once at the
@@ -80,16 +83,15 @@ folded below.
 
 ## Context and checkpoints (SKILL.md rule 12)
 
-The same in every project. Check the context % (the tool's own meter) before each section. Read the context %
-also after each helper or subagent returns and about every 10 tool calls inside one long step, not only between
-plan steps; at 80% stop at the next safe point, even mid-step (helpers first reach a safe point).
+Lean rule 8, in tokens, any window size. Check the context (the tool's own meter) before each section. Read the
+context also after each helper or subagent returns and about every 10 tool calls inside one long step, not only
+between plan steps; past 200k stop at the next safe point, even mid-step (helpers first reach a safe point).
 
-- **Under 60%:** keep working. Never checkpoint earlier "to have room for the next step".
-- **60%:** one heads-up line to the developer, then keep working: "Context <n>%: I stop and save at 80%."
-- **80%:** stop at the next safe point, a page or phase end when possible, else the next one inside the step
-  (a safe point: no half-done edit, upload, import or deploy; files saved; the site working; no subagent still
-  working). Never work on past 85%.
-- **Fast growth** (10% or more in one turn, for example with subagents): from 70%, stop at the next safe point.
+- **Under 150k:** keep working. Never checkpoint earlier "to have room for the next step".
+- **150k:** one heads-up line to the developer, then keep working: "Context <n>k: I stop and save past 200k."
+- **Past 200k:** stop at the next safe point, a page or phase end when possible, else the next one inside the step
+  (no half-done edit, upload, import or deploy; files saved; the site working; no subagent still working). No
+  subagent works past 250k.
 - **No meter** (for example Antigravity; `references/other-tools.md`): checkpoint at every page and phase end.
 
 The checkpoint: write `_figma/checkpoint.md` (task, the go quoted, done so far, state, the exact next step: the
@@ -99,7 +101,7 @@ the developer the continue line and end the turn (no new work after it). The bui
 new tab or a chat under a chat:
 - Command Center project: zoho-command-center's `references/context-watch.md` (the continue line `Continue task
   <ID>: read tasks/<ID>/checkpoint.md, then carry on.`, then the clear in this same tab).
-- Otherwise: `⚠ Context 80%: checkpoint saved. Clear this chat (/clear), then paste: Continue the Figma build: read
+- Otherwise: `⚠ Context 200k: checkpoint saved. Clear this chat (/clear), then paste: Continue the Figma build: read
   _figma/checkpoint.md, then carry on.`
 
 `progress.json` and the checkpoint are enough to resume cold (SKILL.md > Start, Resuming).

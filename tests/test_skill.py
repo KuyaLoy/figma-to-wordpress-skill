@@ -14,11 +14,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / 'skills' / 'figma-to-wordpress'
 
 # Shared with landing-page and convert-to-wordpress, word for word (SKILLS-RELEASE-6-1212, F2 and F9).
-SCOPE_LINE = (
-    'Scope of findings: report only what breaks a check, the plan, the source or a hard rule. Task-file wording, '
-    'code comments, style and Info-level items go in one Notes line, not as findings. Pass 2 and later re-check only '
-    'the fixed items plus `scripts/checks.py` (zoho-command-center) where the task has a task folder; a one-off script '
-    'that already ran gets no QA pass.')
+SCOPE_LINE = (  # 0.16.0: the task's change only, no unrelated minor findings, a pass 2 for a blocker or major
+    'Scope of findings: the task\'s change only; report only what breaks a check, the plan, the source or a hard rule. '
+    'Unrelated minor findings are not reported; paperwork (task-file wording, code comments, style, Info-level items) '
+    'is never a finding. A pass 2 (a blocker or major only) re-checks only those items plus `scripts/checks.py` '
+    '(zoho-command-center) where the task has a task folder; a one-off script that already ran gets no QA pass.')
 RULE_LISTS = (
     'Rule lists at plan time: when the task has a rule list (banned words, compliance phrases, PII patterns), the plan '
     'writes the full list into checks.md as one grep check over the whole scope, run after each section. The '
@@ -30,16 +30,17 @@ CONNECTED = (
     'inside the task, even when it is not badly needed (fewer edit rounds). Seen at the plan: list it under its own '
     'plan heading "Connected work", so the go covers it. Seen after the go, small and reversible: do it, log it in '
     'notes.md and in the report under "Connected fixes". Big, live-risky or needing a new decision: RE-PLAN first. '
-    'Not connected: "Findings (not touched)", as before. Needs the client, SEO team or CXM: the comment or reply '
-    'draft. A hacked site or malware: unchanged.')
+    'Not connected: not reported (lean rule 1), unless serious or major (one line). Needs the client, SEO team or '
+    'CXM: the comment or reply draft. A hacked site or malware: unchanged.')  # 0.16.0: the end changed
 READERS_LOCK = (
-    'QA readers keep their scope lock (they report; they never fix). The task tab may take a connected item from a '
-    'reader\'s "Findings (not touched)" into its fix pass when it is small and reversible; the next pass re-checks it '
-    'like any fix.')
+    'QA readers keep their scope lock (they report; they never fix). The task tab may take a connected item a reader '
+    'named into its fix pass when it is small and reversible; its script re-checks it like any fix.')
 CONTEXT_LONG = (
-    'Read the context % also after each helper or subagent returns and about every 10 tool calls inside one long '
-    'step, not only between plan steps; at 80% stop at the next safe point, even mid-step (helpers first reach a safe '
-    'point).')
+    'Read the context also after each helper or subagent returns and about every 10 tool calls inside one long '
+    'step, not only between plan steps; past 200k stop at the next safe point, even mid-step (helpers first reach a '
+    'safe point).')  # 0.16.0: was 80%
+# 0.16.0: one reader pass, a second only for a blocker or major (lean rule 3); was pass 1, 2 and 3.
+READER_PASSES = 'one reader pass; a second only for a blocker or major, on those items only'
 TAP_RULE = 'under 44 px is a look note only, never a fail'
 RESPONSIVE_POINTER = '`scripts/responsive.mjs`'
 LEADS_PORTAL = 'only if the settings name a Leads portal: `references/leads-portal.md`'
@@ -49,8 +50,7 @@ SHARED = [
     (RULE_LISTS, ['references/start.md']),
     ('Statuses: `todo` > `building` > `built` > `checked` (QA passed on it) > `fixed` (it had findings; all fixed and '
      're-checked). A section with an open finding shows it on the page.', ['SKILL.md', 'references/phase-steps.md']),
-    ('pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing errors',
-     ['references/qa.md', 'references/phase-steps.md']),
+    (READER_PASSES, ['references/qa.md', 'references/phase-steps.md']),
     (LEADS_PORTAL, ['SKILL.md', 'references/nextjs.md', 'references/wordpress.md', 'references/live.md']),
     (CONNECTED, ['references/qa.md']),
     (READERS_LOCK, ['references/qa.md', 'references/qa-reader.md']),
@@ -62,7 +62,7 @@ SHARED = [
 ]
 # Hard rules: the operative phrase of each must stay (rules can move, not vanish).
 MUST_KEEP = [
-    ('SKILL.md', '**One chat builds the whole site.**'),
+    ('SKILL.md', '**One chat leads the whole site.**'),  # 0.16.0: small sites build in parallel
     ('SKILL.md', '**The task first.**'),
     ('SKILL.md', '**1:1 from real values, checked by numbers.**'),
     ('SKILL.md', '**Small Figma calls.**'),
@@ -80,7 +80,10 @@ MUST_KEEP = [
 ]
 # Values that conflicted with zoho-command-center (SKILLS-RELEASE-6-1212 F7): none may come back.
 OLD_VALUES = [
-    re.compile(r'Context (50|75)%|\b(50|75)%:'),           # context is 60/80
+    re.compile(r'Context (50|75)%|\b(50|75)%:'),           # context is 150k/200k (lean rule 8)
+    re.compile(r'\b(60|70|80|85)%'),                        # 0.16.0: the old context percentages
+    re.compile(r'"Findings \(not touched\)"(?! list)'),     # 0.16.0: not reported (lean rule 1)
+    re.compile(r'Seen after pass 1|\bpass 3\b|qa run 3'),   # 0.16.0: a second reader only for a blocker or major
     re.compile(r'Open a new (tab|chat)', re.I),             # the build continues in the same tab
     re.compile(r'never posts in Zoho', re.I),               # the task tab posts on the lead's OK on a draft
     re.compile(r'applies at the next phase boundary'),      # a running task keeps its rules

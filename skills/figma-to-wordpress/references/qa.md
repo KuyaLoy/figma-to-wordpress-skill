@@ -1,13 +1,13 @@
 # QA: numbers first, per phase, one full run, then re-check what changed
 
 QA after a phase **collects**: it adds findings to the list and fixes nothing, except a blocker. After phase 4: one
-full QA run over everything, then fix passes, each re-checking what it changed, until a re-check finds 0:
-pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing errors (section 10). Numbers come first: the
-check script measures, and pictures are opened only for what failed.
+full QA run over everything, then one fix pass, its fixes re-checked by the scripts: one reader pass; a second
+only for a blocker or major, on those items only (section 10). Numbers come first: the check script measures, and
+pictures are opened only for what failed.
 
 This is the builder's part. Open only the section the step needs: 1 to 4 for a section's spec and check, 5 for long
 content, 7 at every phase gate, 9 and 10 for findings and the fix loop, 11 for any long command, 12 and 13 for the
-widths and the QA scope. The read-only reader's part (sections 6 and 8): `references/qa-reader.md`.
+widths and the QA scope, 14 for the fast path. The reader's part (sections 6 and 8): `references/qa-reader.md`.
 
 ## 1. The check script (every section, every phase)
 
@@ -119,10 +119,10 @@ at twice the rows, an image of the wrong ratio).
 Run `check.mjs` on the test pages at the three widths (section 12); its findings are overflow, clipped text and
 broken layout (they have no Figma render).
 
-## 6. The read-only check (every phase)
+## 6. The read-only check (full path: every phase; fast path: once)
 
-Moved to `references/qa-reader.md` > 6. The read-only check (every phase): the reader's brief, Proves, not repeats,
-pass 2 and 3, Decisions for the lead, Not checked. The reader opens only that file.
+Moved to `references/qa-reader.md` > 6. The read-only check (full path: every phase; fast path: once): the brief,
+Proves, not repeats, pass 2, Decisions for the lead, Not checked. The reader opens only that file.
 
 ## 7. Code gates and the self-check (every phase gate, and before DONE)
 
@@ -166,9 +166,9 @@ Moved to `references/qa-reader.md` > 8. Checklists (the read-only check uses the
 
 ## 10. The fix loop: one full run, then re-check what changed
 
-Every line of code gets one full review, and a review again whenever it changes. That is what keeps the quality,
-not repeating full runs over code nobody touched: a real build ran four full runs, runs 3 and 4 found new minor
-items in code already reviewed, and a second full pixel run of 600 shots found nothing.
+Every line of code gets one full review; a fix is re-checked by the scripts. Repeating full runs over code nobody
+touched adds nothing: a real build ran four full runs, runs 3 and 4 found only new minors in reviewed code, and a
+second full pixel run of 600 shots found nothing.
 
 1. **Before every QA run, the self-check** (section 7; on WordPress also the kit's pre-QA self-check, below). What
    it finds is the build's own work, fixed first, not a finding. It checks less than QA, never instead of it.
@@ -178,31 +178,21 @@ items in code already reviewed, and a second full pixel run of 600 shots found n
    are the fix list.
 3. **Fix pass:** every open finding, blockers and majors first; a finding that is right as it is becomes `decided`
    with the reason (section 9). Publish after each fix batch.
-4. **Re-check, scoped to the change** (`--phase "qa run <n>"` for what it finds): re-check every fixed item (the
-   check for its section and widths, then `finding fix`); a fresh read-only review of the changed files and their
-   callers, in full (`git diff` since the last run); the check script's element checks (pixel when pixel-perfect) and the
-   responsive pass only on the routes whose rendering changed. Which routes: a route renders a changed template, component, section or
-   content file; a change to global CSS, the tokens, the layout, the header or footer, or a shared script changes
-   every route that loads it, so it re-runs them all. WordPress: the kit's `changed-routes.py` proves which
-   (below).
-5. **Blockers and majors** found by a re-check are fixed at once, in the next pass. A **minor** found later outside
-   the changed code is logged and fixed in the next fix pass, with no new full run for it. Repeat 3 and 4 until a
-   re-check finds 0 and no finding is open: pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing
-   errors (Pass 1, then only what needs it, below).
+4. **Re-check by the scripts, scoped to the change:** every fixed item (the check for its section and widths, then
+   `finding fix`); the check script's element checks (pixel when pixel-perfect) and the responsive pass only on the
+   routes whose rendering changed. Which routes: a route renders a changed template, component, section or content
+   file; a change to global CSS, the tokens, the layout, the header or footer, or a shared script changes every
+   route that loads it, so it re-runs them all. WordPress: the kit's `changed-routes.py` proves which (below).
+5. **A second reader only for a blocker or major** (lean rule 3): pass 2 (`--phase "qa run 2"`) reads only those
+   items and the files their fixes touched (`git diff` since pass 1), never a new sweep. Minors get no reader: the
+   scripts re-check them. In short: one reader pass; a second only for a blocker or major, on those items only.
 6. **A new full run** only when a change touched most of the site (a refactor, a new starter, a token or CSS rebuild
    that moved most rules): say why in the log.
 
-**Pass 1, then only what needs it (at most 3)**. Pass 1 is the full run (step 2); it always runs, and it is the only full sweep. Pass 1 finds 0: QA 0,
-no pass 2. Otherwise one fix pass (step 3); pass 2 is the re-check (step 4) of pass 1's findings and what their fixes
-touched, nothing else (`--phase "qa run 2"`). What pass 2 notices outside them goes on its "Seen after pass 1" list
-for the lead (section 6), never a new finding or a new pass, so step 5's "next pass" ends here. A finding marked
-`decided` in the fix pass was logged after pass 1 started: it stays on the list, with its reason. Pass 2 finds 0: QA
-0. Pass 3 only when pass 2 still finds real errors that would reach the client (wrong text, a broken link, a form,
-the layout): fix them, and pass 3 (`--phase "qa run 3"`) re-checks only those items; never a third pass for wording
-or judgment items. Then stop: what is left goes to the lead in one list, each with the fix you propose, and the
-lead's word decides: fix them and check them yourself (`finding fix <id> --how`, no further reader), or accept them
-(`finding decide <id> --why "the lead accepted: ..."`). Every pass after pass 1 reads only what it re-checks (fewer
-tokens). The same rule as convert-to-wordpress's fix loop.
+**Then stop.** Pass 1 finds 0, or its fixes pass the scripts and pass 2 (if any) finds 0: QA 0. A finding marked
+`decided` in the fix pass stays on the list with its reason. What pass 2 still finds goes to the lead in one list,
+each with the fix you propose; the lead's word decides: fix and check it yourself (`finding fix <id> --how`, no
+further reader) or accept it (`finding decide <id> --why "the lead accepted: ..."`).
 
 **QA in the background**: while the reader runs, draft the stop report (after go-live, `_figma/report.md`
 too); show nothing as done before the loop ends (QA 0, or the lead's word on the last list). A finding updates
@@ -285,16 +275,28 @@ and what that shares.
   inside the task, even when it is not badly needed (fewer edit rounds). Seen at the plan: list it under its own plan
   heading "Connected work", so the go covers it. Seen after the go, small and reversible: do it, log it in notes.md and
   in the report under "Connected fixes". Big, live-risky or needing a new decision: RE-PLAN first. Not connected:
-  "Findings (not touched)", as before. Needs the client, SEO team or CXM: the comment or reply draft. A hacked site or
-  malware: unchanged.
-- Anything else found outside it goes under "Findings (not touched)" in the stop report and `_figma/report.md`:
-  never into a fix pass, never into an option that grows the task.
-- "Findings (not touched)" holds only what was seen while doing the task, never searched for. The read-only reader
-  reports nothing outside its locked scope except at most 3 one-line items it happened to see; they go there (or
-  on its "Seen after pass 1" list).
-- QA readers keep their scope lock (they report; they never fix). The task tab may take a connected item from a
-  reader's "Findings (not touched)" into its fix pass when it is small and reversible; the next pass re-checks it like
-  any fix.
+  not reported (lean rule 1), unless serious or major (one line). Needs the client, SEO team or CXM: the comment or
+  reply draft. A hacked site or malware: unchanged.
+- Anything else found outside it is not reported (lean rule 1): never into a fix pass, never into an option that
+  grows the task; a serious or major one (a hacked site, a broken page, a security hole) is one line to the lead.
+- QA readers keep their scope lock (they report; they never fix). The task tab may take a connected item a reader
+  named into its fix pass when it is small and reversible; its script re-checks it like any fix.
 - No "A or B" option that adds scope: take the in-scope path yourself and list the rest as a follow-up.
-- A fix pass never adds pages to the scope. The fix loop still runs until a re-check finds 0, inside the scope:
-  pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing errors (section 10).
+- A fix pass never adds pages to the scope: one reader pass; a second only for a blocker or major, on those items
+  only (section 10).
+
+## 14. The fast path: one gate, one reader (a small site)
+
+The size switch (`references/phase-steps.md` > The size switch) puts a small site here. Each builder runs the section
+checks (`check.mjs` for its sections, the code gates on its files) on its own work during the build and fixes a
+failure on the spot. No reader after a phase: one integration gate closes it.
+- **WordPress:** the kit's `scripts/report/qa-fast.py <wp_root>` (one call; one `PASS|FAIL <check>` line per
+  check, the full output in its log), run through `checks.py run` so its lines go into checks.md; all PASS closes
+  P1 to P4 (not the kit's `gate.py`: it needs a BUILD-MAP.md). Its checks against a source
+  site (parity, page-states, seo) have no source here: list each in site.json `qa_fast_skip` with its reason
+  (`"parity": "no source; 1:1 = check.mjs"`); qa-fast prints `SKIP` for them, which counts as closed.
+  `check.mjs --responsive` is the 1:1 proof, its result line in checks.md too.
+- **Next.js:** this skill's checks as the gate: `check.mjs --responsive` over every route, `npm run build`, `npx tsc
+  --noEmit`, the code gates (section 7) and `npm run test:lead`; one PASS or FAIL line each in checks.md.
+- **Then one fresh reader at the end** (after phase 4, the full run of section 10 step 2) and one fix pass; a
+  second reader only for a blocker or major, on those items only.

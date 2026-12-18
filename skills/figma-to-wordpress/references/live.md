@@ -34,10 +34,10 @@ of the report uses > The report.
 `_figma/report.md`, standing alone: **DONE** first; what was built (pages, sections, forms); how it was verified
 (QA rounds, final 0, routes and widths checked, the pass marks used, live checks); what is not verified, with any
 assumption the result rests on (no list of the files read); decisions and defaults taken (the reader's "Decisions
-for the lead" and "Seen after pass 1" lines among them);
+for the lead" lines among them);
 design gaps built from the design system; image edits made; what the client must supply or do (copy marked TBC,
 DNS, logins); rollback location; "Connected fixes" (connected work done after the go, `references/qa.md` section
-13); "Findings (not touched)". A Zoho task gets a short completion comment, shown as a
+13). A Zoho task gets a short completion comment, shown as a
 draft first: in a Command Center task tab the tab posts it (with the status change and any client email), each only
 on the lead's OK typed in that tab on that draft (zoho-command-center's Worker rules); elsewhere the developer posts
 it.
