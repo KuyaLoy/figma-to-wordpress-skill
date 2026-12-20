@@ -184,19 +184,25 @@ second full pixel run of 600 shots found nothing.
    file; a change to global CSS, the tokens, the layout, the header or footer, or a shared script changes every
    route that loads it, so it re-runs them all. WordPress: the kit's `changed-routes.py` proves which (below).
 5. **A second reader only for a blocker or major** (lean rule 3): pass 2 (`--phase "qa run 2"`) reads only those
-   items and the files their fixes touched (`git diff` since pass 1), never a new sweep. Minors get no reader: the
-   scripts re-check them. In short: one reader pass; a second only for a blocker or major, on those items only.
+   items and the files their fixes touched (`git diff` since pass 1), never a new sweep.
 6. **A new full run** only when a change touched most of the site (a refactor, a new starter, a token or CSS rebuild
    that moved most rules): say why in the log.
 
-**Then stop.** Pass 1 finds 0, or its fixes pass the scripts and pass 2 (if any) finds 0: QA 0. A finding marked
-`decided` in the fix pass stays on the list with its reason. What pass 2 still finds goes to the lead in one list,
-each with the fix you propose; the lead's word decides: fix and check it yourself (`finding fix <id> --how`, no
-further reader) or accept it (`finding decide <id> --why "the lead accepted: ..."`).
+<!-- qa-loop:start (SKILLS-RELEASE-53, the same block in cwp, figma, landing; tests keep the copies equal) -->
+**One reader pass, then scripts.** Pass 1 is the full run and the only reader sweep; it finds 0: QA 0. Otherwise one
+fix pass, its fixes re-checked by the scripts. A pass 2 (a new read-only reader) only when pass 1 found a blocker or
+major: it reads only those items (by ID) and what their fixes touched, nothing else; minors get no reader. A finding
+marked `decided` in the fix pass was logged after pass 1 started: it stays on the list, with its reason. Then stop:
+what pass 2 still finds goes to the lead in one list, each with the fix you propose, and the lead's word decides: fix
+them and prove each with its check (no further reader), or accept them (each becomes `decided`, the lead's word its
+reason).
 
-**QA in the background**: while the reader runs, draft the stop report (after go-live, `_figma/report.md`
-too); show nothing as done before the loop ends (QA 0, or the lead's word on the last list). A finding updates
-the drafts.
+**QA in the background**: while the reader runs, draft the stop report (after go-live, the report too); show nothing
+as done before the loop ends (QA 0, or the lead's word on the last list). A finding updates the drafts.
+<!-- qa-loop:end -->
+
+The commands: fix and check it yourself with `finding fix <id> --how`; accept it with `finding decide <id>
+--why "the lead accepted: ..."`. The report after go-live: `_figma/report.md`.
 
 **WordPress:** the convert-to-wordpress kit's pre-QA self-check and its fix loop apply as they are (its
 `references/phases-and-qa.md` > The self-check before every QA run, and > The fix loop, 0.9.6 or later; never
@@ -225,21 +231,25 @@ most 30 issue lines on screen.
 
 ## 12. Responsive QA: three widths (every phase's QA)
 
-Three widths, no other breakpoint sweep: **1440** (desktop), **768** (tablet) and the phone: the design's mobile
-frame width (usually 375), else **390**. Per page in the QA scope (section 13) and per width, in this order:
+<!-- qa-widths:start (SKILLS-RELEASE-53, the same block in cwp, figma, landing; tests keep the copies equal) -->
+Three widths, no other breakpoint sweep: **1440** (desktop), **768** (tablet), **390** (phone; a Figma source: its
+mobile frame's width, often 375), for the pages in the QA scope, in this order:
 
-1. **One DOM run** for every page and width at once: `node <kit>/scripts/check.mjs --base <url> --progress
-   _figma/progress.json --sweep 768 --responsive`: check.mjs's page rows (overflow, clipped text, console errors; the
-   menu's `state@` line opens and closes it) plus `scripts/responsive.mjs`'s rows (overflow with the selectors past
-   the edge, clipped text, text over images under 4.5:1, tap targets under 24x24 px), full JSON in
-   `_figma/qa/responsive.json`. Each FAIL line is a candidate: the screenshot confirms it. Tap targets, one rule:
-   under 24x24 px is a hard fail (WCAG 2.2 AA, what responsive.mjs and check.mjs test); under 44 px is a look note
-   only, never a fail.
-2. **One screenshot per page per width**, scaled down (about half size), read once: does it look right (layout,
-   spacing, order)? At 1440 and the phone the same sections, order, content and images as the design; sizes,
-   colours, fonts and spacing are the numbers' job, not the eye's: check.mjs's spec rows (below). Never a screenshot
+1. **One DOM run** for every page and width at once (its command below). Each FAIL line is a candidate: the
+   screenshot confirms it. Tap targets, one rule: under 24x24 px is a hard fail (WCAG 2.2 AA, what responsive.mjs
+   and check.mjs test); under 44 px is a look note only, never a fail.
+2. **One screenshot per page per width**, scaled down (about half size), read once for "does it look right":
+   layout, spacing, order, anything overlapping, text too small on the phone, stretched images. Never a screenshot
    per section or per breakpoint.
-3. **Re-check passes** look again only at the pages that changed (section 10).
+3. **Re-check passes** look again only at the pages that changed.
+<!-- qa-widths:end -->
+
+The DOM run: `node <kit>/scripts/check.mjs --base <url> --progress _figma/progress.json --sweep 768
+--responsive`: check.mjs's page rows (overflow, clipped text, console errors; the menu's `state@` line opens and
+closes it) plus `scripts/responsive.mjs`'s rows (overflow with the selectors past the edge, clipped text, text over
+images under 4.5:1, tap targets under 24x24 px), full JSON in `_figma/qa/responsive.json`. The screenshot: at 1440
+and the phone the same sections, order, content and images as the design; sizes, colours, fonts and spacing are
+the numbers' job, not the eye's: check.mjs's spec rows (below). The QA scope: section 13; re-checks: section 10.
 
 **QA sized to the task**. The build's full run (section 10 step 2) stays the one full sweep at 1440, 768 and the phone. A
 change after launch that is a page or content on an existing template (no layout, template, CSS, header or footer
@@ -260,8 +270,7 @@ headings, buttons, each other text style and images) to `_figma/baseline/`; afte
 _figma/baseline` compares them with section 4's marks. A difference the task asked for is a decision with its
 number. `--renders` also saves the original's renders for the pixel diff (at most 2%), as landing-page does.
 
-The responsive snippet that was pasted here: `scripts/responsive.mjs` runs it (step 1); convert-to-wordpress
-carries the same file, landing-page runs this one.
+convert-to-wordpress carries the same `scripts/responsive.mjs`; landing-page runs this one.
 
 ## 13. QA scope: fixed before pass 1
 
@@ -270,6 +279,7 @@ files the task changed or named, plus the shared parts those changes touch (head
 global CSS). A full build's scope is the build's pages: the whole task. A change after launch: only what it changed
 and what that shares.
 
+<!-- qa-scope:start (SKILLS-RELEASE-53, the same block in cwp, figma, landing; tests keep the copies equal) -->
 - Every QA pass, re-check and read-only reader checks only that list.
 - Connected work: work connected to the task that we can do ourselves (no client, SEO team or CXM needed) is done
   inside the task, even when it is not badly needed (fewer edit rounds). Seen at the plan: list it under its own plan
@@ -279,11 +289,13 @@ and what that shares.
   reply draft. A hacked site or malware: unchanged.
 - Anything else found outside it is not reported (lean rule 1): never into a fix pass, never into an option that
   grows the task; a serious or major one (a hacked site, a broken page, a security hole) is one line to the lead.
+  Paperwork (task-file wording, file layout, log style) is never a finding.
 - QA readers keep their scope lock (they report; they never fix). The task tab may take a connected item a reader
   named into its fix pass when it is small and reversible; its script re-checks it like any fix.
 - No "A or B" option that adds scope: take the in-scope path yourself and list the rest as a follow-up.
-- A fix pass never adds pages to the scope: one reader pass; a second only for a blocker or major, on those items
-  only (section 10).
+- A fix pass never adds pages to the scope (a connected item above is logged as a connected fix): one reader pass;
+  a second only for a blocker or major, on those items only.
+<!-- qa-scope:end -->
 
 ## 14. The fast path: one gate, one reader (a small site)
 

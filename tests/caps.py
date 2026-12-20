@@ -3,7 +3,7 @@ the reference caps are the 0.12.0 sizes plus about 3%, so text can only grow by 
 
 SKILL_CAP = 17830  # 0.14.0: trimmed to 17,650 after the go-live finish, the lead-email standard and DRY/KISS/SOLID
 REF_CAPS = {  # references/<file>: bytes
-    'qa.md': 23000,
+    'qa.md': 23900,  # 0.18.1: 22,949 + the three shared QA blocks (markers, the Paperwork line), duplicates cut
     'qa-reader.md': 8540,  # 0.14.0: 8,290 + the lead-email standard and the copied-block check
     'progress.md': 11300,  # 0.13.0: + the context watch inside long steps
     'nextjs.md': 9200,
