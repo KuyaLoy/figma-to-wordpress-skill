@@ -5,6 +5,16 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-20
+
+SKILLS-RELEASE-50 (item 50): location / suburb pages at scale.
+
+### Added
+- references/wordpress.md: a design with location or suburb pages uses the kit's new feature (convert-to-wordpress
+  0.26.0, `references/build.md` > Location pages): site.json `"location_pages"`, one Default text from the Figma
+  location page with {location}, the suburbs from a CSV; never a Page per suburb.
+- tests/caps.py: wordpress.md cap 13,800 for the new pointer.
+
 ## [0.17.0] - 2026-12-19
 
 SKILLS-RELEASE-52 (item 52): room for complex tasks.

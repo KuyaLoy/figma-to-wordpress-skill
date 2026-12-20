@@ -68,6 +68,8 @@ page with the type scale and colours, deleted after), `_figma/` answers 403.
   `references/build.md` > Mega menu. Images: the best original (Figma's 2x PNG or JPG export, never a compressed
   WebP), no upscaling, the sharpness list: the kit's `references/build.md` > Media. The login page in the site's
   design: the kit's `references/build.md` > The login page.
+- Location or suburb pages (one per suburb, hundreds or more): the kit's feature, never a Page per suburb: the
+  kit's `references/build.md` > Location pages.
 - Images go into the Media Library and into their fields (never hard-coded); the theme prints them with
   `wp_get_attachment_image()` and correct `sizes`, the LCP image with `fetchpriority="high"` and no lazy loading.
 - Global parts: header, footer, menus (WordPress menus), mobile menu (a gap in most files: built from the design
