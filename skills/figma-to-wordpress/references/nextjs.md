@@ -27,7 +27,8 @@ WordPress; only the stack differs.
   0.12.0 or later), even when Figma has none: in the footer's bottom bar next to the copyright; a footer without
   one gets one in the footer's own style. Dynamic, never hard-coded in the component: `agencyBadge` (image, link,
   alt) in `src/content/site.ts`, filled from the developer's profile `branding`; its `hide` works only with the
-  task's note that the client asked. SVG is fine on the web. Where Figma lacks it, a known diff in the footer's
+  task's note that the client asked. It stands alone in the footer and emails: no "Website by", "Site by", "Powered by"
+  or "Built by" text beside it; a design that has such text loses it, named in the plan. SVG is fine on the web. Where Figma lacks it, a known diff in the footer's
   pixel check (pixel-perfect builds) (`references/qa.md` section 3).
 - Server Components by default; `'use client'` only for the interactive part (menu toggle, slider, accordion), kept
   as small as possible.

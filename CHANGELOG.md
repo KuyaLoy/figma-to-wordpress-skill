@@ -5,6 +5,15 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [0.18.2] - 2026-12-22
+
+SKILLS-FIX-57 (item 57): the agency badge stands alone.
+
+### Changed
+- `references/nextjs.md` > Agency badge: no "Website by", "Site by", "Powered by" or "Built by" text beside the badge; a
+  design that has such text loses it, named in the plan. WordPress builds follow the kit's own rule
+  (convert-to-wordpress 0.26.2, `references/build.md` > The badge stands alone).
+
 ## [0.18.1] - 2026-12-20
 
 SKILLS-RELEASE-53 (finding 10, later part): one shared source for the QA texts copied across convert-to-wordpress,
