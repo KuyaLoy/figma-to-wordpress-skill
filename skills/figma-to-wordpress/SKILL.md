@@ -156,7 +156,7 @@ One phase at a time, in this order. Each phase ends with QA that only collects f
 | 1 Setup | Local WordPress in one go, the plugins and the theme (`references/wordpress.md`); tokens, fonts and base styles from `tokens.json` | The app, Tailwind tokens from `tokens.json`, fonts with `next/font` (`references/nextjs.md`) |
 | 2 Pages | Section by section (below): global parts first (header, footer, menus), then the shared template, then the rest; every page editable in ACF; last, the long content test pages | The same order, as components and routes; typed content files unless the task names a CMS; last, the long content route |
 | 3 Forms and email | Contact Form 7 forms with the branded emails, spam protection, thank-you page; form attribution (`references/wordpress.md`) | The landing-page starter's lead route, form, mail, thank-you page and lead test; form attribution (`references/nextjs.md`) |
-| 4 SEO, security, speed | Yoast, schema, redirects, hardening, speed checks | Metadata API, sitemap, robots, JSON-LD, headers, speed checks |
+| 4 SEO, security, speed; `seo-ready` at each template and before go-live | Yoast, schema, redirects, hardening | Metadata API, sitemap, robots, JSON-LD, headers |
 | Fix | One fresh reader over the QA scope (its findings join the list), then every open finding fixed, blockers and majors first | Same |
 | QA until 0 | Fixes re-checked by the scripts, scoped to what changed; a second reader only for a blocker or major (`references/qa.md` section 10) | Same |
 | Gate: go-live | The developer's go | Same |
