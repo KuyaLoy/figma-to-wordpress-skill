@@ -10,7 +10,7 @@ import pointers
 from test_skill import CONNECTED, CONTEXT_LONG, READERS_LOCK, SCOPE_LINE
 
 SKILL = Path(__file__).resolve().parents[1] / 'skills' / 'figma-to-wordpress'
-LEAN_SHA = '21608e7468112b23098bc8166ced102ff9412ff987a599d29be7a22ef8da16bc'  # the master copy's sha256
+LEAN_SHA = 'f5a812bfc3723a244426b4bd3e6dc591bc933a48433dd8ca6d4c533a0d494883'  # the master copy's sha256
 LEAN = re.compile(r'<!-- lean-rules:start.*?<!-- lean-rules:end -->', re.S)
 
 SIZE_SWITCH = [  # (phrase, files): the fast path and its reader rule

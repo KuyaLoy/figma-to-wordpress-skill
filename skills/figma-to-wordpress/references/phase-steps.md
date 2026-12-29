@@ -55,7 +55,9 @@ For every section, in page order:
 4. **Check:** `node <kit>/scripts/check.mjs --base <url> --route <path> --page <page> --section
    <slug>` (1440 and the phone frame: box, elements, states; pixel diff when pixel-perfect). Make your own mismatches match now: that is
    building, not the fix loop. Stop when the section passes (rule 3); open the diff image only if it fails. Exit 2
-   (could not run) is a blocker for that check: follow its FIX line, never replace it with a look.
+   (could not run) is a blocker for that check: follow its FIX line, never replace it with a look. Then lean rule 10:
+   `--sweep 768,1024` on that call checks overflow and clipped text at the widths between (1024 only while building; QA
+   keeps its three), an image opened only for a failure; then click and Tab through the section.
 5. `progress.py <dir> set <page> <section> built` (one write per section). When the page's last section is built:
    publish the progress page (`references/progress.md`: at every unit end and every stop). Then run the phase's
    `Pass|Fail` lines that cover the page (> What each phase must prove), not first at the phase end; a failing

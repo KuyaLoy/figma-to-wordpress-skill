@@ -1,7 +1,7 @@
 """Byte caps (size tests). SKILL.md's cap is the 0.14.0 SKILL.md (17,650, trimmed 5% under 0.13.0) plus about 1%;
 the reference caps are the 0.12.0 sizes plus about 3%, so text can only grow by a deliberate change here."""
 
-SKILL_CAP = 17830  # 0.14.0: trimmed to 17,650 after the go-live finish, the lead-email standard and DRY/KISS/SOLID
+SKILL_CAP = 17690  # 0.19.0: 17,631 with lean rule 10; 0.14.0: trimmed to 17,650 after the go-live finish, the lead-email standard and DRY/KISS/SOLID
 REF_CAPS = {  # references/<file>: bytes
     'qa.md': 23900,  # 0.18.1: 22,949 + the three shared QA blocks (markers, the Paperwork line), duplicates cut
     'qa-reader.md': 8540,  # 0.14.0: 8,290 + the lead-email standard and the copied-block check

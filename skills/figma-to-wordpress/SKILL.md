@@ -1,13 +1,12 @@
 ---
 name: figma-to-wordpress
-description: Builds a Figma design 1:1 as a WordPress site (every page editable in ACF PRO, forms in Contact Form 7, Yoast SEO) or as a Next.js site (App Router, TypeScript, Tailwind), in one chat. The task's instructions come first, the design is inventoried once, then the build runs phase by phase (setup, pages section by section, forms and email, SEO, security and speed) with QA that only collects findings, one fix loop until QA finds 0, the developer's go, then live. A progress page shows what is done and what is not. Use whenever a Figma file or link has to become a website, for requests like "build this Figma design", "Figma to WordPress", "Figma to Next.js", "turn this Figma into a website", "code this design from Figma" or "make this Figma page in WordPress". Not for: a one-page landing page with a lead form (landing-page) or a built site moving to WordPress (convert-to-wordpress).
+description: Builds a Figma design 1:1 as a WordPress site (ACF PRO, Contact Form 7, Yoast SEO) or as a Next.js site, in one chat, from the inventory to live. Use whenever a Figma file or link has to become a website, for requests like "build this Figma design", "Figma to WordPress", "Figma to Next.js", "turn this Figma into a website", "code this design from Figma" or "make this Figma page in WordPress". Not for: a one-page landing page with a lead form (landing-page) or a built site moving to WordPress (convert-to-wordpress).
 license: MIT
 ---
 
 # Figma to WordPress (or Next.js), 1:1
 
-A Figma design becomes a real website that matches it at the designed widths, works at every width in between,
-and is fast, findable and safe. WordPress by default (ACF PRO, Contact Form 7); Next.js when the task asks.
+WordPress by default (ACF PRO, Contact Form 7); Next.js when the task asks.
 
 **The yardstick:** 1:1 with Figma, built the way a senior developer would, straight to the point, low on usage.
 
@@ -20,14 +19,14 @@ Paths are relative to this file's folder. Read a reference only when its step co
 | `references/figma.md` | Figma MCP calls, the inventory, tokens, assets, design gaps | Start, once |
 | `references/wordpress.md` | The WordPress target: what comes from convert-to-wordpress, what differs | Target WordPress |
 | `references/nextjs.md` | The Next.js target: stack, tokens, images, fonts, metadata, deploy | Target Next.js |
-| `references/qa.md` | The builder's QA: check script, spec lines, pass marks, gates, fix loop, fast path | First section; each phase end |
+| `references/qa.md` | The builder's QA: check script, pass marks, gates, fix loop | First section; each phase end |
 | `references/qa-reader.md` | The read-only reader's brief and checklists | The reader only |
 | `references/progress.md` | progress.json and the progress page | Start; when publishing |
 | `references/start.md` | Intake, inventory and plan in full | Start, once |
 | `references/phase-steps.md` | The section loop, the QA steps with their commands, what each phase must prove | Phase 2's start; every phase end |
 | `references/other-tools.md` | This skill's own steps in Codex, Antigravity and other tools | Not in Claude Code |
 | `references/live.md` | The launch per target, live QA, the report | Go-live gate; the report |
-| `scripts/progress.py` | Now/Next, pages, sections, statuses, findings, log; renders the progress page (`live.py` too) | Every step |
+| `scripts/progress.py` | The statuses, findings and log; renders the progress page (`live.py` too) | Every step |
 | `scripts/oneoff.py` | The self-check searches in Python, for any shell | Every phase gate |
 | `scripts/check.mjs` | Numbers at the designed widths plus 768 (pixels only if pixel-perfect); summary only | Every section, every phase |
 | `scripts/baseline.mjs` | The original page's numbers as spec lines, before a change (`references/qa.md` section 12) | A change to an existing page |
@@ -64,6 +63,13 @@ skill's own steps: `references/other-tools.md` (once, at the start).
 9. **Never end a turn on your own shell job.** Long commands run in the foreground with a time limit and stdin
    closed (`< /dev/null`); a backgrounded command is read in the same turn and stopped when it shows no new output
    for 2 minutes. "Waiting on" always names a person; RUNNING is only for your own subagents.
+10. **Solid from the start**, so QA only confirms. While building:
+    - Before the first edit, search the whole site for every place and wording the change touches; that list is the
+      work list, 0 left before QA.
+    - Finish one part before the next: look at it at 390, 768, 1024 and 1440.
+    - Use it like a visitor: click and Tab through what changed, also as a returning visitor.
+    - An apply script runs twice on a copy: the second run changes nothing, the undo works. Then the
+      live files match the local ones.
 <!-- lean-rules:end -->
 
 ## Rules (always)
@@ -158,7 +164,7 @@ One phase at a time, in this order. Each phase ends with QA that only collects f
 | 3 Forms and email | Contact Form 7 forms with the branded emails, spam protection, thank-you page; form attribution (`references/wordpress.md`) | The landing-page starter's lead route, form, mail, thank-you page and lead test; form attribution (`references/nextjs.md`) |
 | 4 SEO, security, speed; `seo-ready` at each template and before go-live | Yoast, schema, redirects, hardening | Metadata API, sitemap, robots, JSON-LD, headers |
 | Fix | One fresh reader over the QA scope (its findings join the list), then every open finding fixed, blockers and majors first | Same |
-| QA until 0 | Fixes re-checked by the scripts, scoped to what changed; a second reader only for a blocker or major (`references/qa.md` section 10) | Same |
+| QA until 0 | Fixes re-checked by the scripts, scoped to what changed (`references/qa.md` section 10) | Same |
 | Gate: go-live | The developer's go | Same |
 | Live | Launch, the live plugin checklist and the kit's go-live finish (`references/wordpress.md` > Live; staging gets none of it); live QA; Duplicator deleted last, before the report | Deploy where the task says; live QA; report |
 
@@ -175,11 +181,11 @@ re-checked). A section with an open finding shows it on the page.
 `Path: fast|full` in `_figma/plan.md`, from the inventory; the developer's word wins. In full:
 `references/phase-steps.md` > The size switch.
 - **Small, the fast path:** 15 templates or hand-built pages or fewer (generated pages such as location pages count
-  as one template plus data), no shop, no member login, one language. Builders run in parallel (at most 4, one
-  owner per file: layout, pages, forms, SEO); each runs the section checks on its own work during the build. One
+  as one template plus data), no shop, no member login, one language. Builders run in parallel (at most 4, one owner
+  per file: layout, pages, forms, SEO); each runs the section checks on its own work during the build. One
   integration gate replaces the phase readers (WordPress: the kit's `scripts/report/qa-fast.py`, its lines PASS
-  close P1 to P4; Next.js: this skill's checks). Then one fresh reader at the end and one fix pass; a second
-  reader only for a blocker or major, on those items only.
+  close P1 to P4; Next.js: this skill's checks). Then one fresh reader at the end and one fix pass; a second reader
+  only for a blocker or major, on those items only.
 - **Bigger, the full path:** this chat builds; a reader after each phase (below).
 
 ## QA (after each phase, and the loop at the end)
@@ -192,7 +198,7 @@ phase 4: the Fix and QA until 0 rows. Steps: `references/phase-steps.md` > QA (a
 the end).
 
 At the plan gate and every phase close, the stop report carries each item of `references/phase-steps.md` > What
-each phase must prove as `Pass|Fail | item | evidence`; the evidence is the tool's output, and none is Fail.
+each phase must prove as `Pass|Fail | item | evidence` (the tool's output); none is Fail.
 
 ## Live and the report
 
